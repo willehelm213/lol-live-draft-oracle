@@ -1,0 +1,653 @@
+
+================ Vayne :: TotalDamage ================
+
+--- Habilidade: Characters/Vayne/Spells/VayneCondemnAbility/VayneCondemn
+cooldownTime=[22,20,18,16,14,12,12]
+
+[mSpellCalculations.TotalDamage] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "Damage",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mCoefficient": 0.5,
+   "__type": "StatByCoefficientCalculationPart"
+  }
+ ],
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - Damage: [15,50,85,120,155,190,225]
+  - StunDamage: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+  - StunDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+  - KnockbackDistance: [475,475,475,475,475,475,475]
+
+[Nomes de todos os mSpellCalculations]: TotalDamage, EmpoweredDamageTT
+
+--- Habilidade: Characters/Vayne/Spells/VayneSilveredBoltsAbility/VayneSilveredBolts
+cooldownTime=[0,0,0,0,0,0,0]
+
+[mSpellCalculations.TotalDamage] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "MaxHealthRatio",
+   "__type": "NamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - MaxHealthRatio: [0.02500000037252903,0.03999999910593033,0.054999999701976776,0.07000000029802322,0.08500000089406967,0.10000000149011612,0.11500000208616257]
+  - DamageFloor: [25,40,55,70,85,100,115]
+  - DamageVsMonsters: [125,140,155,170,185,200,215]
+  - DebuffDuration: [3.5,3.5,3.5,3.5,3.5,3.5,3.5]
+  - APRatio: undefined
+
+[Nomes de todos os mSpellCalculations]: TotalDamage
+
+================ Kled :: MinimumDamageTooltip ================
+
+--- Habilidade: Characters/Kled/Spells/KledRAbility/KledR
+cooldownTime=[140,140,125,110,110,110,110]
+
+[mSpellCalculations.MinimumDamageTooltip] (JSON COMPLETO)
+{
+ "mMultiplier": {
+  "mNumber": 0.009999999776482582,
+  "__type": "NumberCalculationPart"
+ },
+ "tooltipOnly": true,
+ "mFormulaParts": [
+  {
+   "mDataValue": "PercentHPBase",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mCoefficient": 0.029999999329447746,
+   "__type": "StatByCoefficientCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - ShieldCapBase: [100,200,300,400,500,600,700]
+  - PercentHPBase: [2,4,6,8,10,12,14]
+  - DashAreaRange: [700,700,700,700,700,700,700]
+  - BackwardsCheckRange: [150,150,150,150,150,150,150]
+  - AreaTriggerRadius: [500,500,500,500,500,500,500]
+  - TOOLTIPRange: [3000,3500,4000,4500,5000,5500,6000]
+  - SecondsToMaxPower: [3,3,3,3,3,3,3]
+
+[Nomes de todos os mSpellCalculations]: {31b91b32}, {598e3ed3}, MaximumShield, MaximumChargeDamage, MinimumDamageTooltip
+
+================ DrMundo :: CurrentHealthDamage ================
+
+--- Habilidade: Characters/DrMundo/Spells/DrMundoQAbility/DrMundoQ
+cooldownTime=[4,4,4,4,4,4,4]
+
+[DataValue CurrentHealthDamage] values=[0.17499999701976776,0.20000000298023224,0.22499999403953552,0.25,0.2750000059604645,0.30000001192092896,0.32499998807907104]
+
+[Todos os DataValues]
+  - SlowDuration: [2,2,2,2,2,2,2]
+  - SlowAmount: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645]
+  - CurrentHealthDamage: [0.17499999701976776,0.20000000298023224,0.22499999403953552,0.25,0.2750000059604645,0.30000001192092896,0.32499998807907104]
+  - MinimumDamage: [30,80,130,180,230,280,330]
+  - MaximumMonsterDamage: [175,250,325,400,475,550,625]
+  - HealthCost: [40,50,60,70,80,90,100]
+  - HealthRefundOnHitChampionMonsterPercent: [1,1,1,1,1,1,1]
+  - HealthRefundOnHitMinionPercent: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+
+[Nomes de todos os mSpellCalculations]: HealthRestoreOnHitChampionMonster, HealthRestoreOnHitMinion
+
+================ Udyr :: OnHitDamage ================
+
+--- Habilidade: Characters/Udyr/Spells/UdyrQAbility/UdyrQ
+cooldownTime=[6,6,6,6,6,6,6]
+
+[mSpellCalculations.OnHitDamage] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "BaseDamage",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mCoefficient": 0.20000000298023224,
+   "__type": "StatByCoefficientCalculationPart"
+  },
+  {
+   "mStat": 12,
+   "mStatFormula": 2,
+   "mDataValue": "OnHitBonusHPRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  }
+ ],
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - AttackSpeedBase: [0.07999999821186066,0.20000000298023224,0.3199999928474426,0.4399999976158142,0.5600000023841858,0.6800000071525574,0.800000011920929]
+  - AttackSpeedDurationBase: [4,4,4,4,4,4,4]
+  - AttackSpeedDurationEmpowered: [4,4,4,4,4,4,4]
+  - MaxHPOnHitBase: [0.019999999552965164,0.029999999329447746,0.03999999910593033,0.05000000074505806,0.05999999865889549,0.07000000029802322,0.07999999821186066]
+  - RepeatBouncePenalty: [1,1,1,1,1,1,1]
+  - LightningAPRatio: [0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251]
+  - Bounces: [6,6,6,6,6,6,6]
+  - BounceRange: [450,450,450,450,450,450,450]
+  - BaseDamage: [0,6,12,18,24,30,36]
+  - MaxHPADRatio: [0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775]
+  - Q2MaxHPADRatio: [0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257]
+  - AttackRange: [50,50,50,50,50,50,50]
+  - LightningDamageLevel1: [0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873]
+  - LightningDamageLevel18: [0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746]
+  - EmpoweredBonusASLevel1: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224]
+  - EmpoweredBonusASLevel18: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071]
+  - OnHitBonusHPRatio: [0.00800000037997961,0.009999999776482582,0.012000000104308128,0.014000000432133675,0.01600000075995922,0.017999999225139618,0.019999999552965164]
+
+[Nomes de todos os mSpellCalculations]: EmpoweredTotalAS, MonsterCap, {af259c48}, MaxHPOnHit1, EmpoweredLightningBonus, {ec11b8c6}, {f18e2661}, {ba540e22}, EmpoweredLightningBonusMax, MonsterNukeMinRCalc, OnHitDamage, Q2TotalOnHitHPDamage, LightningDamageToMinionsMin
+
+================ Udyr :: MaxHPOnHit1, Q2TotalOnHitHPDamage, EmpoweredLightningBonusMax, PercentHPBlast ================
+
+--- Habilidade: Characters/Udyr/Spells/UdyrRAbility/UdyrR
+cooldownTime=[6,6,6,6,6,6,6]
+
+[mSpellCalculations.PercentHPBlast] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mStartValue": 0.07999999821186066,
+   "mEndValue": 0.14000000059604645,
+   "__type": "ByCharLevelInterpolationCalculationPart"
+  },
+  {
+   "mDataValue": "StormAPRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "mPrecision": 1,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - BuffDuration: [4,4,4,4,4,4,4]
+  - SlowPotency: [0.11999999731779099,0.15000000596046448,0.18000000715255737,0.20999999344348907,0.23999999463558197,0.27000001072883606,0.30000001192092896]
+  - SlowDuration: [2,2,2,2,2,2,2]
+  - StormBaseDamage: [4,20,36,52,68,84,100]
+  - StormAPRatio: [0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775]
+
+[Nomes de todos os mSpellCalculations]: PercentHPBlast, StormDamage, EmpoweredSlow, PulseDamage, {817f8a73}, DamageToMinions_Scaling, {af259c48}, MonsterCap
+
+--- Habilidade: Characters/Udyr/Spells/UdyrQAbility/UdyrQ
+cooldownTime=[6,6,6,6,6,6,6]
+
+[mSpellCalculations.MaxHPOnHit1] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "MaxHPOnHitBase",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mDataValue": "MaxHPADRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "mPrecision": 1,
+ "__type": "GameCalculation"
+}
+
+[mSpellCalculations.EmpoweredLightningBonusMax] (JSON COMPLETO)
+{
+ "mSimpleTooltipCalculationDisplay": 6,
+ "mExpandedTooltipCalculationDisplay": 6,
+ "mFormulaParts": [
+  {
+   "mPart1": {
+    "mSubparts": [
+     {
+      "mDataValue": "LightningAPRatio",
+      "__type": "StatByNamedDataValueCalculationPart"
+     },
+     {
+      "StartDataValue": "LightningDamageLevel1",
+      "EndDataValue": "LightningDamageLevel18",
+      "__type": "{ee18a47b}"
+     }
+    ],
+    "__type": "SumOfSubPartsCalculationPart"
+   },
+   "mPart2": {
+    "mSubparts": [
+     {
+      "mNumber": 1,
+      "__type": "NumberCalculationPart"
+     },
+     {
+      "mPart1": {
+       "mSubparts": [
+        {
+         "mDataValue": "Bounces",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mNumber": -1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mPart2": {
+       "mDataValue": "RepeatBouncePenalty",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "__type": "ProductOfSubPartsCalculationPart"
+     }
+    ],
+    "__type": "SumOfSubPartsCalculationPart"
+   },
+   "__type": "ProductOfSubPartsCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "mPrecision": 1,
+ "__type": "GameCalculation"
+}
+
+[mSpellCalculations.Q2TotalOnHitHPDamage] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "MaxHPOnHitBase",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStartValue": 0.019999999552965164,
+   "mEndValue": 0.03999999910593033,
+   "__type": "ByCharLevelInterpolationCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mDataValue": "Q2MaxHPADRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 12,
+   "mStatFormula": 2,
+   "mCoefficient": 0.000009999999747378752,
+   "__type": "StatByCoefficientCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - AttackSpeedBase: [0.07999999821186066,0.20000000298023224,0.3199999928474426,0.4399999976158142,0.5600000023841858,0.6800000071525574,0.800000011920929]
+  - AttackSpeedDurationBase: [4,4,4,4,4,4,4]
+  - AttackSpeedDurationEmpowered: [4,4,4,4,4,4,4]
+  - MaxHPOnHitBase: [0.019999999552965164,0.029999999329447746,0.03999999910593033,0.05000000074505806,0.05999999865889549,0.07000000029802322,0.07999999821186066]
+  - RepeatBouncePenalty: [1,1,1,1,1,1,1]
+  - LightningAPRatio: [0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251]
+  - Bounces: [6,6,6,6,6,6,6]
+  - BounceRange: [450,450,450,450,450,450,450]
+  - BaseDamage: [0,6,12,18,24,30,36]
+  - MaxHPADRatio: [0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775]
+  - Q2MaxHPADRatio: [0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257]
+  - AttackRange: [50,50,50,50,50,50,50]
+  - LightningDamageLevel1: [0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873]
+  - LightningDamageLevel18: [0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746]
+  - EmpoweredBonusASLevel1: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224]
+  - EmpoweredBonusASLevel18: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071]
+  - OnHitBonusHPRatio: [0.00800000037997961,0.009999999776482582,0.012000000104308128,0.014000000432133675,0.01600000075995922,0.017999999225139618,0.019999999552965164]
+
+[Nomes de todos os mSpellCalculations]: EmpoweredTotalAS, MonsterCap, {af259c48}, MaxHPOnHit1, EmpoweredLightningBonus, {ec11b8c6}, {f18e2661}, {ba540e22}, EmpoweredLightningBonusMax, MonsterNukeMinRCalc, OnHitDamage, Q2TotalOnHitHPDamage, LightningDamageToMinionsMin
+
+================ Kayn :: SlayerDamage ================
+
+--- Habilidade: Characters/Kayn/Spells/KaynRAbility/KaynR
+cooldownTime=[120,120,100,80,0,0,0]
+
+[mSpellCalculations.SlayerDamage] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "SlayerMaxHPBaseDamage",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mDataValue": "SlayerMaxHPDamagerPer100AD",
+   "__type": "StatByNamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - BaseDamage: [50,150,250,350,450,550,650]
+  - MinimumInfestTime: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+  - InfestDuration: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+  - JumpOutDistance: [300,300,300,300,300,300,300]
+  - SlayerMaxHPBaseDamage: [0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448]
+  - SlayerMaxHPDamagerPer100AD: [0.0010000000474974513,0.0010000000474974513,0.0010000000474974513,0.0010000000474974513,0.0010000000474974513,0.0010000000474974513,0.0010000000474974513]
+  - SlayerHealPercent: [0.75,0.75,0.75,0.75,0.75,0.75,0.75]
+  - AssassinCastRange: [750,750,750,750,750,750,750]
+  - BaseCastRange: [550,550,550,550,550,550,550]
+  - AssassinJumpOutDistance: [500,500,500,500,500,500,500]
+  - AssCastRange: [750,750,750,750,750,750,750]
+
+[Nomes de todos os mSpellCalculations]: Damage, SlayerDamage, HealValue
+
+================ Sett :: MaxHealthDamageCalc ================
+
+--- Habilidade: Characters/Sett/Spells/SettQAbility/SettQ
+cooldownTime=[9,9,8,7,6,5,9]
+
+[mSpellCalculations.MaxHealthDamageCalc] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "EnemyMaxHealthDamage",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 2,
+   "mDataValue": "MaxHealthTADRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "mPrecision": 1,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - Duration: [4,4,4,4,4,4,4]
+  - BaseDamage: [0,10,20,30,40,50,60]
+  - StackCount: [1,1,1,1,1,1,1]
+  - HealthCost: [0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612]
+  - MSAmount: [0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896]
+  - MSDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+  - AdrenalineDecayLockTimer: [1,1,1,1,1,1,1]
+  - BaseHealthCost: [20,20,20,20,20,20,20]
+  - ADRatio: [1.2000000476837158,1.2000000476837158,1.2000000476837158,1.2000000476837158,1.2000000476837158,1.2000000476837158,1.2000000476837158]
+  - EnemyMaxHealthDamage: [0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776482582]
+  - QMinimumDamage: [5,10,15,20,25,30,35]
+  - MaxHealthTADRatio: [0.00004999999873689376,0.00009999999747378752,0.0001500000071246177,0.00019999999494757503,0.0002500000118743628,0.0003000000142492354,0.0003499999875202775]
+  - MaxHealthTADRatioTOOLTIP: [0.5,1,1.5,2,2.5,3,3.5]
+  - MonsterCap: [400,400,400,400,400,400,400]
+
+[Nomes de todos os mSpellCalculations]: MaxHealthDamageCalc, BonusEnemyMaxHealthDamage
+
+--- Habilidade: Characters/Sett/Spells/SettRAbility/SettR
+cooldownTime=[120,120,100,80,80,80,80]
+
+[mSpellCalculations.MaxHealthDamageCalc] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "MaxHealthDamage",
+   "__type": "NamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - GrabDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+  - MoveSpeedBonus: [800,800,800,800,800,800,800]
+  - MaxHealthDamage: [0.30000001192092896,0.4000000059604645,0.5,0.6000000238418579,0.699999988079071,0.800000011920929,0.8999999761581421]
+  - BaseDamage: [100,200,300,400,500,600,700]
+  - DistanceToFirstHit: [400,400,400,400,400,400,400]
+  - DistancePastFirstHit: [600,600,600,600,600,600,600]
+  - MaxPassiveStacks: [4,4,4,4,4,4,4]
+  - DelayBeforeDecay: [3,3,3,3,3,3,3]
+  - CarryDistancePerStack: [200,200,200,200,200,200,200]
+  - ResistAmount: undefined
+  - ResistDuration: [6,6,6,6,6,6,6]
+  - SlowAmount: [0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432]
+  - SlowDuration: [1,1,1,1,1,1,1]
+  - CraterDuration: [10,10,10,10,10,10,10]
+  - CraterRadius: [600,600,600,600,600,600,600]
+  - CraterMaxHaste: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579]
+  - CraterMaxSlow: [0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432,0.9900000095367432]
+  - CraterEdgeDamageReduction: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+  - CraterSweetSpotRadius: [125,125,125,125,125,125,125]
+
+[Nomes de todos os mSpellCalculations]: DamageCalc, MaxHealthDamageCalc, tooltipadratio_r
+
+================ KSante :: TotalMaxHealthDamage ================
+
+--- Habilidade: Characters/KSante/Spells/KSanteWAbility/KSanteW
+cooldownTime=[16,14,13,12,11,10,12]
+
+[mSpellCalculations.TotalMaxHealthDamage] (JSON COMPLETO)
+{
+ "mFormulaParts": [
+  {
+   "mDataValue": "MaxHealthDamage",
+   "__type": "NamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 1,
+   "mStatFormula": 2,
+   "mDataValue": "MaxHealthDamageResistRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  },
+  {
+   "mStat": 6,
+   "mStatFormula": 2,
+   "mDataValue": "MaxHealthDamageResistRatio",
+   "__type": "StatByNamedDataValueCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "mPrecision": -1,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - BaseDamage: [5,45,85,125,165,205,245]
+  - MaxHealthDamage: [0.07999999821186066,0.07999999821186066,0.07999999821186066,0.07999999821186066,0.07999999821186066,0.07999999821186066,0.07999999821186066]
+  - MaxHealthDamageResistRatio: [0.00019999999494757503,0.00019999999494757503,0.00019999999494757503,0.00019999999494757503,0.00019999999494757503,0.00019999999494757503,0.00019999999494757503]
+  - MaxDuration: [1,1,1,1,1,1,1]
+  - TimeToFullCharge: [0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421]
+  - DashSpeedBase: [1400,1400,1400,1400,1400,1400,1400]
+  - DashSpeedAO: [1800,1800,1800,1800,1800,1800,1800]
+  - VictimDashMod: [1.2999999523162842,1.2999999523162842,1.2999999523162842,1.2999999523162842,1.2999999523162842,1.2999999523162842,1.2999999523162842]
+  - MinKnockbackDuration: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+  - MaxKnockbackDuration: [1.75,1.75,1.75,1.75,1.75,1.75,1.75]
+  - KnockbackSpeed: [800,800,800,800,800,800,800]
+  - KnockbackDist: [125,125,125,125,125,125,125]
+  - KnockbackDistOnTopOfMod: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579]
+  - MinDashBase: [100,100,100,100,100,100,100]
+  - MaxDashBase: [450,450,450,450,450,450,450]
+  - MinDurationTOOLTIP: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645]
+  - AOMinDurationTOOLTIP: [0.75,0.75,0.75,0.75,0.75,0.75,0.75]
+  - HexflashBugfixLockout: [0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355]
+  - MinChargeTime: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645]
+  - RDamageIncreaseMin: [0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612,0.10000000149011612]
+  - RDamageIncreaseMax: [0.75,0.75,0.75,0.75,0.75,0.75,0.75]
+  - MinimumMinionDamage: [30,80,130,180,230,280,330]
+  - DamageReduction: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+  - RDamageReduction: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071]
+  - MaxMonsterDamage: [100,180,260,340,420,500,580]
+
+[Nomes de todos os mSpellCalculations]: TotalMaxHealthDamage
+
+================ Udyr :: EmpoweredLightningBonusMax ================
+
+--- Habilidade: Characters/Udyr/Spells/UdyrQAbility/UdyrQ
+cooldownTime=[6,6,6,6,6,6,6]
+
+[mSpellCalculations.EmpoweredLightningBonusMax] (JSON COMPLETO)
+{
+ "mSimpleTooltipCalculationDisplay": 6,
+ "mExpandedTooltipCalculationDisplay": 6,
+ "mFormulaParts": [
+  {
+   "mPart1": {
+    "mSubparts": [
+     {
+      "mDataValue": "LightningAPRatio",
+      "__type": "StatByNamedDataValueCalculationPart"
+     },
+     {
+      "StartDataValue": "LightningDamageLevel1",
+      "EndDataValue": "LightningDamageLevel18",
+      "__type": "{ee18a47b}"
+     }
+    ],
+    "__type": "SumOfSubPartsCalculationPart"
+   },
+   "mPart2": {
+    "mSubparts": [
+     {
+      "mNumber": 1,
+      "__type": "NumberCalculationPart"
+     },
+     {
+      "mPart1": {
+       "mSubparts": [
+        {
+         "mDataValue": "Bounces",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        {
+         "mNumber": -1,
+         "__type": "NumberCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mPart2": {
+       "mDataValue": "RepeatBouncePenalty",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "__type": "ProductOfSubPartsCalculationPart"
+     }
+    ],
+    "__type": "SumOfSubPartsCalculationPart"
+   },
+   "__type": "ProductOfSubPartsCalculationPart"
+  }
+ ],
+ "mDisplayAsPercent": true,
+ "mPrecision": 1,
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - AttackSpeedBase: [0.07999999821186066,0.20000000298023224,0.3199999928474426,0.4399999976158142,0.5600000023841858,0.6800000071525574,0.800000011920929]
+  - AttackSpeedDurationBase: [4,4,4,4,4,4,4]
+  - AttackSpeedDurationEmpowered: [4,4,4,4,4,4,4]
+  - MaxHPOnHitBase: [0.019999999552965164,0.029999999329447746,0.03999999910593033,0.05000000074505806,0.05999999865889549,0.07000000029802322,0.07999999821186066]
+  - RepeatBouncePenalty: [1,1,1,1,1,1,1]
+  - LightningAPRatio: [0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251,0.00005999999848427251]
+  - Bounces: [6,6,6,6,6,6,6]
+  - BounceRange: [450,450,450,450,450,450,450]
+  - BaseDamage: [0,6,12,18,24,30,36]
+  - MaxHPADRatio: [0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775,0.0003499999875202775]
+  - Q2MaxHPADRatio: [0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257,0.0005000000237487257]
+  - AttackRange: [50,50,50,50,50,50,50]
+  - LightningDamageLevel1: [0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873,0.014999999664723873]
+  - LightningDamageLevel18: [0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746,0.029999999329447746]
+  - EmpoweredBonusASLevel1: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224]
+  - EmpoweredBonusASLevel18: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071]
+  - OnHitBonusHPRatio: [0.00800000037997961,0.009999999776482582,0.012000000104308128,0.014000000432133675,0.01600000075995922,0.017999999225139618,0.019999999552965164]
+
+[Nomes de todos os mSpellCalculations]: EmpoweredTotalAS, MonsterCap, {af259c48}, MaxHPOnHit1, EmpoweredLightningBonus, {ec11b8c6}, {f18e2661}, {ba540e22}, EmpoweredLightningBonusMax, MonsterNukeMinRCalc, OnHitDamage, Q2TotalOnHitHPDamage, LightningDamageToMinionsMin
+
+================ Ambessa :: Q1Damage ================
+NENHUM calculo/DataValue com esse nome. Rode sem filtro com inspecionar_api.js ou tente outro nome.
+
+================ Irelia :: PassiveDamage ================
+NENHUM calculo/DataValue com esse nome. Rode sem filtro com inspecionar_api.js ou tente outro nome.
+
+================ Irelia :: OnHitBonus ================
+
+--- Habilidade: Characters/Irelia/Spells/IreliaPassiveAbility/IreliaPassive
+cooldownTime=[0,0,0,0,0,0,0]
+
+[mSpellCalculations.OnHitBonus] (JSON COMPLETO)
+{
+ "mSimpleTooltipCalculationDisplay": 6,
+ "mFormulaParts": [
+  {
+   "{91d404a5}": "OnHitBaseDamage",
+   "{b2cd0eb0}": "OnHitPerLevel",
+   "__type": "{b22609db}"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mCoefficient": 0.20000000298023224,
+   "__type": "StatByCoefficientCalculationPart"
+  }
+ ],
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - BuffDuration: [6,6,6,6,6,6,6]
+  - MaxStacks: [4,4,4,4,4,4,4]
+  - OnHitStructureMod: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+  - OnHitBaseDamage: [10,10,10,10,10,10,10]
+  - OnHitPerLevel: [3,3,3,3,3,3,3]
+
+[Nomes de todos os mSpellCalculations]: SingleStackAS, OnHitBonus
+
+================ Irelia :: OnHitBonus ================
+
+--- Habilidade: Characters/Irelia/Spells/IreliaPassiveAbility/IreliaPassive
+cooldownTime=[0,0,0,0,0,0,0]
+
+[mSpellCalculations.OnHitBonus] (JSON COMPLETO)
+{
+ "mSimpleTooltipCalculationDisplay": 6,
+ "mFormulaParts": [
+  {
+   "{91d404a5}": "OnHitBaseDamage",
+   "{b2cd0eb0}": "OnHitPerLevel",
+   "__type": "{b22609db}"
+  },
+  {
+   "mStat": 2,
+   "mStatFormula": 2,
+   "mCoefficient": 0.20000000298023224,
+   "__type": "StatByCoefficientCalculationPart"
+  }
+ ],
+ "__type": "GameCalculation"
+}
+
+[Todos os DataValues]
+  - BuffDuration: [6,6,6,6,6,6,6]
+  - MaxStacks: [4,4,4,4,4,4,4]
+  - OnHitStructureMod: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+  - OnHitBaseDamage: [10,10,10,10,10,10,10]
+  - OnHitPerLevel: [3,3,3,3,3,3,3]
+
+[Nomes de todos os mSpellCalculations]: SingleStackAS, OnHitBonus

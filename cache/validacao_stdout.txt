@@ -1,0 +1,128 @@
+=== AUDITORIA AUTOMATICA DO MOTOR v4 (6.8s) ===
+Campeoes carregados: 173 | .bin lidos: 173 | CDragon pt_br lidos: 173
+
+--- 1. ANOMALIAS DE PARSE & STATS (NV.6 SEM ITENS) ---
+Sem dano no .bin e sem hook dedicado (0): NENHUM
+Lutadores/Tanques com HP Nv.6 < 980 (1): Gnar (917.1 HP)
+
+Top 10 MAIOR DPS Nv.6 (checar se ha algum valor absurdo > 230):
+  1.  Karthus        JNG   DPS=191.1   Burst3s=647.8   HP=1119.5  CC=0s
+  2.  Shyvana        JNG   DPS=165.6   Burst3s=679.9   HP=1065.3  CC=0.63s
+  3.  Fiddlesticks   JNG   DPS=153.3   Burst3s=812.2   HP=1133.7  CC=1.5s
+  4.  Nunu           JNG   DPS=151.4   Burst3s=862.9   HP=1030.5  CC=1.1s
+  5.  Sion           TOP   DPS=148.7   Burst3s=839.7   HP=1095.3  CC=1.07s
+  6.  Darius         TOP   DPS=146.8   Burst3s=640.3   HP=1167.3  CC=0.57s
+  7.  Velkoz         SUP   DPS=143.1   Burst3s=723.9   HP=1057.9  CC=0.66s
+  8.  KogMaw         ADC   DPS=142.3   Burst3s=762.4   HP=1091.1  CC=0s
+  9.  Heimerdinger   MID   DPS=140.4   Burst3s=800.6   HP=1037.8  CC=1.62s
+  10. Garen          TOP   DPS=136.6   Burst3s=765.6   HP=1142.1  CC=0s
+
+Top 10 MENOR DPS Nv.6 (nao-encantadores, checar kits sub-parseados < 105):
+  1.  Taric          SUP   DPS=35.4    Burst3s=169.5   binSlots=1/1 hook=false
+  2.  Senna          SUP   DPS=44.8    Burst3s=231     binSlots=3/3 hook=false
+  3.  Aphelios       ADC   DPS=48.3    Burst3s=209.8   binSlots=1/1 hook=false
+  4.  Bard           SUP   DPS=50.7    Burst3s=264.2   binSlots=1/1 hook=false
+  5.  Tryndamere     TOP   DPS=53.9    Burst3s=218.7   binSlots=1/1 hook=false
+  6.  Akshan         MID   DPS=54.2    Burst3s=245.7   binSlots=3/3 hook=false
+  7.  Sivir          ADC   DPS=54.5    Burst3s=239.4   binSlots=2/2 hook=false
+  8.  Lulu           SUP   DPS=55.3    Burst3s=296     binSlots=2/2 hook=false
+  9.  Udyr           JNG   DPS=55.4    Burst3s=284.1   binSlots=2/2 hook=false
+  10. Naafiri        MID   DPS=55.5    Burst3s=247.1   binSlots=4/4 hook=false
+
+Top 10 MAIOR CC (kitCcSec):
+  1.  Lillia         JNG   CC=2.35s
+  2.  Malzahar       MID   CC=2.35s
+  3.  Morgana        SUP   CC=2.35s
+  4.  KSante         TOP   CC=2.11s
+  5.  Poppy          TOP   CC=2.08s
+  6.  Karma          SUP   CC=2.05s
+  7.  Rammus         JNG   CC=1.99s
+  8.  Ekko           JNG   CC=1.98s
+  9.  Xerath         MID   CC=1.98s
+  10. Zoe            MID   CC=1.98s
+
+--- 2. BATERIA DE MATCHUPS CLASSICOS (NV.6 SEM ITENS) ---
+  [OK    ] Darius x Garen      57%   (3s:48%  8s:64% ) | esp:50-62%   | HP:1167/1142 | D8s:1325/1048 | kiteA:1
+  [OK    ] Darius x Chogath    60%   (3s:51%  8s:67% ) | esp:52-65%   | HP:1167/1080 | D8s:1318/938 | kiteA:1
+  [ALERTA] Darius x Vayne      71%   (3s:68%  8s:76% ) | esp:34-50%   | HP:1167/1032 | D8s:1275/627 | kiteA:0.67
+  [ALERTA] Darius x Caitlyn    53%   (3s:49%  8s:57% ) | esp:34-52%   | HP:1167/1068 | D8s:1232/852 | kiteA:0.56
+  [OK    ] Kled x Darius       45%   (3s:51%  8s:43% ) | esp:38-54%   | HP:1439/1167 | D8s:750/1319 | kiteA:1
+  [OK    ] Jax x Darius        49%   (3s:53%  8s:45% ) | esp:42-56%   | HP:1122/1167 | D8s:1071/1158 | kiteA:1
+  [OK    ] Aatrox x Darius     42%   (3s:48%  8s:40% ) | esp:42-58%   | HP:1165/1167 | D8s:757/1311 | kiteA:1
+  [OK    ] Chogath x Garen     49%   (3s:49%  8s:48% ) | esp:44-58%   | HP:1080/1142 | D8s:947/1035 | kiteA:1
+  [OK    ] Ahri x Zed          48%   (3s:50%  8s:43% ) | esp:44-58%   | HP:1066/1110 | D8s:580/709 | kiteA:1
+  [OK    ] Orianna x Yasuo     53%   (3s:55%  8s:52% ) | esp:42-58%   | HP:1065/1090 | D8s:641/657 | kiteA:1
+  [OK    ] Syndra x Yone       58%   (3s:59%  8s:53% ) | esp:44-58%   | HP:1043/1100 | D8s:663/610 | kiteA:1
+  [OK    ] LeeSin x Sejuani    62%   (3s:56%  8s:65% ) | esp:48-62%   | HP:1137/1145 | D8s:1174/884 | kiteA:1
+  [OK    ] Viego x Amumu       51%   (3s:46%  8s:57% ) | esp:48-62%   | HP:1126/1121 | D8s:787/690 | kiteA:1
+  [ALERTA] Singed x Darius     20%   (3s:24%  8s:17% ) | esp:36-52%   | HP:1094/1167 | D8s:459/1350 | kiteA:1
+  >> Placar Matchups Classicos: 11/14 dentro da faixa realista
+
+--- 3. BOT LANE 2v2 (ADC Nv.6 + SUP Nv.5) ---
+  Jinx+Lulu vs Jhin+Velkoz           Azul=45%   | TTK=4.8s vs 4s | Escudo=369 vs 369 | Hyper+Encantador vs Poke (nao pode ser stomp de Velkoz)
+  Draven+Nautilus vs Jhin+Velkoz     Azul=40%   | TTK=6.1s vs 4.3s | Escudo=369 vs 369 | Engage forte deve punir Velkoz fragil
+  Caitlyn+Lux vs Kaisa+Leona         Azul=54%   | TTK=4.7s vs 5.1s | Escudo=197 vs 197 | Poke vs Engage equilibrado
+  Vayne+Milio vs Caitlyn+Morgana     Azul=38%   | TTK=7.9s vs 4.8s | Escudo=997 vs 875 | Cait+Morg pressiona cedo mas Milio segura
+
+--- 4. AUDITORIA DE 1o ITEM (NV.11) & FEITICO (NV.6) ---
+  Singed      TOP  aaUp=0.26  | Item1: Ampulheta de Zhonya          (42.4%) | Spell: Incendiar (35%)    vs Teleporte (31%)
+  Aatrox      TOP  aaUp=0.72  | Item1: Sedenta por Sangue           (68.4%) | Spell: Incendiar (55.6%)  vs Teleporte (54%)
+  Camille     TOP  aaUp=0.84  | Item1: Armadura Sangrenta do Susera (55.4%) | Spell: Incendiar (46.6%)  vs Teleporte (44.4%)
+  Darius      TOP  aaUp=0.74  | Item1: Hidra Titânica               (77%) | Spell: Incendiar (65.2%)  vs Teleporte (63.8%)
+  Ornn        TOP  aaUp=0.54  | Item1: Hidra Titânica               (53.6%) | Spell: Incendiar (44.2%)  vs Teleporte (41.4%)
+  Chogath     TOP  aaUp=0.56  | Item1: Armadura de Warmog           (70.8%) | Spell: Incendiar (53.2%)  vs Teleporte (52%)
+  Kled        TOP  aaUp=0.95  | Item1: Gume do Infinito             (74.2%) | Spell: Incendiar (56.4%)  vs Teleporte (54.8%)
+  Jax         TOP  aaUp=0.95  | Item1: Pistola Laminar Hextec       (75.2%) | Spell: Incendiar (62.2%)  vs Teleporte (60.2%)
+  Ahri        MID  aaUp=0.34  | Item1: Armadura de Warmog           (57.2%) | Spell: Incendiar (45.6%)  vs Barreira (45.2%)
+  Orianna     MID  aaUp=0.4   | Item1: Ampulheta de Zhonya          (62.4%) | Spell: Incendiar (48.2%)  vs Barreira (47.8%)
+  Zed         MID  aaUp=0.64  | Item1: Serrespada Quimiopunk        (55.2%) | Spell: Incendiar (45%)    vs Barreira (44.2%)
+  Jinx        ADC  aaUp=0.95  | Item1: Sedenta por Sangue           (66.6%) | Spell: Barreira (56.4%)   vs Curar (54.2%)
+  Jhin        ADC  aaUp=0.88  | Item1: Serrespada Quimiopunk        (69.4%) | Spell: Barreira (57.2%)   vs Curar (56%)
+  Lulu        SUP  aaUp=0.48  | Item1: Ímpeto Cósmico               (50.2%) | Spell: Incendiar (41.4%)  vs Exaustao (38.2%)
+  Nautilus    SUP  aaUp=0.48  | Item1: Presságio de Randuin         (54.8%) | Spell: Incendiar (48.4%)  vs Exaustao (45%)
+
+--- 5. COMPARATIVO DE TEAM FIGHT 5v5 (TROCA ISOLADA NO TIME BASE) ---
+  Ornn        (TOP) Score=47.4%  (Neutra 48.2% | Engage 39.8% | vs Engage 55.3%)
+  Darius      (TOP) Score=57%    (Neutra 56.5% | Engage 52.6% | vs Engage 63.4%)
+  Chogath     (TOP) Score=55.6%  (Neutra 53.8% | Engage 52.7% | vs Engage 62.4%)
+  Malphite    (TOP) Score=50.5%  (Neutra 51.8% | Engage 42.4% | vs Engage 58.2%)
+  Orianna     (MID) Score=54.3%  (Neutra 55.3% | Engage 43.2% | vs Engage 66.2%)
+  Zed         (MID) Score=49.2%  (Neutra 50.4% | Engage 39.7% | vs Engage 59%)
+  Lulu        (SUP) Score=48%    (Neutra 49% | Engage 40% | vs Engage 56.1%)
+  Milio       (SUP) Score=50.6%  (Neutra 50.9% | Engage 41.1% | vs Engage 62%)
+  Velkoz      (SUP) Score=54.1%  (Neutra 52.5% | Engage 51.2% | vs Engage 60.7%)
+
+--- 6. TRACOS TATICOS DERIVADOS DO .BIN (conferir se a lista faz sentido) ---
+  aoeEngage   (56): Aatrox, Ahri, Amumu, Anivia, Aurora, Brand, Braum, Caitlyn, Chogath, Ekko, Elise, Fiddlesticks, Heimerdinger, Ivern, Jhin, Jinx, KSante, Kalista, Karma, Kayn, Leblanc, Lillia, Lissandra, Lulu, Lux, Malphite, Malzahar, Morgana, Nami, Nunu, Pantheon, Qiyana, Rakan, RekSai, Renata, Sejuani, Senna, Seraphine, Sett, Shaco, Sona, Soraka, Swain, Syndra, TahmKench, Urgot, Varus, Vayne, Veigar, Viktor, Xerath, Yasuo, Zac, Zilean, Zoe, Zyra
+  isEngage    (61): Alistar, Ambessa, Amumu, Aurora, Blitzcrank, Braum, Briar, Camille, Chogath, Darius, DrMundo, Galio, Garen, Gnar, Gragas, Hecarim, Illaoi, Ivern, JarvanIV, KSante, Leona, Malphite, Maokai, MonkeyKing, Nasus, Nautilus, Neeko, Nunu, Olaf, Ornn, Pantheon, Poppy, Pyke, Rakan, Rammus, RekSai, Rell, Renekton, Sejuani, Sett, Shen, Shyvana, Singed, Sion, Skarner, TahmKench, Taliyah, Taric, Thresh, Trundle, Udyr, Urgot, Vi, Volibear, Warwick, XinZhao, Yasuo, Yone, Yorick, Yuumi, Zac
+  initiator   (31): Alistar, Ambessa, Amumu, Aurora, Briar, Camille, Galio, Gragas, Hecarim, Ivern, KSante, Malphite, Maokai, Nautilus, Neeko, Ornn, Pantheon, Poppy, Pyke, Rakan, Rammus, Shen, Sion, Skarner, Taliyah, Udyr, Urgot, Vi, Yasuo, Yone, Yuumi
+  antiTank    (23): Amumu, Belveth, Camille, Chogath, Evelynn, Fiddlesticks, Garen, Kayn, Kindred, Kled, KogMaw, LeeSin, Locke, Sett, Shen, Shyvana, Smolder, Udyr, Varus, Vayne, Viego, Yone, Yorick
+  healers     (63): Aatrox, Ahri, Ambessa, Bard, Belveth, Briar, Camille, Cassiopeia, Chogath, Darius, DrMundo, Ekko, Fiddlesticks, Fiora, Gangplank, Hecarim, Irelia, Janna, KSante, Karma, Kayle, Kayn, Khazix, Kindred, Lillia, Lissandra, Locke, Lulu, MasterYi, Milio, Mordekaiser, Nami, Nasus, Nidalee, Nilah, Nunu, Rakan, Renata, Renekton, Rengar, Senna, Seraphine, Shyvana, Sivir, Smolder, Sona, Soraka, Swain, Sylas, TahmKench, Talon, Taric, Tryndamere, Udyr, Viego, Vladimir, Volibear, Warwick, Yorick, Yuumi, Zaahen, Zilean, Zyra
+  poke        (64): Ahri, Akshan, Aurora, Brand, Braum, Caitlyn, Cassiopeia, Corki, Diana, Ekko, Ezreal, Fiddlesticks, Galio, Gragas, Graves, Heimerdinger, Irelia, Ivern, Jinx, Kalista, Karma, Karthus, Kayle, Kled, KogMaw, Leona, Locke, Lucian, Lux, Maokai, Mel, Morgana, Naafiri, Nami, Nautilus, Neeko, Nidalee, Nocturne, Orianna, Ornn, Qiyana, Renata, Rengar, Rumble, Seraphine, Shyvana, Sion, Smolder, Sona, Soraka, Swain, Syndra, TahmKench, Taliyah, Urgot, Varus, Veigar, Velkoz, Vex, Xerath, Zeri, Ziggs, Zoe, Zyra
+  enchanter   (16): Annie, Hwei, Ivern, Janna, Karma, Milio, Morgana, Nami, Orianna, Rakan, Renata, Seraphine, Sona, Soraka, Yuumi, Zilean
+  antiTank por causa (fixo = %vida fixo | attr = %vida escalado por atributo | pct = fórmula percentual | verd = dano verdadeiro):
+    Amumu        fixo=1 attr=0 pct=0 verd=1
+    Belveth      fixo=1 attr=0 pct=0 verd=2
+    Camille      fixo=1 attr=0 pct=1 verd=0
+    Chogath      fixo=1 attr=0 pct=0 verd=1
+    Evelynn      fixo=2 attr=0 pct=0 verd=0
+    Fiddlesticks fixo=3 attr=0 pct=0 verd=0
+    Garen        fixo=1 attr=0 pct=0 verd=1
+    Kayn         fixo=1 attr=0 pct=1 verd=0
+    Kindred      fixo=2 attr=0 pct=0 verd=0
+    Kled         fixo=1 attr=0 pct=1 verd=0
+    KogMaw       fixo=1 attr=0 pct=1 verd=1
+    LeeSin       fixo=2 attr=0 pct=0 verd=0
+    Locke        fixo=1 attr=0 pct=0 verd=1
+    Sett         fixo=2 attr=0 pct=0 verd=1
+    Shen         fixo=2 attr=0 pct=0 verd=0
+    Shyvana      fixo=1 attr=0 pct=1 verd=1
+    Smolder      fixo=0 attr=0 pct=2 verd=2
+    Udyr         fixo=1 attr=1 pct=1 verd=0
+    Varus        fixo=2 attr=0 pct=0 verd=0
+    Vayne        fixo=0 attr=0 pct=1 verd=1
+    Viego        fixo=2 attr=0 pct=0 verd=0
+    Yone         fixo=2 attr=0 pct=0 verd=0
+    Yorick       fixo=1 attr=0 pct=1 verd=0
+
+Relatorio salvo em: C:\Users\Guilherme\Downloads\oracle_corrigido\cache\validacao_simulador.txt

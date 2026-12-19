@@ -1,0 +1,309 @@
+==================== Vayne ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] texto: Vayne caça implacavelmente os malfeitores, ganhando Velocidade de Movimento ao se deslocar em direção a Campeões inimigos próximos.
+TRACOS: aoeEngage=true isEngage=false initiator=false antiTank=true healer=false poke=false enchanter=false
+  [Q] Rolamento | cd=[6,5,4] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano phys [ADRatioBonus] flat=0 tAD=1.25 bAD=0 AP=0.5 %HP=0
+       dvObj: totaladratio=0.8500000238418579, duration=3, apratio=0.5
+       texto: Vayne faz um rolamento curto e causa @ADRatioBonus@ de Dano Físico adicional no próximo Ataque.Esta Habilidade ativa efeitos ao causar dano.@SpellModifierDescriptionAppend@
+  [W] Dardos de Prata | cd=[9,8,7] | tagDano=true hasDamage=true | nthHit=3 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano true [TotalDamage] flat=0.1 [%] tAD=0 bAD=0 AP=0 %HP=0
+       dvObj: maxhealthratio=0.03999999910593033, damagefloor=40, damagevsmonsters=140, debuffduration=3.5
+       texto: Passivo: cada terceiro Ataque ou Habilidade consecutivo contra um inimigo causa @TotalDamage@ da Vida máxima como Dano Verdadeiro adicional.@SpellModifierDescriptionAppend@
+  [E] Condenar | cd=[20,18,16] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1.5,1.5,1.5,1.5,1.5]
+       dano phys [TotalDamage] flat=190 tAD=0 bAD=0.5 AP=0 %HP=0
+       dano phys [EmpoweredDamageTT] flat=285 tAD=0 bAD=0.75 AP=0 %HP=0
+       dvObj: damage=50, stundamage=1.5, stunduration=1.5, knockbackdistance=475
+       texto: Vayne dispara um projétil que Empurra e causa @TotalDamage@ de Dano Físico. Se o alvo colidir com um terreno, ele sofrerá @EmpoweredDamageTT@ de Dano Físico adicional e será Atordoado por @StunDuration@s. @SpellModifierDescriptionAppend@
+  [R] Hora Final | cd=[100,85,70] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0]
+       dano phys [BonusAttackDamage] flat=65 tAD=0 bAD=0 AP=0 %HP=0
+       dvObj: bonusattackdamage=35, baseduration=8, tumblestealthduration=1, movementspeed=90, durationtoadd=4, damagedmarkerduration=3, tumblecdreduction=30
+       texto: Vayne recebe @BonusAttackDamage@ de Dano de Ataque por @BaseDuration@s, estendendo-se em @DurationToAdd@s sempre que um Campeão a quem ela tiver causado dano for abatido dentro de @DamagedMarkerDuration@s. Além disso, durante esse efeito:Caçadora Noturna concede @MovementSpeed@ de Velocidade de Movimento.O Tempo de Recarga de Rolamento é reduzido em @TumbleCDReduction@% e concede Invisibilidade por @TumbleStealthDura
+
+==================== Syndra ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] calc StacksPerProc flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=1 -> NAO MAPEADO
+  [P] calc ManaPerProc flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=40 -> NAO MAPEADO
+  [P] texto: Syndra coleta Farpas de Ira ao subir de nível ou causar dano a inimigos, aprimorando as próprias habilidades.Esfera Negra: Syndra pode segurar uma carga adicional.Força de Vontade: Dano Verdadeiro adicional.Dispersar os Fracos: largura aumentada e causa Lentidão a todos os alvos.Poder Irrestrito: executa alvos com a Vida baixa.
+TRACOS: aoeEngage=true isEngage=false initiator=false antiTank=false healer=false poke=true enchanter=false
+  [Q] Esfera Negra | cd=[7,7,7] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [TotalDamage] flat=230 tAD=0 bAD=0 AP=0.699999988079071 %HP=0
+       dvObj: upgrade1maxammo=2, upgrade2maxammo=3, sphereduration=6, basedamage=90
+       texto: Syndra conjura uma Esfera Negra, causando @TotalDamage@ de Dano Mágico. A Esfera Negra dura @SphereDuration@s e pode ser manipulada por outras Habilidades de Syndra.@spell.SyndraPassive:Q1UpgradeThreshold@ Farpas de Ira: Syndra pode armazenar até @Upgrade1MaxAmmo@ cargas de Esfera Negra.@SpellModifierDescriptionAppend@
+  [W] Força de Vontade | cd=[12,11,10] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano magic [ThrowDamage] flat=190 tAD=0 bAD=0 AP=0.6499999761581421 %HP=0
+       dvObj: baseslow=25, slowduration=1.5, basedamage=70, extraspherepickupradius=450
+       texto: Syndra apanha uma Esfera Negra, tropa inimiga ou monstro não épico. Ela arrasta consigo o alvo apanhado e pode Reconjurar em até 5s.Reconjuração: Syndra arremessa o alvo apanhado, causando @ThrowDamage@ de Dano Mágico e @TotalSlowAmount@% de Lentidão por @f2@s.@spell.SyndraPassive:WUpgradeThreshold@ Farpas de Ira: a Habilidade causa @TOOLTIPONLYPassiveBonusPercent@ de Dano Verdadeiro adicional.@SpellModifierDescripti
+  [E] Dispersar os Fracos | cd=[15,15,15] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1.25,1.25,1.25,1.25,1.25]
+       dano magic [TotalDamage] flat=200 tAD=0 bAD=0 AP=0.6000000238418579 %HP=0
+       dvObj: coneangle=56, stunduration=1.25, upgradedslowduration=1.25, upgradedslowamount=0.699999988079071, upgradedconeangle=84, basedamage=60, apratio=0.6000000238418579
+       texto: Syndra projeta uma onda de força, Empurrando inimigos e Esferas Negras e causando @TotalDamage@ de Dano Mágico.Esferas Negras impelidas Atordoam inimigos por @StunDuration@s e causam @TotalDamage@ de Dano Mágico.@spell.SyndraPassive:EUpgradeThreshold@ Farpas de Ira: a Habilidade ganha largura aumentada e causa @UpgradedSlowAmount*100@% de Lentidão a inimigos por @UpgradedSlowDuration@s.@SpellModifierDescriptionAppend
+  [R] Poder Irrestrito | cd=[120,100,80] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dano magic [DamageCalc] flat=688 tAD=0 bAD=0 AP=0.8600000128149987 %HP=0
+       dvObj: damagepersphere=80, maxspherestouse=7, upgradeexecutethreshold=0.15000000596046448, qhasteperrank=10, tooltiponlytotalqhaste=10, minspherestouse=3, apratio=0.20000000298023224
+       texto: Passivo: Esfera Negra recebe @QHastePerRank@ de Aceleração de Habilidade adicional por cada ranque de Poder Irrestrito.Syndra libera todo o seu poder cataclísmico, arremessando em um Campeão inimigo as 3 Esferas Negras que a orbitam e até outras 4 que estejam próximas. Cada Esfera Negra causa @DamageCalc@ de Dano Mágico (máximo de @MaxDamageCalc@ de Dano Mágico).@spell.SyndraPassive:RUpgradeThreshold@ Farpas de Ira: 
+
+==================== Yone ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] calc CurrentCritDamage flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] texto: Yone causa Dano Mágico a cada segundo Ataque. Além disso, sua Chance de Acerto Crítico é aumentada.
+TRACOS: aoeEngage=false isEngage=true initiator=true antiTank=true healer=false poke=false enchanter=false
+  [Q] Aço Mortal | cd=[4,4,4] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=false cc=[0.75,0.75,0.75,0.75,0.75]
+       dano phys [QDamage] flat=125 tAD=1.0499999523162842 bAD=0 AP=0 %HP=0
+       dvObj: basedamage=25, adratio=1.0499999523162842, width=80, buffduration=6, q3maxdistance=450, q3mindistance=450, q3dashspeed=1500, q3aoesize=100, qattackspeedcdpercent=0.6000000238418579, qattackspeedcdmax=0.666670024394989, qattackspeedcastreductionpercent=0.4166699945926666, qattackspeedcastreductionmax=0.5, qbasecasttime=0.3499999940395355, q3knockupheight=0.5, q3knockupduration=0.75
+       texto: Yone golpeia à frente, causando @QDamage@ de Dano Físico.Ao contato, concede um acúmulo por @BuffDuration@s. Com 2 acúmulos, essa Habilidade faz Yone avançar com uma corrente de vento que Arremessa ao Ar os inimigos por @Q3KnockupDuration@s e causa @QDamage@ de Dano Físico. @SpellModifierDescriptionAppend@
+  [W] Fenda Espiritual | cd=[14,14,14] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano phys [BaseDamage*0.5+MaxHealthDamage*50] flat=25 tAD=0 bAD=0 AP=0 %HP=0.05999999865889549
+       dano magic [BaseDamage*0.5+MaxHealthDamage*50] flat=25 tAD=0 bAD=0 AP=0 %HP=0.05999999865889549
+       dvObj: basedamage=10, minionmod=0.25, healthstealmultiplier=1, conewidth=40, wattackspeedcdpercent=0.6000000238418579, wattackspeedcdmax=0.5714200139045715, wattackspeedcastreductionpercent=0.4166699945926666, wattackspeedcastreductionmax=0.5, wbasecasttime=0.5, wcritmultiplier=0.800000011920929, maxhealthdamage=0.07999999821186066, baseshield=10, firstchampshieldmultiplier=1, secondchampshieldmultiplier=0.5, shieldduration=1.5, shieldbadratio=0.6499999761581421
+       texto: Yone desfere um golpe à frente, causando @BaseDamage*0.5@ + @MaxHealthDamage*50@% da Vida máxima como Dano Físico e @BaseDamage*0.5@ + @MaxHealthDamage*50@% da Vida máxima como Dano Mágico.Caso Yone atinja um inimigo, recebe @WShield@ de Escudo por @ShieldDuration@s. O valor total do Escudo aumenta a cada Campeão atingido. @SpellModifierDescriptionAppend@
+  [E] Desatar da Alma | cd=[22,19,16] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=false cc=[0,0,0,0,0]
+       dvObj: returntimer=5, movementspeed=0.30000001192092896, deathmarkbase=20, deathmarkpercent=0.25, recastlockout=0.5, edashrange=300, edashspeed=1200, onhitincrease=0.25, startingms=0.10000000149011612, missinghealthpercent=0.25
+       texto: Yone assume a forma espiritual por @ReturnTimer@s, deixando o corpo para trás pela duração da Habilidade e recebendo @StartingMS*100@% - @MovementSpeed*100@% de Velocidade de Movimento crescente. Quando a forma espiritual termina, Yone retorna para o corpo e repete @DeathmarkPercent*100@% de todo o dano de Ataques e Habilidades que tiver causado a Campeões enquanto estava na forma espiritual. Você pode Reconjurar est
+  [R] Destino Selado | cd=[120,100,80] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=true cc=[0.65,0.65,0.65]
+       dano phys [TooltipDamage] flat=300 tAD=0 bAD=0.4000000059604645 AP=0 %HP=0
+       dano magic [TooltipDamage] flat=300 tAD=0 bAD=0.4000000059604645 AP=0 %HP=0
+       dvObj: basedamage=200, adratio=0.800000011920929, blinkdistancebehindtarget=200, width=225, rknockupheight=0.5, rknockupduration=0.75, rknocktowardsspeed=3000, rknocktowardsdampener=0.800000011920929
+       texto: Yone atinge todos os inimigos que estiverem no caminho, causando @TooltipDamage@ de Dano Físico e @TooltipDamage@ de Dano Mágico, teleportando-se para trás do último Campeão atingido e arremessando ao ar os inimigos, puxando-os na direção de Yone.@SpellModifierDescriptionAppend@
+
+==================== Singed ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] texto: Ao passar por Campeões próximos, Singed ganha Velocidade de Movimento.
+TRACOS: aoeEngage=false isEngage=true initiator=false antiTank=false healer=false poke=false enchanter=false
+  [Q] Rastro de Veneno | cd=[9,8,7] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=true dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [DamagePerSecond] flat=60 tAD=0 bAD=0 AP=0.42500001192092896 %HP=0
+       dvObj: basedamagepersecond=20, apratiopersecond=0.42500001192092896, togglecooldown=1, cloudduration=3.25, poisonduration=2, tickspersecond=4, maxlingerticks=8
+       texto: Alternar: Singed deixa um rastro venenoso que causa @DamagePerSecond@ de Dano Mágico por segundo.@SpellModifierDescriptionAppend@
+  [W] Mega Adesivo | cd=[17,16,15] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dvObj: slowpercent=50, wduration=3, wradius=265, delayexecute=0.375
+       texto: Singed arremessa um líquido pegajoso, Prendendo ao chão os inimigos na área e causando a eles @SlowPercent@% de Lentidão por @WDuration@s.@SpellModifierDescriptionAppend@
+  [E] Lançar | cd=[10,9.5,9] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[1,1.25,1.5,1.75,2]
+       dano magic [BaseDamage+MaxHPDamage] flat=90 tAD=0 bAD=0 AP=0.550000011920929 %HP=0.08
+       dvObj: basedamagevalue=50, rootduration=1, maxhpdamage=6, flingdistance=420, nonchampiondamagecap=300
+       texto: Singed arremessa um inimigo para trás, causando @BaseDamage@ mais @MaxHPDamage@% da Vida máxima como Dano Mágico.Se Singed arremessar o alvo para seu Mega Adesivo, o alvo será Enraizado por @RootDuration@s.@SpellModifierDescriptionAppend@
+  [R] Poção da Insanidade | cd=[100,100,100] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dvObj: statamount=25, duration=25, grievousamount=0.4000000059604645, grievousduration=1
+       texto: Singed bebe uma mistura de compostos químicos potentes que concede a ele @StatAmount@ de Poder de Habilidade, Armadura, Resistência Mágica, Velocidade de Movimento, Regeneração de Vida e Regeneração de Mana por @Duration@s. Durante o efeito, o Rastro de Veneno de Singed também aplica @GrievousAmount*100@% de Feridas Dolorosas por @GrievousDuration@s.@SpellModifierDescriptionAppend@
+
+==================== Darius ====================
+PASSIVA: maxStacks=5 extraHp=false bonusAdMax=true asPorStack=false bleed=true onHit=false heal=false shield=false
+  [P] calc BleedDamagePerStack flat=0 tAD=0 bAD=0.25 AP=0 %HP=0 L6=18 -> bleedPerStackFormula
+  [P] calc NoxianMightBonusAD flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=55 -> bonusAdAtMaxFormula
+  [P] texto: Os Ataques e Habilidades de dano de Darius fazem os inimigos sangrarem, causando Dano Físico ao longo de 5s e acumulando até 5 vezes. Darius se enfurece e recebe uma grande quantidade de Dano de Ataque quando o alvo alcança o máximo de acúmulos.
+TRACOS: aoeEngage=false isEngage=true initiator=false antiTank=false healer=true poke=false enchanter=false
+  [Q] Dizimar | cd=[9,8,7] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano phys [BladeDamage] flat=170 tAD=1.3999999687075615 bAD=0 AP=0 %HP=0
+       dvObj: missinghealthheal=17, totaladratio=100, basedamage=50, innercircledamagepercent=35, missinghealpercent=51
+       texto: Darius se prepara e gira seu machado, causando @BladeDamage@ de Dano Físico com a lâmina e @HandleDamage@ de Dano Físico com o cabo. Inimigos atingidos pelo cabo não recebem um acúmulo de Hemorragia.Darius restaura @MissingHealthHeal@% da Vida perdida por Campeão inimigo ou monstro grande da selva atingido pela lâmina, até um máximo de @MissingHealPercent@%.@SpellModifierDescriptionAppend@
+  [W] Ataque Mutilador | cd=[5,5,5] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano phys [EmpoweredAttackDamage] flat=0 tAD=1.600000023841858 bAD=0 AP=0 %HP=0
+       dvObj: slowpercent=90, percentcdrefund=50, adratio=1.399999976158142, slowduration=1
+       texto: O próximo ataque de Darius causa @EmpoweredAttackDamage@ de Dano Físico e @SlowPercent@% de Lentidão por @SlowDuration@s.Caso a habilidade abata o alvo, o Custo de Mana é restituído e o Tempo de Recarga é reduzido em @PercentCDRefund@%.Esta Habilidade ativa efeitos ao causar dano.@SpellModifierDescriptionAppend@
+  [E] Apreender | cd=[26,23.5,21] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0.65,0.65,0.65,0.65,0.65]
+       dvObj: passivepercentarmorpen=20, slowpercent=40, slowduration=1
+       texto: Passivo: Darius recebe @PassivePercentArmorPen@% de Penetração de Armadura.Ativo: Darius maneja seu machado, Puxando, Arremessando ao ar e causando @SlowPercent@% de Lentidão por @SlowDuration@s.@SpellModifierDescriptionAppend@
+  [R] Guilhotina de Noxus | cd=[120,100,80] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=true cc=[0,0,0]
+       dano true [Damage] flat=581.25 tAD=0 bAD=1.1625 AP=0 %HP=0
+       dvObj: rbasedamage=125, rdamagepercentperhemostack=0.20000000298023224, rrecastduration=20
+       texto: Darius salta na direção de um inimigo e o atinge com um golpe letal, causando @Damage@ de Dano Verdadeiro. Para cada acúmulo de Hemorragia no alvo, a Habilidade causa @RDamagePercentPerHemoStack*100@% de dano adicional, até um máximo de @MaximumDamage@ de Dano Verdadeiro.Se isso abater o alvo, Darius pode Reconjurar a Habilidade uma vez dentro de @RRecastDuration@s. No ranque 3, a Habilidade não tem custo de Mana e a
+
+==================== Jax ====================
+PASSIVA: maxStacks=8 extraHp=false bonusAdMax=false asPorStack=true bleed=false onHit=false heal=false shield=false
+  [P] calc AttackSpeedPerStack flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.065 -> asPerStackFormula
+  [P] calc MaxBonusAttackSpeed flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.52 -> NAO MAPEADO
+  [P] calc BelvethVsJaxQuestRewardAttackSpeedPerStack flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.0058 -> NAO MAPEADO
+  [P] calc BelvethVsJaxQuestRewardAttackSpeed flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.0058 -> NAO MAPEADO
+  [P] texto: Os ataques básicos consecutivos de Jax continuamente aumentam sua Velocidade de Ataque.
+TRACOS: aoeEngage=false isEngage=false initiator=false antiTank=false healer=false poke=false enchanter=false
+  [Q] Salto Atacante | cd=[8,7.5,7] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=true cc=[0,0,0,0,0]
+       dano phys [TotalDamage] flat=225 tAD=0 bAD=1 AP=0 %HP=0
+       dvObj: damage=65
+       texto: Jax salta até uma unidade ou sentinela, causando @TotalDamage@ de Dano Físico caso seja um inimigo.@SpellModifierDescriptionAppend@
+  [W] Energizar | cd=[7,6,5] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [TotalDamage] flat=190 tAD=0 bAD=0 AP=0.6000000238418579 %HP=0
+       dvObj: damage=50, structuremod=0.5
+       texto: Jax acumula energia na arma, fazendo com que o próximo Ataque ou Salto Atacante cause @TotalDamage@ de Dano Mágico adicional.@SpellModifierDescriptionAppend@
+  [E] Contra-Ataque | cd=[17,15,13] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1,1,1,1,1]
+       dano magic [TotalDamage+PercentHealthDamage] flat=248 tAD=0 bAD=0 AP=1.0849999815225602 %HP=0.062000000000000006
+       dvObj: basedamage=40, stunduration=1, percentincreasedperdodge=0.20000000298023224, maxdodgesfordamageincrease=5, percenthealthdamage=4, dodgeduration=2, aoedamagereduction=25, apratio=0.699999988079071
+       texto: Jax adota uma postura defensiva por até @DodgeDuration@s, desviando de Ataques recebidos e sofrendo @AoEDamageReduction@% a menos de dano de Habilidades em área de ação. Depois de @DodgeDuration@s ou ao Reconjurar a Habilidade, Jax causa @TotalDamage@ + @PercentHealthDamage@% da Vida máxima como Dano Mágico e Atordoa inimigos próximos por @StunDuration@s. O dano é aumentado em @PercentIncreasedPerDodge*100@% por Ataq
+  [R] Grão-Mestre de Armas | cd=[110,100,90] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dano magic [OnHitDamage] flat=185 tAD=0 bAD=0 AP=0.6000000238418579 %HP=0
+       dano magic [SwingDamageTotal] flat=250 tAD=0 bAD=0 AP=1 %HP=0
+       dvObj: duration=8, passivebasedamage=75, passivefallofftime=2.5, baseresists=45, resistsperextratarget=20, mrmult=0.6000000238418579, swingdamagebase=100, aoesize=375, structuremod=0.5
+       texto: Passivo: todo terceiro Ataque dentro de @PassiveFallOffTime@s causa @OnHitDamage@ de Dano Mágico adicional. Ativo: Jax golpeia com a lanterna, causando @SwingDamageTotal@ de Dano Mágico aos inimigos próximos. Se acertar um Campeão, ele receberá @BaseArmor@ de Armadura e @BaseMR@ de Resistência Mágica, além de @BonusArmor@ de Armadura e @BonusMR@ de Resistência Mágica por Campeão adicional atingido por @Duration@s. Ne
+
+==================== Kled ====================
+PASSIVA: maxStacks=0 extraHp=true bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] calc DismountedMS flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=95 -> NAO MAPEADO
+  [P] calc SkaarlHealth flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=632.3529 -> extraHpFormula
+  [P] calc SkaarlRemountHealth flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.5 -> NAO MAPEADO
+  [P] calc DismountedResistBonus flat=4 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] calc MountCooldown flat=30 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] calc DismountedResistBonusMax flat=10 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] calc DismountedAttackPenalty flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.1 -> NAO MAPEADO
+  [P] texto: Kled fica em sua possante montaria, Skaarl, que toma dano por ele. Quando a Vida dela acaba, Kled desmonta.Enquanto desmontado, as habilidades de Kled mudam e ele causa menos dano a Campeões. Kled pode restaurar a coragem de Skaarl ao enfrentar inimigos. Quando a coragem chega ao máximo, Kled volta a montar em Skaarl com uma parte de sua Vida.
+TRACOS: aoeEngage=false isEngage=false initiator=false antiTank=true healer=false poke=true enchanter=false
+  [Q] Armadilha na Corda | cd=[11,10,9] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0.65,0.65,0.65,0.65,0.65]
+       dano phys [TotalDamage] flat=130 tAD=0 bAD=0.6000000238418579 AP=0 %HP=0
+       dano phys [TotalYankDamage] flat=260 tAD=0 bAD=1.2000000476837158 AP=0 %HP=0
+       dvObj: grievousamount=0.4000000059604645, grievousduration=5, slowamount=-0.30000001192092896, slowduration=2.5, courageperpellet=5, dismountedbasedamage=35, firsthitbasedamage=30, tetherpoptime=1.75, tetherpopdamagemultiplier=2, miniondamagemultiplier=1.5, missilespawncheckradius=60
+       texto: Montado: Kled arremessa uma armadilha de urso que causa @TotalDamage@ de Dano Físico e se prende ao primeiro Campeão inimigo ou monstro grande da selva atingido.Se ficar próximo a um inimigo preso por @TetherPopTime@s, Kled arrancará a armadilha, causando @TotalYankDamage@ de Dano Físico, Puxando e causando @SlowAmount*-100@% de Lentidão ao alvo por @SlowDuration@s.@SpellModifierDescriptionAppend@
+  [W] Tendências Violentas | cd=[13,12,11] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=4 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano phys [BaseFlatDamage+PercentDamage] flat=60 tAD=0 bAD=0 AP=0 %HP=0.06499999854713678 tgtBAd=0.0002 tgtBHp=0.00004
+       dvObj: wcooldown=13, champcooldownrefund=1.5, nonchampcooldownrefund=0.5, attackspeed=1.5, 4hitmaxhealthdamage=4.5, baseflatdamage=20, activeduration=4, monstercap=200
+       texto: Passivo: o próximo Ataque de Kled concede @AttackSpeed*100@% de Velocidade de Ataque por quatro Ataques ou @ActiveDuration@s.O quarto golpe causa @BaseFlatDamage@ + @PercentDamage@ da Vida máxima como Dano Físico.@SpellModifierDescriptionAppend@
+  [E] Justar | cd=[13,12,11] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=false cc=[0,0,0,0,0]
+       dano phys [TotalDamage] flat=135 tAD=0 bAD=0.550000011920929 AP=0 %HP=0
+       dvObj: dashspeed=600, basedamage=35, movespeed=0.5, movespeedduration=1, recastwindow=3, passthroughdistance=350, tetherrange=700
+       texto: Kled avança, causando @TotalDamage@ de Dano Físico aos inimigos que ele atravessar no caminho e puxando tropas e monstros pequenos.Se a Habilidade atingir um Campeão inimigo ou monstros grandes da selva, Kled recebe @MoveSpeed*100@% de Velocidade de Movimento por @MoveSpeedDuration@s e pode Reconjurar em até @RecastWindow@s para avançar de volta através do mesmo alvo.@SpellModifierDescriptionAppend@
+  [R] Avançaaaaaaar!!! | cd=[140,125,110] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=false cc=[0.65,0.65,0.65]
+       dano magic [MinimumDamageTooltip] flat=0.168 [%] tAD=0 bAD=0.0006299999718368057 AP=0 %HP=0
+       dvObj: shieldcapbase=200, percenthpbase=4, dasharearange=700, backwardscheckrange=150, areatriggerradius=500, tooltiprange=3500, secondstomaxpower=3
+       texto: Kled avança em direção a uma área, deixando um rastro que aumenta a Velocidade de Movimento dos aliados. Enquanto avança, e 2s depois de avançar, Kled recebe até @MaximumShield@ de Escudo. Skaarl atropela o primeiro Campeão inimigo no caminho, causando @MinimumDamageTooltip@ - @MaximumChargeDamage@ da Vida máxima como Dano Mágico (com base na distância percorrida) e Empurrando brevemente.@SpellModifierDescriptionAppe
+
+==================== Aatrox ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=true heal=false shield=false
+  [P] calc PDamage flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.0576 -> onHitFormula
+  [P] calc PCooldown flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=18.4706 -> onHitCooldownFormula
+  [P] calc MonsterDamageCap flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=164.7059 -> NAO MAPEADO
+  [P] texto: Periodicamente, o próximo ataque básico de Aatrox causa Dano Mágico adicional e o cura com base na Vida máxima do alvo. 
+TRACOS: aoeEngage=true isEngage=false initiator=false antiTank=false healer=true poke=false enchanter=false
+  [Q] A Espada Darkin | cd=[14,12,10] | tagDano=true hasDamage=true | nthHit=0 recast=3 empAA=0 toggle=false dash=false aoe=false cc=[0.25,0.25,0.25,0.25,0.25]
+       dano phys [QDamage] flat=98.875 tAD=1.2712499663233758 bAD=0 AP=0 %HP=0
+       dvObj: qbasedamage=10, qtotaladratio=0.6000000238418579, qsweetspotbonus=0.75, qknockupduration=0.25, qrampbonus=0.25, qmonsterbonus=25, qextensiontime=4
+       texto: Aatrox bate com sua espada no chão, causando @QDamage@ de Dano Físico. Inimigos atingidos na área exterior são Arremessados ao ar brevemente e sofrem @QEdgeDamage@ de Dano Físico. A Habilidade pode ser Reconjurada duas vezes, alterando o formato do golpe e causando 25% de dano a mais do que o golpe anterior.@SpellModifierDescriptionAppend@
+  [W] Correntes Infernais | cd=[18,16.5,15] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0.65,0.65,0.65,0.65,0.65]
+       dano phys [WDamage] flat=70 tAD=0.4000000059604645 bAD=0 AP=0 %HP=0
+       dvObj: wbasedamage=30, wbonusadratio=0.4000000059604645, wslowpercentage=-0.25, wslowduration=1.5, wtotaladratio=0.4000000059604645
+       texto: Aatrox arremessa uma corrente, causando ao primeiro inimigo atingido @WSlowPercentage*-100@% de Lentidão por @WSlowDuration@s e @WDamage@ de Dano Físico. Campeões e monstros grandes da selva devem sair da área de impacto em até @WSlowDuration@s ou serão Puxados de volta ao centro, sofrendo o mesmo dano novamente.@SpellModifierDescriptionAppend@
+  [E] Avanço Umbral | cd=[9,8,7] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=true cc=[0,0,0,0,0]
+       dvObj: espellvamp=16, ebonusad=15, eresistanceperad=10, edashspeed=800, emaxrange=300, eduration=1.5, ebaserechargetime=26, eminrange=75, espellvampempowered=16, evamphpratio=0.013000000268220901
+       texto: Passivo: Aatrox se cura em @TotalEVamp@ do dano causado a Campeões.Ativo: Aatrox avança. Ele pode usar essa Habilidade durante as animações das outras Habilidades.@SpellModifierDescriptionAppend@
+  [R] Aniquilador de Mundos | cd=[120,100,80] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1,1,1]
+       dvObj: rduration=10, rerechargebonus=0.5, rmovementspeed=0.15000000596046448, rmovementspeedbonus=0.6000000238418579, rtotaladamp=0.20000000298023224, rbonusadrange=75, rspeedminduration=3, rfxextraduration=0.6000000238418579, rpercentbloodwelltoboosttomax=0.800000011920929, rhealingamp=0.5, rextension=5, rfearradius=600, rminionfearduration=3, rchampionfearduration=1
+       texto: Aatrox revela sua verdadeira forma demoníaca, causando Temor às tropas próximas por @RMinionFearDuration@s e recebendo @RMovementSpeedBonus*100@% de Velocidade de Movimento que decai ao longo de @RDuration@s. Ele também recebe @RTotalADAmp*100@% de Dano de Ataque e aumenta a própria cura em @RHealingAmp*100@% ao longo da duração.Eliminar Campeões aumenta a duração desse efeito em @RExtension@s e redefine o aumento de
+
+==================== Chogath ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] calc ChogathCarnivoreHeal flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=28 -> NAO MAPEADO
+  [P] calc ChogathCarnivoreMana flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=6.12 -> NAO MAPEADO
+  [P] texto: Sempre que Cho'Gath abate uma unidade, ele recupera Vida e Mana. Os valores restaurados aumentam com o nível de Cho'Gath.
+TRACOS: aoeEngage=true isEngage=true initiator=false antiTank=true healer=true poke=false enchanter=false
+  [Q] Ruptura | cd=[6,6,6] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1,1,1,1,1]
+       dano magic [TotalDamageTooltip] flat=300 tAD=0 bAD=0 AP=1 %HP=0
+       dvObj: basedamage=80, slowamountpercentage=60
+       texto: Cho'Gath rompe o chão e Arremessa ao ar os inimigos por @Effect5Amount@s, causando a eles @TotalDamageTooltip@ de Dano Mágico e @Effect2Amount@% de Lentidão por @Effect3Amount@s.@SpellModifierDescriptionAppend@
+  [W] Grito Selvagem | cd=[11,10.5,10] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [TotalDamageTooltip] flat=280 tAD=0 bAD=0 AP=0.699999988079071 %HP=0
+       dvObj: 
+       texto: Cho'Gath ruge, Silenciando os inimigos por @Effect2Amount@s e causando @TotalDamageTooltip@ de Dano Mágico.@SpellModifierDescriptionAppend@
+  [E] Espinhos Vorpais | cd=[8,7,6] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=3 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [FlatDamageCalc+MaxHealthPercentCalc] flat=110 tAD=0 bAD=0 AP=0.30000001192092896 %HP=0.039000000081956365
+       dvObj: basedamage=30, apratio=0.30000001192092896, percenthealthdamage=2.5, feaststackmultiplier=0.5, monsterdamagecap=200, slowamountpercentage=30, slowduration=1.5, attackrangeincrease=50, maximumattacks=3, buffduration=6, modifiedmonstercap=80
+       texto: Os próximos 3 Ataques de Cho'Gath lançam espinhos que causam @FlatDamageCalc@ mais @MaxHealthPercentCalc@ da Vida máxima do alvo como Dano Mágico e @SlowAmountPercentage@% de Lentidão, decaindo ao longo de @SlowDuration@s.@SpellModifierDescriptionAppend@
+  [R] Banquete | cd=[80,70,60] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0]
+       dano true [RDamage] flat=650 tAD=0 bAD=0 AP=0.5 %HP=0
+       dvObj: rbasemonsterdamage=1200, rbasedamage=300, rhealthperstack=80, rminionmaxstacks=6, rstoneplateratio=1, castrangeperstack=2.5, maxbonuscastrange=25, attackrangeperstack=4.699999809265137, maxbonusattackrange=75
+       texto: Cho'Gath alimenta-se ferozmente de um inimigo, causando @RDamage@ de Dano Verdadeiro a Campeões ou @RMonsterDamage@ a tropas e monstros da selva. Caso a habilidade abata o alvo, Cho'Gath recebe um acúmulo, aumentando de tamanho e ganhando @RHealthPerStack@ de Vida máxima. O máximo de acúmulos recebidos por abate de tropas e monstros não épicos da selva é de @RMinionMaxStacks@. @SpellModifierDescriptionAppend@
+
+==================== Udyr ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] calc {6a8aaac9} flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=15 -> NAO MAPEADO
+  [P] calc AttackSpeed flat=0.3 [%] tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] calc {1cfcbfbe} flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.4471 -> NAO MAPEADO
+  [P] calc {1800f4cb} flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.2294 -> NAO MAPEADO
+  [P] calc UltCD flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=40 -> NAO MAPEADO
+  [P] calc LightningDamage flat=0 tAD=0.10000000149011612 bAD=0 AP=0.20000000298023224 %HP=0 -> NAO MAPEADO
+  [P] calc {73fab8fe} flat=10 tAD=0.30000001192092896 bAD=0 AP=0.4000000059604645 %HP=0 -> NAO MAPEADO
+  [P] calc {5e1424c3} flat=20 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] calc {01dc7936} flat=0 tAD=0.4000000059604645 bAD=0 AP=0 %HP=0 L6=15.2941 -> NAO MAPEADO
+  [P] texto: Udyr tem quatro Habilidades básicas que o fazem alternar entre Posturas e pode Reconjurar uma Habilidade para renová-la com efeitos adicionais na ultimate. Além disso, após usar uma Habilidade, os próximos dois Ataques de Udyr recebem Velocidade de Ataque.
+TRACOS: aoeEngage=false isEngage=true initiator=true antiTank=true healer=true poke=false enchanter=false
+  [Q] Garra Selvagem | cd=[6,6,6] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano phys [OnHitDamage] flat=13.5 tAD=0 bAD=0.09000000134110452 AP=0 %HP=0.03850000016391278 tgtBAd=0.000192
+       dano magic [EmpoweredLightningBonusMax] flat=0 [%] tAD=0 bAD=0 AP=0.00005999999848427251 %HP=0 L6=0.0194
+       dvObj: attackspeedbase=0.20000000298023224, attackspeeddurationbase=4, attackspeeddurationempowered=4, maxhponhitbase=0.029999999329447746, repeatbouncepenalty=1, lightningapratio=0.00005999999848427251, bounces=6, bouncerange=450, basedamage=6, maxhpadratio=0.0003499999875202775, q2maxhpadratio=0.0005000000237487257, attackrange=50, lightningdamagelevel1=0.014999999664723873, lightningdamagelevel18=0.029999999329447746, empoweredbonusaslevel1=0.20000000298023224, empoweredbonusaslevel18=0.699999988079071, onhitbonushpratio=0.009999999776482582
+       texto: Postura da Garra: Udyr recebe @AttackSpeedBase*100@% de Velocidade de Ataque e seus Ataques causam @OnHitDamage@ de Dano Físico %i:OnHit% ao contato por @AttackSpeedDurationBase@s. Além disso, os próximos dois Ataques de Udyr nessa postura causam @MaxHPOnHit1@ da Vida máxima como Dano Físico adicional e ganham @AttackRange@ de alcance.Despertar: aumenta a Velocidade de Ataque adicional para @EmpoweredTotalAS@ e o dan
+  [W] Manto de Ferro | cd=[6,6,6] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dvObj: shieldduration=4, shieldbase=45, lifeonhithpratio=0.012000000104308128, shieldpercenthealth=0.019999999552965164, lifesteal=0.15000000596046448, healonhitminionpenalty=0.4000000059604645, healattackmult=2, shieldapratio=0.4000000059604645, onhithealapratio=0.07999999821186066, percentofshieldhealamount=0.5
+       texto: Postura do Manto: Udyr recebe @TotalShield@ de Escudo por @ShieldDuration@s. Além disso, os próximos dois Ataques de Udyr recebem @LifeSteal*100@% de Roubo de Vida e restauram @LifeOnHit@ de Vida.Despertar: recebe @RecastShield@ de Escudo, restaura @RecastHeal@ de Vida ao longo de @ShieldDuration@s, e os próximos dois Ataques de Udyr recebem @LifeSteal*200@% de Roubo de Vida e restauram @LifeOnHitAwakened@ de Vida.@S
+  [E] Investida Ardente | cd=[6,6,6] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=false cc=[0.75,0.75,0.75,0.75,0.75]
+       dvObj: icd=6, basemovespeed=0.25, movespeedduration=4, stunduration=0.75, empoweredbonusrange=75, unstoppableduration=1.5
+       texto: Postura da Investida: Udyr recebe @MoveSpeed@ de Velocidade de Movimento que decai ao longo de @MoveSpeedDuration@s. Além disso, os Ataques de Udyr o fazem avançar até o alvo e causam Atordoamento por @StunDuration@s (@ICD@s de Tempo de Recarga por alvo).Despertar: concede imunidade a efeitos Imobilizadores e Debilitantes e @MoveSpeedBonus@ de Velocidade de Movimento adicional por @UnstoppableDuration@s.@SpellModifie
+  [R] Tempestade Alada | cd=[110,90,70] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dano magic [StormDamage] flat=52 tAD=0 bAD=0 AP=0.3499999940395355 %HP=0
+       dano magic [PulseDamage] flat=0 tAD=0 bAD=0 AP=0.3499999940395355 %HP=0 L6=18.8235
+       dano magic [PercentHPBlast] flat=0 tAD=0 bAD=0 AP=0 %HP=0 tgtAp=0.00035
+       dvObj: buffduration=4, slowpotency=0.15000000596046448, slowduration=2, stormbasedamage=20, stormapratio=0.0003499999875202775
+       texto: Postura da Tormenta: Udyr cerca a si mesmo com uma tempestade glacial por @BuffDuration@s, causando @SlowPotency*100@% de Lentidão e @StormDamage@ de Dano Mágico por segundo aos inimigos próximos. Além disso, os próximos dois Ataques de Udyr nessa postura causam @PulseDamage@ de Dano Mágico aos inimigos dentro da tempestade.Despertar: desencadeia a tempestade, fazendo-a perseguir o último inimigo Atacado por Udyr, ca
+
+==================== DrMundo ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=false heal=false shield=false
+  [P] calc PassiveCooldown flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=42 -> NAO MAPEADO
+  [P] calc MaxHealthRegen flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.0065 -> NAO MAPEADO
+  [P] texto: Dr. Mundo resiste ao próximo efeito Imobilizador que o atingir, perdendo Vida e derrubando um recipiente químico nas proximidades. Dr. Mundo pode pegar o recipiente ao passar por cima dele, restaurando Vida e reduzindo o Tempo de Recarga da Habilidade.Dr. Mundo também tem Regeneração de Vida significativamente mais alta.
+TRACOS: aoeEngage=false isEngage=true initiator=false antiTank=false healer=true poke=false enchanter=false
+  [Q] Serra Infectada | cd=[4,4,4] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [CurrentHealthDamage*100] flat=0 tAD=0 bAD=0 AP=0 %HP=0.25
+       dvObj: slowduration=2, slowamount=0.4000000059604645, currenthealthdamage=0.20000000298023224, minimumdamage=80, maximummonsterdamage=250, healthcost=50, healthrefundonhitchampionmonsterpercent=1, healthrefundonhitminionpercent=0.5
+       texto: Dr. Mundo arremessa sua serra, causando @CurrentHealthDamage*100@% da Vida atual como Dano Mágico e @SlowAmount*100@% de Lentidão por @SlowDuration@s ao primeiro inimigo que atingir.Se a serra atingir um Campeão ou monstro, Dr. Mundo restaurará @HealthRestoreOnHitChampionMonster@ de Vida. Se atingir um não Campeão ou não monstro, Dr. Mundo restaurará @HealthRestoreOnHitMinion@ de Vida.@SpellModifierDescriptionAppend@
+  [W] Choquinho Cardíaco | cd=[17,16.5,16] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [DamagePerTick*4] flat=80 tAD=0 bAD=0 AP=0 %HP=0
+       dano magic [TotalDamage] flat=80 tAD=0 bAD=0 AP=0 %HP=0
+       dvObj: duration=3, currenthealthcost=0.07999999821186066, grayhealthstorage=0.25, grayhealthinitialduration=0.75, grayhealthbigmod=1, grayhealthsmallmod=0.5, secondcastrange=325, secondcastlockout=0.5, damagepertick=5, recastbasedamage=20
+       texto: Dr. Mundo ativa um desfibrilador, causando @DamagePerTick*4@ de Dano Mágico por segundo a inimigos próximos por até @Duration@s. Além disso, Mundo armazena @GrayHealthStorageInitial@ do dano sofrido nos primeiros @GrayHealthInitialDuration@s e @GrayHealthStorage*100@% pelo restante da duração como Vida cinza e pode Reconjurar.Reconjuração: detona o desfibrilador, causando @TotalDamage@ de Dano Mágico a inimigos próxi
+  [E] Traumatismo | cd=[9,8.25,7.5] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano phys [PassiveBonusAD] flat=0 tAD=0 bAD=0 AP=0 %HP=0
+       dano phys [AdditionalDamage] flat=45 tAD=0 bAD=0 AP=0 %HP=0
+       dvObj: attackoverrideduration=4, flathealthcost=10, basedamage=5, bonushealthratio=0.05000000074505806, maxmissinghealththreshold=0.699999988079071, maxdamageamp=1.399999976158142, minionmod=1.399999976158142, missiledistance=800, monstermod=1.399999976158142, healthtoadratio=2
+       texto: Passivo: Dr. Mundo recebe @PassiveBonusAD@ de Dano de Ataque.Ativo: Dr. Mundo golpeia violentamente com a maleta "médica", fazendo com que o próximo Ataque cause @AdditionalDamage@ de Dano Físico adicional, aumentado em até @MaxDamageAmpTooltip@ com base na Vida perdida dele. Se o inimigo for abatido, Mundo o arremessa, causando @AdditionalDamage@ de Dano Físico aos inimigos atravessados.@SpellModifierDescriptionAppe
+  [R] Dosagem Máxima | cd=[120,120,120] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dvObj: duration=10, speedboostamount=0.15000000596046448, missinghealthheal=0.15000000596046448, maxhealthhot=0.20000000298023224, takedowndurationextension=2, bonuspernearbychampion=0.05000000074505806
+       texto: Dr. Mundo enche-se de produtos químicos, recebendo @MissingHealthHeal*100@% da própria Vida perdida como Vida máxima, @SpeedBoostAmount*100@% de Velocidade de Movimento e regenerando @MaxHealthHoT*100@% da Vida máxima durante @Duration@s.No ranque 3, ambos os efeitos de cura são aumentados em @BonusPerNearbyChampion*100@% a cada Campeão inimigo próximo.@SpellModifierDescriptionAppend@
+
+==================== Taric ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=true heal=false shield=false
+  [P] calc TotalDamage flat=0 tAD=0 bAD=0 AP=0 %HP=0 bArm=0.15000000596046448 L6=45 -> onHitFormula
+  [P] calc CDR flat=2 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] texto: Conjurações fortalecem os próximos 2 ataques básicos de Taric, causando Dano Mágico adicional, reduzindo Tempos de Recarga e atacando em rápida sucessão.
+TRACOS: aoeEngage=false isEngage=true initiator=false antiTank=false healer=true poke=false enchanter=false
+  [Q] Fulgor Estelar | cd=[3,3,3] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dvObj: recharge=15, healingperstackbase=25, healingapratio=0.15000000596046448, healinghpratio=0.009999999776482582, basehealmax=25, maxcharges=1
+       texto: Passivo: recebe um acúmulo (máximo de @MaxCharges@) a cada @StackCooldown@s e quando acertar um Ataque com Bravata.Ativo: consome todos os acúmulos para restaurar @HealingPerStack@ de Vida por acúmulo a todos os Campeões aliados próximos (@MaxStackHealing@ com @MaxCharges@ acúmulos).@SpellModifierDescriptionAppend@
+  [W] Bastião | cd=[15,15,15] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dvObj: armorbonuspercentage=0.05999999865889549, shieldhpratio=7, shieldduration=2.5, leashbreakwarningrange=1000, leashbreakactualrange=1300
+       texto: Passivo: Taric recebe @BonusArmor@ de Armadura e forma uma ligação entre ele e o aliado escolhido. Enquanto permanecerem próximos, o aliado vinculado recebe @BonusArmor@ de Armadura e as Habilidades de Taric também são conjuradas pelo aliado vinculado.Ativo: Taric se liga a um Campeão aliado, concedendo Escudo equivalente a @ShieldHPRatio@% da Vida máxima por @ShieldDuration@s.@SpellModifierDescriptionAppend@
+  [E] Deslumbrar | cd=[16,15,14] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[1.5,1.5,1.5,1.5,1.5]
+       dano magic [TotalDamage] flat=250 tAD=0 bAD=0 AP=0.5 %HP=0 bArm=0.5
+       dvObj: basedamage=90, stunduration=1.5, chargeduration=1
+       texto: Taric projeta um feixe de luz estelar que explode depois de @ChargeDuration@s, causando @TotalDamage@ de Dano Mágico e Atordoando inimigos por @StunDuration@s.@SpellModifierDescriptionAppend@
+  [R] Resplendor Cósmico | cd=[180,150,120] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dvObj: initialdelay=2.5, invulnduration=2.5
+       texto: Taric conjura a proteção vinda dos céus. Depois de @InitialDelay@s, Campeões aliados próximos tornam-se Invulneráveis por @InvulnDuration@s.@SpellModifierDescriptionAppend@
+
+==================== Senna ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=true heal=false shield=false
+  [P] calc BonusOnHitDamage flat=0 tAD=0.20000000298023224 bAD=0 AP=0 %HP=0 -> onHitFormula
+  [P] calc MSSteal flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 L6=0.15 -> NAO MAPEADO
+  [P] calc {bb59ad08} flat=0 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] calc BonusCurentHealthDamage flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=6 -> NAO MAPEADO
+  [P] calc DebuffDuration flat=0 tAD=0 bAD=0 AP=0 %HP=0 L6=5 -> NAO MAPEADO
+  [P] calc CriticalDamage flat=0 [%] tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] texto: Quando unidades são abatidas perto de Senna, suas almas são periodicamente aprisionadas na Névoa Negra. Senna pode atacar essas almas para libertá-las, absorvendo a Névoa que as aprisiona na morte. A Névoa é o combustível do poder de seu Canhão Relicário, alimentando-o com Dano de Ataque, Alcance de Ataque e Chance de Acerto Crítico. Ataques do Canhão Relicário de Senna demoram mais para disparar, causam dano adicion
+TRACOS: aoeEngage=true isEngage=false initiator=false antiTank=false healer=true poke=false enchanter=false
+  [Q] Escuridão Perfurante | cd=[15,15,15] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano phys [TotalDamage] flat=130 tAD=0 bAD=0.6000000238418579 AP=0 %HP=0
+       dvObj: basedamage=30, baseheal=40, healapratio=0.3499999940395355, healadratio=0.4000000059604645, cdreductiononhit=1, rectanglewidthenemy=100, rectanglewidthally=280, rectangleleaddistance=80, rectanglerange=1300, maxtargetingrange=1100, baseslow=0.15000000596046448, slowduration=1, slowapratio=0.000699999975040555, baddamageratio=0.6000000238418579
+       texto: Senna dispara um raio de escuridão perfurante através de um aliado ou inimigo, causando @TotalDamage@ de Dano Físico e @TotalSlow@ de Lentidão por @SlowDuration@s. Restaura @TotalHeal@ de Vida de Campeões aliados. Ataques reduzem o Tempo de Recarga da Habilidade em @CDReductionOnHit@s.@SpellModifierDescriptionAppend@
+  [W] Abraço Final | cd=[11,11,11] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1.25,1.5,1.75,2,2.25]
+       dano phys [Damage] flat=230 tAD=0 bAD=0.8999999761581421 AP=0 %HP=0
+       dvObj: basedamage=70, rootduration=1.25, delaytime=1
+       texto: Senna dispara Névoa Negra, causando @Damage@ de Dano Físico ao primeiro inimigo atingido. Após um intervalo de @DelayTime@s, o alvo e outros inimigos próximos são Enraizados por @RootDuration@s.@SpellModifierDescriptionAppend@
+  [E] Maldição da Névoa Negra | cd=[26,24.5,23] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dvObj: buffduration=6, movementspeedpercent=0.20000000298023224, defenseradius=400, durationbeforerestealth=1.5, minallyduration=2, allymsmult=1, smokelinger=3.5, smokearmtime=0.25, smokeradius=150, msapratio=0.0005000000237487257
+       texto: Senna se transforma em uma nuvem de Névoa Negra por @BuffDuration@s, tornando-se um Espectro. Campeões aliados que entram na Névoa são Camuflados e se tornam espectros quando saem. Espectros recebem @TotalMS@ de Velocidade de Movimento, não são selecionáveis e escondem suas identidades enquanto não houver Campeões inimigos próximos.@SpellModifierDescriptionAppend@
+  [R] Sombra da Alvorada | cd=[140,120,100] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dano phys [TotalDamage] flat=550 tAD=0 bAD=1.149999976158142 AP=0.699999988079071 %HP=0
+       dvObj: damage=250, shield=120, shieldduration=3, postcastanimlock=0.5, damageapratio=0.699999988079071, shieldapratio=0.5
+       texto: Senna dispara um raio de luz que causa @TotalDamage@ de Dano Físico a todos os Campeões inimigos atingidos. Campeões aliados atingidos em uma área mais ampla recebem @TotalShield@ de Escudo com duração de @ShieldDuration@s.@SpellModifierDescriptionAppend@

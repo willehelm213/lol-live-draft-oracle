@@ -1,0 +1,59 @@
+=== 1. BUILDS DOS CAMPEOES PEDIDOS ===
+
+Caitlyn (ADC)
+  Build 1: Gume do Infinito (3500g)
+  Build 2: Gume do Infinito (3500g) + Lembranças do Lorde Dominik (3300g)
+  Build 3: Gume do Infinito (3500g) + Lembranças do Lorde Dominik (3300g) + A Coletora (3000g)
+  Botas: Mobilização Blindada (1200g) | Spike: {"id":"3073","gold":3000,"gain":11,"per1k":3.67} | Feitico: 21
+
+Hwei (MID)
+  Build 1: Ímpeto Cósmico (3000g)
+  Build 2: Ímpeto Cósmico (3000g) + Foco do Horizonte (2700g)
+  Build 3: Ímpeto Cósmico (3000g) + Foco do Horizonte (2700g) + Criptoflora (3000g)
+  Botas: Sapatos Enfeitiçados (1100g) | Spike: {"id":"3116","gold":2600,"gain":9,"per1k":3.46} | Feitico: 21
+
+Jax (TOP)
+  Build 1: Gume do Infinito (3500g)
+  Build 2: Gume do Infinito (3500g) + Hidra Titânica (3300g)
+  Build 3: Gume do Infinito (3500g) + Hidra Titânica (3300g) + Lembranças do Lorde Dominik (3300g)
+  Botas: Mobilização Blindada (1200g) | Spike: {"id":"663146","gold":2500,"gain":13,"per1k":5.2} | Feitico: 14
+
+Rumble (TOP)
+  Build 1: Criptoflora (3000g)
+  Build 2: Criptoflora (3000g) + Chama Sombria (3200g)
+  Build 3: Criptoflora (3000g) + Chama Sombria (3200g) + Ápice da Tempestade (2800g)
+  Botas: Sapatos Enfeitiçados (1100g) | Spike: {"id":"3165","gold":2850,"gain":11.8,"per1k":4.14} | Feitico: 14
+
+Pantheon (TOP)
+  Build 1: Arco do Axioma (2750g)
+  Build 2: Arco do Axioma (2750g) + Armadura de Warmog (3100g)
+  Build 3: Arco do Axioma (2750g) + Armadura de Warmog (3100g) + Rancor de Serylda (3000g)
+  Botas: Mobilização Blindada (1200g) | Spike: {"id":"6696","gold":2750,"gain":15.2,"per1k":5.53} | Feitico: 14
+
+=== 2. ITENS MAIS USADOS (173 campeoes) ===
+Como 1o item:
+   34x  Gume do Infinito (3500g)
+   32x  Chama Sombria (3200g)
+   26x  Armadura de Warmog (3100g)
+   17x  Hidra Titânica (3300g)
+   15x  Ímpeto Cósmico (3000g)
+   10x  Criptoflora (3000g)
+   10x  Presságio de Randuin (2700g)
+    6x  Glaive Sombria (2800g)
+    5x  Pistola Laminar Hextec (2500g)
+    3x  Sedenta por Sangue (3400g)
+    3x  Jak'Sho, o Inconstante (3200g)
+    3x  Chuva de Canivete (3200g)
+Em qualquer das 3 builds:
+  119x  Chama Sombria (3200g)
+  117x  Gume do Infinito (3500g)
+   95x  Armadura de Warmog (3100g)
+   68x  Lembranças do Lorde Dominik (3300g)
+   61x  Cajado do Vazio (3000g)
+   61x  Jak'Sho, o Inconstante (3200g)
+   60x  Hidra Titânica (3300g)
+   55x  Criptoflora (3000g)
+   48x  Ímpeto Cósmico (3000g)
+   43x  Ápice da Tempestade (2800g)
+   31x  Presságio de Randuin (2700g)
+   29x  Chuva de Canivete (3200g)

@@ -1,0 +1,282 @@
+=== PASSIVAS MAPEADAS COMO ON-HIT: 9 campeoes (campeao | modo | calculo | recarga) ===
+  Diana       every    /3  CleaveDamage  recarga=-
+  Ekko        every    /3  ThreeHitDamage  recarga=-
+  Irelia      always       OnHitBonus  recarga=-
+  Locke       always       MinOnHitDamage  recarga=-
+  Nautilus    cooldown     BonusDamage  recarga=-
+  Qiyana      cooldown     FinalDamage  recarga=ICD
+  Quinn       cooldown     BonusDamage  recarga=-
+  Senna       always       BonusOnHitDamage  recarga=-
+  Warwick     always       OnHitDamage  recarga=-
+
+=== PASSIVAS COM CALCULO SEM DESTINO NO MOTOR: 135 campeoes (2 com dano no texto) ===
+Aatrox  [passiva causa dano] :: MonsterDamageCap(flat=0 L6=164.706)
+    Periodicamente, o próximo ataque básico de Aatrox causa Dano Mágico adicional e o cura com base na Vida máxima do alvo. 
+Ahri :: MinionHeal(flat=0 AP=0.20000000298023224 L6=52.647)
+    Depois de abater 9 tropas ou monstros, Ahri se cura.Depois de eliminar um Campeão inimigo, Ahri se cura em uma quantidade ainda maior.
+Akali :: EnergyRestore(flat=0 L6=0) | Damage(flat=0 bAD=0.6000000238418579 AP=0.550000011920929 L6=50) | PassiveSpeedBonus(flat=0[%])
+    Causar dano a Campeões com habilidades cria um círculo de energia em volta deles. Sair desse círculo fortalece o próximo Ataque de Akali com alcance e dano adicionais.
+Akshan :: MS(flat=0 L6=36.176) | PassiveProcDamage(flat=0 AP=0.6000000238418579 L6=40) | SecondAutoDamage(flat=0 tAD=0.5) | PassiveCooldown(flat=0 L6=12) | ASModdedMS(flat=0 L6=72.353) | {82593567}(flat=0 tAD=0.5)
+    Os Ataques e Habilidades de Akshan causam dano adicional a cada terceiro acerto e concedem a ele um Escudo se o alvo for um Campeão.Ao Atacar, ele desfere um Ataque adicional que causa dano reduzido. Se cancelar o Ataque adicional, ele recebe Velocidade de Movimento.
+Alistar :: BaseHeal(flat=0) | AllyHeal(flat=0)
+    Alistar carrega seu urro ao atordoar, deslocar a posição de Campeões inimigos ou quando inimigos próximos morrem. Quando estiver com o máximo de cargas, ele cura a si mesmo e aos Campeões aliados próximos.
+Ambessa :: {57d26a55}(flat=0 L6=830) | Calc_OnHit_Damage_Flat(flat=0 bAD=0.20000000298023224 L6=10.882) | Calc_OnHit_Energy_Refund(flat=0 L6=40) | Calc_Attack_Speed(flat=0.5[%]) | {d87d470b}(flat=0 L6=0) | {01a5d393}(flat=0 bAD=0.20000000298023224 L6=10.882)
+    Utilizar um comando de ataque ou de movimento enquanto conjura uma habilidade fará com que Ambessa avance a uma curta distância assim que a habilidade for conjurada, recebendo alcance, dano e Velocidade de Ataque adicionais em seu próximo ataque e recuperando energia.
+Anivia :: BonusResists(flat=0 L6=-25) | BonusResistsTooltip(flat=0 L6=25)
+    Ao receber dano letal, Anivia volta à forma de ovo e renasce com a Vida completa.
+Annie :: StunDuration(flat=0 L6=1.5)
+    Após conjurar 4 Habilidades, a próxima Habilidade ofensiva de Annie atordoará o alvo.Annie começa a partida e ressurge com Piromania disponível.
+Aphelios :: AttackSpeed(flat=0[%]) | AttackSpeedMax(flat=0.54[%]) | AttackDamage(flat=0) | AttackDamageMax(flat=24) | ArPenBonus(flat=0) | ArPenBonusMax(flat=27)
+    Aphelios empunha 5 Armas Lunari criadas por sua irmã, Alune. Ele tem acesso a duas ao mesmo tempo: uma principal e uma secundária. Cada arma tem um ataque básico e uma Habilidade únicos. Ataques e habilidades consomem uma munição da arma. Quando fica sem munição, Aphelios descarta a arma e Alune inv
+Ashe :: SlowAmount(flat=0[%] L6=0.229) | EmpoweredSlowAmount(flat=0[%] L6=0.459) | DamageBonus(flat=1[%]) | {da9201cc}(flat=1[%])
+    Os ataques de Ashe reduzem a velocidade do alvo e fazem com que ela cause mais dano a ele.Os Acertos Críticos de Ashe não causam dano adicional, mas reduzem ainda mais a velocidade do alvo.
+AurelionSol :: QPassiveScaling(flat=0[%]) | EPassiveScalingExecute(flat=0) | ExecuteHealthThreshold(flat=0)
+    As Habilidades de dano de Aurelion Sol reduzem inimigos a acúmulos de Poeira Estelar, melhorando permanentemente cada uma das Habilidades dele. 
+Aurora :: ProcDamage(flat=0.01[%] AP=0.0002699999895412475) | MoveSpeedCalc(flat=0[%] AP=0.0003000000142492354 L6=0.062) | HealCalc(flat=0 AP=0.019999999552965164 L6=8) | {394d1781}(flat=90 L6=60) | BonusMSCalc(flat=0.02[%] AP=0.0001500000071246177) | CooldownDuration(flat=0 L6=5) | {406b6e3e}(flat=0)
+    As Habilidades e Ataques da Aurora exorcizam espíritos dos inimigos aos quais ela causar dano. Espíritos exorcizados seguem e curam Aurora.
+Azir :: TowerDamage(flat=0 AP=0.4000000059604645 L6=230) | BonusResists(flat=0 L6=30)
+    Azir pode invocar o Disco Solar das ruínas de uma torre aliada ou inimiga.
+Bard :: MeepDamageNoChime(flat=30 AP=0.4000000059604645) | ChimesForSlowUpgrade(flat=5) | ChimesForSplashDamageUpgrade(flat=15) | ChimesForSplashAreaUpgrade(flat=35)
+    Mipes: Bardo atrai pequenos espíritos que ajudam em seus ataques básicos e causam Dano Mágico adicional. Quando Bardo coleta sinos o suficiente, os mipes também causam dano em uma área e reduzem a velocidade de inimigos atingidos.Sinos: sinos ancestrais aparecem aleatoriamente para Bardo coletar. El
+Belveth :: SheenSpeedPerStack(flat=0[%] L6=0.2) | TotalAttackSpeedFromStacks(flat=0 L6=0.4)
+    Bel'Veth recebe acúmulos de Velocidade de Ataque permanente depois de eliminar tropas, monstros grandes e Campeões. Além disso, ela recebe Velocidade de Ataque adicional temporária depois de usar uma Habilidade.
+Blitzcrank :: ShieldAmount(flat=0)
+    Blitzcrank recebe um Escudo com base em seu Mana ao ficar com a Vida baixa.
+Brand :: ManaRestore(flat=0 L6=26.66) | ExplosionDamage(flat=0[%] AP=0.00019999999105930338 L6=0.078) | {4124b2bf}(flat=20) | {afbf404a}(flat=12.5) | JungleMonsterExplosionFlatCap(flat=0 L6=355)
+    As habilidades de Brand deixam seus alvos incandescentes, causando dano ao longo de 4s, acumulando até 3 vezes. Se Brand abate um inimigo que estiver incandescente, ele recupera Mana. Quando Labareda chegar ao máximo de acúmulos em um Campeão ou monstro grande, ela se torna instável. Detona depois d
+Braum :: OnHitDamage(flat=0 L6=30.4) | StunCD(flat=0 L6=6) | StunDuration(flat=0 L6=1.25)
+    Os ataques básicos de Braum aplicam Golpes Concussivos. Uma vez que o primeiro acúmulo é aplicado, os ataques básicos de aliados também acumulam Golpes Concussivos. Ao atingir 4 acúmulos, o alvo é atordoado e sofre Dano Mágico. Pelos próximos segundos, ele não pode receber acúmulos, mas recebe Dano 
+Briar :: {15da76ad}(flat=0 bAD=0.10000000149011612 L6=4.353) | {f06e5a79}(flat=0 bAD=0.30000000447034836 L6=13.059) | BleedDamageOverDurationTooltip(flat=0 bAD=0.5000000074505806 L6=21.765) | BleedMaxDamageOverDurationTooltip(flat=0 bAD=1.0000000149011612 L6=43.529) | {b38f3487}(flat=0.4) | TotalHealPerMissingHPPercentTooltip(flat=40)
+    Os Ataques e as Habilidades de Briar acumulam sangramento que cura Briar numa quantidade do dano causado. Constantemente faminta, ela ganha cura aumentada com base na Vida perdida, mas não tem Regeneração de Vida inata.
+Caitlyn :: HeadShotBonusDamage(flat=0) | HeadShotMinionBonusDamage(flat=0 tAD=1) | BrushAttackTotal(flat=2) | {36ebd3cf}(flat=0) | {42962485}(flat=0 tAD=1)
+    A cada poucos ataques básicos, ou contra um alvo preso em uma armadilha ou rede, Caitlyn fará um disparo Bem na Mira causando dano adicional que escala com sua Chance de Acerto Crítico. Em alvos presos por armadilhas ou pela rede, o alcance de Bem na Mira de Caitlyn é dobrado.
+Camille :: PassiveCooldown(flat=0 L6=14) | ShieldAmount(flat=0)
+    Ataques básicos contra Campeões concedem um Escudo equivalente a uma porcentagem da Vida máxima de Camille contra o tipo de dano deles (Físico ou Mágico) por um breve período.
+Cassiopeia :: PercentHasteMod(flat=0[%] L6=0.14)
+    Todos os efeitos de Velocidade de Movimento são mais eficazes em Cassiopeia.
+Chogath :: ChogathCarnivoreHeal(flat=0 L6=28) | ChogathCarnivoreMana(flat=0 L6=6.12)
+    Sempre que Cho'Gath abate uma unidade, ele recupera Vida e Mana. Os valores restaurados aumentam com o nível de Cho'Gath.
+Corki  [passiva causa dano] :: BasicAttackTOOLTIP(flat=0 tAD=0.20000000298023224) | CriticalStrikeTOOLTIP(flat=0 tAD=0.20000000298023224)
+    Uma porcentagem do Dano de Ataque Básico de Corki é causada como Dano Verdadeiro adicional.
+Diana :: BonusAS(flat=0[%] L6=0.209) | EmpoweredAS(flat=0[%] L6=0.626)
+    Cada terceiro Ataque atinge os inimigos próximos, causando Dano Mágico adicional. Depois de conjurar uma Habilidade, Diana recebe Velocidade de Ataque por 5s.
+DrMundo :: PassiveCooldown(flat=0 L6=42) | MaxHealthRegen(flat=0[%] L6=0.007)
+    Dr. Mundo resiste ao próximo efeito Imobilizador que o atingir, perdendo Vida e derrubando um recipiente químico nas proximidades. Dr. Mundo pode pegar o recipiente ao passar por cima dele, restaurando Vida e reduzindo o Tempo de Recarga da Habilidade.Dr. Mundo também tem Regeneração de Vida signifi
+Draven :: DravenPassiveGoldEarned(flat=0) | DravenPassiveHighestBounty(flat=0)
+    Draven ganha Adoração de seus fãs quando apanha uma Revolução do Machado ou abate uma tropa, monstro ou torre. Abater Campeões inimigos concede ouro adicional a Draven, com base em quanta Adoração ele tem.
+Ekko :: BonusMS(flat=0[%] L6=0.6) | SpeedDuration(flat=0 L6=2.5)
+    Cada terceiro ataque ou habilidade de dano no mesmo alvo causa Dano Mágico adicional e concede a Ekko um impulso de velocidade se o alvo for um Campeão.
+Elise :: {38943004}(flat=0 L6=55)
+    Forma Humana: Quando as habilidades de Elise atingem um inimigo, ela recebe uma Cria dormente.Forma de Aranha: Ataques básicos causam Dano Mágico adicional e restauram a Vida de Elise.
+Evelynn :: HealingThresholdTOOLTIP(flat=0 AP=2.5 L6=350) | HealPerSecondTOOLTIP(flat=0 L6=54.706)
+    Quando está fora de combate, Evelynn entra em Sombra Demoníaca. A Sombra Demoníaca cura Evelynn quando ela está com pouca Vida e concede Camuflagem após o nível 6.
+Fiora :: PassiveHealAmount(flat=0 L6=54.118) | PassiveDamageTotal(flat=0.03[%] bAD=0.00039999998989515007) | RDamageTotal(flat=0.12[%] bAD=0.0015999999595806003)
+    Fiora revelou um Ponto Vital neste Campeão. Se atingir o Ponto Vital, ela restaurará Vida e receberá Velocidade de Movimento.
+Fizz :: DamageReductionCalc(flat=4 AP=0.009999999776482582) | MonsterDamageReductionCalc(flat=14 AP=0.009999999776482582)
+    Fizz pode se mover através de unidades e sofre uma quantidade fixa de dano reduzido de todas as origens.
+Galio :: PassiveCooldownModified(flat=0)
+    A cada poucos segundos, o próximo ataque básico de Galio causa Dano Mágico adicional em área.
+Gangplank :: MoveSpeed(flat=0[%] L6=0.194)
+    Periodicamente, o ataque corpo a corpo de Gangplank deixará seu inimigo em chamas.
+Garen :: RegenCalc(flat=0[%] L6=0.025)
+    Se Garen não tiver sido atingido recentemente por dano ou habilidades inimigas, ele regenera um percentual de sua Vida total a cada segundo.
+Gnar :: TotalAttackRange(flat=0 L6=29.412) | TotalMS(flat=0 L6=5) | TotalAS(flat=0[%] L6=0.272) | TotalMegaGnarHealth(flat=0 L6=315) | TotalMegaGnarArmor(flat=0 L6=15.35) | TotalMegaGnarMR(flat=0 L6=17.325) | TotalMegaGnarAD(flat=0 L6=15.875)
+    Enquanto está em combate, Gnar gera Fúria. Quando atinge o máximo de Fúria, sua próxima habilidade o transformará em Mega-Gnar, concedendo mais condições de sobrevivência e acesso a novas habilidades.
+Gragas :: HealAmount(flat=0) | HealCooldown(flat=0)
+    Gragas cura a si mesmo periodicamente após utilizar uma habilidade.
+Graves :: SingleBulletDamage(flat=0) | MultiBulletDamage(flat=0) | CritDamageMult(flat=-0.5[%]) | {549cda4d}(flat=0)
+    A escopeta de Graves tem algumas propriedades únicas. Ele precisa recarregar quando sua munição acaba. Ataques disparam 4 projéteis que não podem atravessar unidades. Não Campeões atingidos por mais de um projétil são empurrados para trás.
+Gwen :: HealingPercent(flat=0.67[%]) | {540bce84}(flat=1[%] AP=0.006000000052154064) | HealCap(flat=0 AP=0.07000000029802322 L6=20.235) | PercentHealth1000Cuts(flat=0.01[%] AP=0.00005999999918043612) | MonsterDamageCap(flat=3 AP=0.05000000074505806) | PassiveMaxQTooltip(flat=0.06[%] AP=0.00035999999508261674) | PassiveMaxRTooltip(flat=0.09[%] AP=0.0005400000261515381) | {4197830d}(flat=0.03[%] AP=0.00017999999754130837) | {4097817a}(flat=0.05[%] AP=0.0003000000070780516) | {5bade13c}(flat=0) | ExecuteDamage(flat=0 L6=14.471)
+    Os Ataques de Gwen causam Dano Mágico adicional com base na Vida do alvo. Ela se cura em parte do dano causado a Campeões com esse efeito. 
+Illaoi :: SpawnCD(flat=0 L6=14.765)
+    Illaoi e os Recipientes que ela cria fazem surgir Tentáculos em terreno intransponível próximo. Tentáculos golpeiam espíritos, Recipientes e vítimas da Lição Dura de Illaoi. Tentáculos causam Dano Físico a inimigos atingidos e curarão Illaoi caso atinjam um Campeão.
+Irelia :: SingleStackAS(flat=0 L6=14.412)
+    Quando Irelia acerta inimigos com suas habilidades, ela ganha acúmulo de Velocidade de Ataque adicional. Ao atingir o máximo de acúmulos, Irelia também ganha dano adicional ao contato.
+Ivern :: HarvestDuration(flat=0 L6=30) | HealthCostPercent(flat=0 L6=10.59) | {c6433908}(flat=0 L6=14.125) | HealthTooltip(flat=0 L6=0.106) | ManaTooltip(flat=0 L6=0.141)
+    Ivern não pode atacar ou ser atacado por monstros não épicos. Ele pode criar bosques mágicos que crescem ao longo do tempo em acampamentos da selva. Quando o bosque estiver em seu tamanho final, Ivern pode libertar os monstros para receber ouro e experiência.
+Janna :: MSToOnHitConversionRate(flat=0.3[%]) | BonusDamage(flat=0)
+    Os aliados de Janna recebem Velocidade de Movimento ao se moverem em direção a ela. Janna causa uma parte da Velocidade de Movimento adicional como Dano Mágico adicional ao contato com Zéfiro.
+JarvanIV :: TooltipCooldown(flat=0 L6=5)
+    O primeiro ataque básico de Jarvan a um inimigo causa Dano Físico adicional com base na Vida atual dele. Este efeito não ocorrerá no mesmo inimigo novamente por alguns segundos.
+Jax :: MaxBonusAttackSpeed(flat=0[%] L6=0.52) | BelvethVsJaxQuestRewardAttackSpeedPerStack(flat=0[%] L6=0.006) | BelvethVsJaxQuestRewardAttackSpeed(flat=0[%] L6=0.006)
+    Os ataques básicos consecutivos de Jax continuamente aumentam sua Velocidade de Ataque.
+Jhin :: FourthShotExecutePercent(flat=0[%] L6=0.2) | TotalADPercent(flat=0[%] L6=0.09) | CritMoveSpeedPercent(flat=0.14[%])
+    Sussurro, o canhão de mão de Jhin, é um instrumento preciso que foi projetado para causar muito dano. Ele dispara com frequência fixa e carrega apenas quatro projéteis. Jhin encanta o projétil final com magia sombria para causar Acerto Crítico e dano de execução adicional. Sempre que causa um Acerto
+KSante :: {281dd874}(flat=0[%] L6=0.13) | PercentHealthDamage(flat=0[%] L6=0.013) | MaxHealthDamagePercent(flat=0.01[%])
+    As habilidades de K'Sante marcam os alvos para que sofram mais dano do próximo ataque dele.Na Forma Irrestrita, K'Sante causa mais dano com todos os ataques e habilidades.
+Kaisa :: PBaseDamage(flat=0 AP=0.11999999731779099 L6=11.647) | PCurrentPerStackDamage(flat=0 AP=0.029999999329447746 L6=3.059) | PExecutePercentage(flat=0.15[%] AP=0.0006000000284984708)
+    Os ataques básicos de Kai'Sa acumulam Plasma, causando Dano Mágico adicional crescente. Efeitos imobilizadores de aliados ajudam a acumular Plasma. Além disso, as aquisições de itens de Kai'Sa aprimoram suas habilidades básicas, deixando-as mais poderosas.
+Kalista :: MoveSpeedMultiplier(flat=0.28) | {c3169619}(flat=1.5) | {091295b4}(flat=0) | {5728f7e1}(flat=-3.5[%])
+    Realize um comando de movimentação enquanto Kalista carrega seu ataque básico ou Perfurar para saltar em uma curta distância quando ela lançar o ataque.
+Karma :: SpellMantraRefund(flat=4)
+    As habilidades de dano de Karma reduzem o Tempo de Recarga de Mantra.
+Katarina :: {e1ba6b0f}(flat=0 L6=0.84)
+    Os Tempos de Recarga de Katarina são reduzidos drasticamente sempre que um Campeão que ela havia causado dano recentemente morrer.Se apanhar uma Adaga, Katarina a usa para cortar todos os inimigos próximos, causando Dano Mágico.
+Kayle :: EnrageTotalASPerStack(flat=6) | PassiveWaveDamage(flat=0 bAD=0.10000000149011612 AP=0.25 L6=20)
+    Os ataques de Kayle são fortalecidos pelos céus conforme ela aumenta de nível de Campeão e de habilidades. Suas asas ficam flamejantes conforme ela progressivamente ganha Velocidade de Ataque, Velocidade de Movimento, Alcance de Ataque e ondas de fogo em seus ataques.
+Kayn :: KaynSlayerHealing(flat=0.25[%]) | KaynAssBonusDamage(flat=0[%] L6=0.259)
+    Kayn empunha uma arma ancestral, lutando contra Rhaast, o darkin que vive dentro dela, pelo controle. Ou o Darkin triunfará ou Kayn dominará Rhaast para se tornar o Assassino das Sombras.Darkin: Cura uma porcentagem do dano de habilidades causado a Campeões.Assassino das Sombras: Causa dano adiciona
+Kindred :: QMarkBonus(flat=0[%]) | WMarkBonus(flat=0[%]) | EMarkBonus(flat=0[%]) | {d34fc902}(flat=75)
+    Os Kindred marcam alvos para Caçar. Concluir uma Caçada fortalece permanentemente as habilidades básicas deles. A cada 4 caçadas concluídas, o Alcance de Ataque também aumenta.
+Kled :: DismountedMS(flat=0 L6=95) | SkaarlRemountHealth(flat=0[%] L6=0.5) | DismountedResistBonus(flat=4) | MountCooldown(flat=30) | DismountedResistBonusMax(flat=10) | DismountedAttackPenalty(flat=0[%] L6=0.1)
+    Kled fica em sua possante montaria, Skaarl, que toma dano por ele. Quando a Vida dela acaba, Kled desmonta.Enquanto desmontado, as habilidades de Kled mudam e ele causa menos dano a Campeões. Kled pode restaurar a coragem de Skaarl ao enfrentar inimigos. Quando a coragem chega ao máximo, Kled volta 
+LeeSin :: EnergyReturn(flat=0 L6=10) | TTFirstHitEnergy(flat=0 L6=20)
+    Após Lee Sin usar uma habilidade, seus próximos 2 ataques básicos recebem Velocidade de Ataque e recuperam Energia.
+Lillia :: DotPercentTotal(flat=5[%] AP=0.012500000186264515) | MonsterDamageCap(flat=0 L6=102.353) | {b5d0316f}(flat=6.5 AP=0.02500000037252903) | {395ffd44}(flat=1.625 AP=0.0062500000931322575) | ChampionHeal(flat=0 AP=0.05000000074505806 L6=4.253) | MonsterHealTT(flat=39 AP=0.15000000223517418) | {7969ffc2}(flat=9.75 AP=0.037500000558793545) | DotPercentTooltip(flat=0.05[%] AP=0.00012499999906867738)
+    Atingir um Campeão ou monstro com uma habilidade causa dano adicional com base na Vida máxima do alvo ao longo do tempo.
+Locke :: MaxOnHitDamage(flat=0 AP=0.20000000298023224 L6=30.588)
+    Os Ataques de Locke causam Dano Mágico adicional ao contato, aumentado com base na Vida perdida do inimigo.
+Lucian :: CritDamage(flat=0) | MinionDamage(flat=0 tAD=1) | MinionCritDamage(flat=0 tAD=2.75) | PassiveTotalDamage(flat=5 tAD=0.15000000596046448)
+    Sempre que Lucian usa uma Habilidade, seu próximo Ataque se transforma em um disparo duplo. Quando Lucian é curado ou protegido por um aliado, ou quando um Campeão inimigo próximo é imobilizado, os próximos dois Ataques básicos dele causam Dano Mágico adicional.
+Lulu :: CombinedDamage(flat=0 AP=0.15000000223517418 L6=45)
+    Pix faz disparos de energia mágica sempre que o Campeão que estiver seguindo atacar outra unidade inimiga. Os disparos seguem o inimigo, mas podem ser interceptados por outras unidades.
+Malphite :: PassiveCooldown(flat=0 L6=8)
+    Malphite está protegido por uma camada de rocha que absorve dano equivalente a até 10% de sua Vida máxima. Se Malphite não for atingido por alguns segundos, o efeito é recarregado.
+Malzahar :: ShieldCooldown(flat=0 L6=24)
+    Caso não tenha sofrido dano ou efeitos de Controle de Grupo recentemente, Malzahar recebe uma enorme redução de dano e imunidade a Controles de Grupo, que duram um curto período após sofrer dano.
+Maokai :: PassiveCooldown(flat=0 L6=27.059) | PassiveHealingTotal(flat=0)
+    O ataque básico de Maokai também concede cura a ele e causa dano adicional com um Tempo de Recarga moderado. Sempre que ele conjurar uma habilidade ou for atingido por uma habilidade inimiga, o Tempo de Recarga da cura é reduzido.
+Mel :: PassiveBonusMissileDamage(flat=0 AP=0.03999999910593033 L6=11.647)
+    Sempre que Mel usa uma habilidade, ela recebe três projéteis adicionais (até um máximo de nove) para o próximo ataque.Quando Mel causa dano com uma habilidade ou um ataque, ela aplica Deslumbrar, que pode acumular infinitamente. Se o inimigo for atingido por Mel com dano suficiente de Deslumbrar, os
+Milio :: ADBurstRatio(flat=0[%] L6=0.11) | BurnDamage(flat=0 AP=0.20000000298023224 L6=21.765)
+    As habilidades de Milio encantam aliados ao toque, fazendo com que o próximo ataque deles cause uma explosão de dano adicional e queime o alvo.
+MissFortune :: MinionDamage(flat=0)
+    Miss Fortune causa Dano Físico adicional sempre que usar um ataque básico em um novo alvo.
+MonkeyKing :: BonusArmor(flat=0 L6=6.118) | TooltipMaxArmor(flat=0 L6=36.706)
+    Wukong recebe Armadura e Regeneração de Vida máxima cumulativas quando luta contra Campeões e monstros.
+Mordekaiser :: AuraDamagePerStack(flat=5 AP=0.30000001192092896) | PercentHealthForAura(flat=0 L6=2.176) | MaxAuraMonsterDamage(flat=0 L6=87.059) | BonusAPAuto(flat=0 AP=0.4000000059604645) | PassiveMovementSpeed(flat=0[%] L6=0.06)
+    Mordekaiser recebe uma poderosa aura de dano e Velocidade de Movimento depois de acertar 3 Ataques ou Habilidades contra Campeões inimigos ou monstros.
+Naafiri :: PackmateSpawnCooldown(flat=0 L6=25) | PackmateCap(flat=0 L6=2) | PackmateTotalDamage(flat=0 bAD=0.03999999910593033 L6=12.941) | MinionExecuteThreshold(flat=0 L6=40) | FrenzyDamageTooltipOnly(flat=0 bAD=0.05199999693036084 L6=16.824) | AOEDamageModifier(flat=0[%] L6=0.685)
+    Uma matilha surge e ataca os alvos dos ataques e habilidades de Naafiri.
+Nami :: TotalMSBonus(flat=100 AP=0.25)
+    Quando as Habilidades de Nami atingem Campeões aliados, eles recebem Velocidade de Movimento por um curto período.
+Nasus :: LifestealTooltip(flat=0 L6=10)
+    Nasus drena a energia espiritual de seu inimigo, acumulando Roubo de Vida adicional.
+Nautilus :: TotalDamageTooltip(flat=0 tAD=1 L6=44) | RootDuration(flat=0 L6=1)
+    O primeiro Ataque de Nautilus a um alvo causa Dano Físico aumentado e Enraíza-o brevemente.
+Nocturne :: TotalDamageNoCrit(flat=0 tAD=1.2000000476837158) | TotalHealing(flat=0 AP=0.30000001192092896 L6=18.588) | TotalDamageCrit(flat=0 tAD=1.100000023841858)
+    A cada poucos segundos, o próximo ataque de Nocturne atinge os inimigos ao seu redor para causar Dano Físico adicional e curá-lo. Os ataques básicos de Nocturne reduzem esse Tempo de Recarga.
+Nunu :: CleaveDamage(flat=0 tAD=0.30000001192092896)
+    Nunu aumenta as Velocidades de Ataque e de Movimento de Willump e de um aliado próximo, além de fazer com que os ataques básicos de Willump causem dano a inimigos ao redor do alvo.
+Olaf :: MaxAttackSpeed(flat=0[%] L6=0.616) | MaxLifeSteal(flat=0[%] L6=0.119)
+    Olaf recebe Velocidade de Ataque e Roubo de Vida com base na sua Vida perdida.
+Orianna :: StackDamage(flat=0 AP=0.02250000178813938 L6=3.265) | StackDamageMax(flat=0 AP=0.04500000357627876 L6=6.529)
+    Os Ataques de Orianna causam Dano Mágico adicional. O dano aumenta a cada vez que ela Ataca o mesmo alvo.
+Ornn :: {7325018d}(flat=0 L6=66.471)
+    Ornn recebe Armadura e Resistência Mágica adicionais de todas as origens.Ele pode gastar ouro para forjar itens não consumíveis em qualquer lugar.Além disso, ele pode criar itens magistrais para si e para aliados.
+Poppy :: ActualCooldown(flat=0 L6=16) | ShieldValue(flat=0)
+    Poppy arremessa seu broquel, que bate no alvo e cai no chão. Ela pode apanhá-lo para receber um escudo temporário.
+Pyke :: DamageStorageMax(flat=80 bAD=8) | OneEnemyCalc(flat=0.09[%]) | AdditionalBonusCalc(flat=0.4[%])
+    Quando Pyke está escondido dos inimigos, ele regenera o dano recebido recentemente de Campeões. Pyke também não ganha Vida máxima adicional de nenhuma fonte, mas ganha DdA adicional.
+Qiyana :: {222614ec}(flat=0[%] L6=1)
+    O primeiro ataque básico ou habilidade de Qiyana contra cada inimigo causa dano adicional.
+Quinn :: BonusMonsterDmg(flat=75)
+    Valor, a águia demaciana de Quinn, periodicamente marca inimigos com Rapina. O primeiro Ataque básico de Quinn contra alvos marcados com Rapina causará Dano Físico adicional.
+Rakan :: ShieldCooldown(flat=0 L6=32.5)
+    Rakan recebe um escudo periodicamente.
+RekSai :: HealAmount(flat=0)
+    Rek'Sai gera Fúria ao Atacar e atingir inimigos com Habilidades básicas. Enquanto estiver Escavada, ela consome a Fúria para restaurar Vida.
+Rell :: StealFloor(flat=0 L6=1.941) | OnHitDamage(flat=0)
+    Os Ataques e Habilidades de Rell causam Dano Mágico adicional e roubam Armadura e Resistência Mágica ao contato.
+Renata :: PercentAmpCalc(flat=0[%] AP=0.00019999999494757503 L6=0.016) | PercentAmpCalcSelf(flat=0[%] AP=0.00019999999494757503 L6=0.016)
+    Os Ataques de Renata causam dano adicional e marcam inimigos. Os aliados de Renata podem atacar inimigos marcados para causar dano adicional.
+Rengar :: EmpoweredMS(flat=0[%] L6=0.3)
+    Enquanto estiver em um arbusto, Rengar salta até seu alvo ao usar um ataque básico.Rengar gera Ferocidade sempre que conjura uma habilidade. Ao atingir Ferocidade máxima, sua próxima Habilidade é fortalecida.Abater Campeões inimigos acrescenta troféus ao Colar de Presas de Rengar, concedendo Dano de
+Rumble :: TotalBaseDamage(flat=0 AP=0.25 L6=15.294) | OverheatAS(flat=0[%] L6=0.463) | MonsterCapScaling(flat=0 L6=109.75)
+    Cada habilidade que Rumble conjura lhe concede Aquecimento. Ao chegar em 50% de Aquecimento, ele entra na Zona de Perigo, concedendo efeitos adicionais a todas as suas habilidades. Ao chegar a 100% de Aquecimento, ele começa a superaquecer, recebendo Velocidade de Ataque adicional e dano adicional e
+Ryze :: {92bc0080}(flat=0 AP=0.05000000074505806) | PassiveManaCalcTooltip(flat=0 AP=0.09999999776482582)
+    As habilidades de Ryze causam dano adicional com base em seu Mana adicional. Ele recebe um percentual de aumento de Mana máximo com base em seu Poder de Habilidade.
+Samira :: QueenMaxDashRange(flat=0 L6=725) | BonusMeleeDamage(flat=0 L6=7) | EmpoweredMeleeDamageTooltip(flat=0 L6=14) | MSBonusNew(flat=0[%] L6=0.03)
+    Samira gera um combo conforme Ataca ou conjura habilidades de forma alternada. Seus Ataques corpo a corpo causam Dano Mágico adicional. Os Ataques de Samira contra inimigos sob efeitos Imobilizadores a farão avançar ao Alcance de Ataque dela. Se o inimigo estiver afetado por Arremesso ao ar, ela man
+Sejuani :: PercentHPDamage(flat=0.1[%]) | TotalArmorTooltip(flat=10) | TotalMRTooltip(flat=10) | FrostArmorOOC(flat=0 L6=10.235)
+    Após ficar fora de combate, Sejuani recebe Armadura Congelada, que concede Armadura, Resistência Mágica e imunidade a reduções de velocidade. Armadura Congelada persiste por um curto período após Sejuani sofrer dano e Sejuani pode causar dano a um inimigo atordoado para estilhaçá-la, causando muito 
+Senna :: MSSteal(flat=0[%] L6=0.15) | {bb59ad08}(flat=0) | BonusCurentHealthDamage(flat=0 L6=6) | DebuffDuration(flat=0 L6=5) | CriticalDamage(flat=0[%])
+    Quando unidades são abatidas perto de Senna, suas almas são periodicamente aprisionadas na Névoa Negra. Senna pode atacar essas almas para libertá-las, absorvendo a Névoa que as aprisiona na morte. A Névoa é o combustível do poder de seu Canhão Relicário, alimentando-o com Dano de Ataque, Alcance de
+Seraphine :: AutoDamage(flat=0 AP=0.03999999910593033 L6=10.176)
+    Cada terceira habilidade básica será conjurada duas vezes por Seraphine. Conjurar habilidades próximas a aliados também concede dano e alcance adicionais a ela no próximo ataque básico.
+Sett :: HealingCalc(flat=0[%] L6=0.009) | RightPunchBonus(flat=0 bAD=0.550000011920929 L6=30) | {7733e08c}(flat=0 L6=0.1) | {a156fbdc}(flat=0[%] L6=1.3) | tooltipregenpermissinghealthcalc(flat=0 L6=0.5)
+    Os ataques básicos de Sett alternam entre socos de direita e esquerda. Socos de direita são levemente mais fortes e rápidos. Como Sett odeia perder, recebe Regeneração de Vida adicional com base na Vida perdida.
+Shaco :: MonsterDamageTooltip(flat=0 tAD=3 AP=0.4000000059604645) | BasicAttackDamage(flat=0 bAD=0.20000000298023224 L6=24.412) | ShivDamage(flat=0 bAD=0.10000000149011612 AP=0.10000000149011612 L6=19.412) | ShivDamageExecute(flat=0 bAD=0.15000000223517418 AP=0.15000000223517418 L6=29.118)
+    Os ataques básicos de Shaco e Veneno de Dois Gumes causam dano adicional ao atingirem o inimigo por trás.
+Shen :: {58a09e24}(flat=0 L6=68.471) | ShieldCooldownReduction(flat=0 L6=5.175) | {87290189}(flat=0 L6=62.882) | {7e912bc4}(flat=0 L6=89.012) | ShieldValue(flat=0 L6=89.012) | {a7305d7f}(flat=0 L6=81.747) | {ff986284}(flat=0 L6=81.747)
+    Após conjurar uma habilidade, Shen recebe um escudo. Afetar outros Campeões reduz o Tempo de Recarga desse efeito.
+Shyvana :: Calc_Bonus_Armor(flat=0) | Calc_Bonus_MR(flat=0)
+    Eliminar Campeões inimigos, tropas grandes e monstros grandes concede a Shyvana acúmulos de Armadura de Escamas, melhorando suas defesas.
+Sivir :: FlatMS(flat=0 L6=60)
+    Sivir ganha um pequeno impulso de Velocidade de Movimento quando ela ataca um campeão inimigo.
+Skarner :: PercentHealthDamage(flat=0[%] L6=0.062) | DamageMonsterCap(flat=0 L6=158.824)
+    Os Ataques do Skarner, Terra Arrasada, Sublevação e Empalar, aplicam Tremor. Com o máximo de acúmulos de Tremor, os inimigos sofrem Dano Mágico com base na Vida máxima ao longo da duração.
+Smolder :: Passive_QDamageIncrease(flat=0) | Passive_WDamageIncrease(flat=0) | TooltipOnly_QStacks(flat=0[%]) | TooltipOnly_QCritMultiplier(flat=0[%]) | EBonusDamage(flat=0)
+    Acertar Campeões com habilidades e abater inimigos com Super-Hálito Flamejante concede um acúmulo de Treinamento Dracônico. Os acúmulos aumentam o dano das habilidades básicas de Smolder.
+Sona :: PowerChordDamage(flat=0 AP=0.20000000298023224 L6=70) | AccelerandoAHCurrent(flat=0)
+    Accelerando: Sona recebe Aceleração permanentemente para as Habilidades básicas (exceto a ultimate), caso use-as corretamente, até um limite. Depois disso, o uso bem-sucedido reduz o Tempo de Recarga restante da ultimate.Power Chord: depois de algumas Habilidades conjuradas, o próximo Ataque de Sona
+Swain :: PassiveHealPercent(flat=0[%] L6=0.06) | PassiveHealCalculated(flat=0[%] L6=0.06) | MaxHealthGained(flat=0)
+    Os corvos de Swain coletam Fragmentos de Alma que o curam e aumentam permanentemente a Vida máxima dele.
+Sylas :: PassiveAoEDamage(flat=0 tAD=0.4000000059604645 AP=0.20000000298023224)
+    Após conjurar uma habilidade, Sylas armazena uma carga de Explosão de Petricita. Seus ataques básicos gastam uma carga e agitam as correntes energizadas ao redor dele, causando Dano Mágico adicional a inimigos atingidos. Enquanto Sylas tiver pelo menos uma carga de Explosão de Petricita, ele recebe 
+Syndra :: StacksPerProc(flat=0 L6=1) | ManaPerProc(flat=0 L6=40)
+    Syndra coleta Farpas de Ira ao subir de nível ou causar dano a inimigos, aprimorando as próprias habilidades.Esfera Negra: Syndra pode segurar uma carga adicional.Força de Vontade: Dano Verdadeiro adicional.Dispersar os Fracos: largura aumentada e causa Lentidão a todos os alvos.Poder Irrestrito: ex
+Taliyah :: TotalMS(flat=0[%] L6=0.1)
+    Taliyah recebe Velocidade de Movimento próxima a paredes.
+Talon :: BleedDamage(flat=0 bAD=2.0999999046325684 L6=138.824)
+    As habilidades de Talon causam Ferimentos em Campeões e monstros grandes, acumulando até 3 vezes. Quando Talon ataca um Campeão com 3 acúmulos de Ferimento, o alvo sofre intenso dano de sangramento ao longo do tempo.
+Taric :: CDR(flat=2)
+    Conjurações fortalecem os próximos 2 ataques básicos de Taric, causando Dano Mágico adicional, reduzindo Tempos de Recarga e atacando em rápida sucessão.
+Teemo :: BonusAttackSpeed(flat=0[%] L6=0.4)
+    Se Teemo permanece imóvel e não faz nada por um curto período, fica Invisível por tempo indefinido. Caso esteja em um arbusto, Teemo pode manter sua Invisibilidade enquanto se move. Ao sair da Invisibilidade, Teemo ativa Elemento-Surpresa, aumentando a própria Velocidade de Ataque por alguns segundo
+Thresh :: CurrentSoulBonus(flat=0)
+    Thresh pode colher a alma de inimigos que morrerem perto dele, recebendo Armadura e Poder de Habilidade permanentemente.
+Tristana :: BonusPassiveRange(flat=0 L6=44.118)
+    Aumenta o Alcance de Ataque de Tristana conforme ela sobe de nível.
+Trundle :: RegenPercent(flat=0[%] L6=0.029)
+    Quando uma unidade inimiga morre perto de Trundle, ele é curado em um percentual da Vida máxima desta unidade.
+Tryndamere :: PassiveCritConversionTooltip(flat=0.5) | {dc63b617}(flat=0 L6=0.005)
+    Tryndamere recebe Fúria para cada ataque, acerto crítico e golpe fatal que realiza. A Fúria passivamente aumenta a sua Chance de Acerto Crítico e pode ser consumida com a habilidade Sanguinário.
+Twitch :: DamagePerSecond(flat=0 AP=0.029999999329447746 L6=2) | DamagePerSecondMax(flat=0 AP=0.17999999597668648 L6=12) | DamageMaxTotal(flat=0 AP=1.0799999758601189 L6=72)
+    Os ataques básicos de Twitch infectam o alvo %i:OnHit% ao contato, causando Dano Verdadeiro a cada segundo.
+Udyr :: {6a8aaac9}(flat=0 L6=15) | AttackSpeed(flat=0.3[%]) | {1cfcbfbe}(flat=0[%] L6=0.447) | {1800f4cb}(flat=0[%] L6=0.229) | UltCD(flat=0 L6=40) | LightningDamage(flat=0 tAD=0.10000000149011612 AP=0.20000000298023224) | {73fab8fe}(flat=10 tAD=0.30000001192092896 AP=0.4000000059604645) | {5e1424c3}(flat=20) | {01dc7936}(flat=0 tAD=0.4000000059604645 L6=15.294)
+    Udyr tem quatro Habilidades básicas que o fazem alternar entre Posturas e pode Reconjurar uma Habilidade para renová-la com efeitos adicionais na ultimate. Além disso, após usar uma Habilidade, os próximos dois Ataques de Udyr recebem Velocidade de Ataque.
+Urgot :: PerLegCD(flat=0 L6=20) | ADDamage(flat=0) | PercentHPRatio(flat=0[%] L6=0.03) | MonsterCap(flat=0 L6=176.471) | TriggerRange(flat=650) | CastRange(flat=700)
+    Os ataques básicos de Urgot e Expurgar disparam periodicamente explosões de chamas de suas pernas, causando Dano Físico.
+Varus :: MinionAS(flat=0[%] L6=0.1) | ChampionAS(flat=0.3[%]) | ASDuration(flat=0 L6=7) | MinionAD(flat=0) | MinionAP(flat=0) | ChampionAD(flat=0) | ChampionAP(flat=0)
+    Ao conseguir um abate ou assistência, Varus recebe Dano de Ataque e Poder de Habilidade temporariamente. O efeito é maior se o inimigo for um Campeão.
+Veigar :: APPerStack(flat=1)
+    Veigar é o maior ser maligno a chegar ao coração de Runeterra - e vai ficar cada vez maior! Atingir um Campeão inimigo com uma habilidade ou executar um golpe final concede a Veigar um aumento permanente de Poder de Habilidade.
+Vex :: GloomProcCalc(flat=0 AP=0.25 L6=72.353) | FearDuration(flat=0 L6=1) | {c21c264c}(flat=25000) | DoomCD(flat=0 L6=22) | GloomMinionMod(flat=0[%] L6=0.45)
+    Periodicamente, Vex é fortalecida, fazendo com que a próxima Habilidade básica dela cause Temor aos inimigos e interrompa avanços. Sempre que um inimigo próximo avança, Vex aplica uma marca que é consumida para causar dano adicional, além de reduzir o Tempo de Recarga do estado fortalecido.
+Vi :: ShieldCooldown(flat=0 L6=13.5)
+    Vi carrega um escudo ao longo do tempo que pode ser ativado ao atingir um inimigo com uma habilidade.
+Viego :: PercentHealthHeal(flat=2 bAD=0.02500000037252903 AP=0.019999999552965164)
+    Inimigos derrotados por Viego se tornam Espectros. Ao atacá-los, Viego toma controle do corpo do inimigo morto temporariamente, curando-se em um percentual da Vida máxima do alvo e ganhando acesso a seus itens e habilidades básicas. Ele substitui a ultimate da vítima por uma conjuração gratuita de s
+Vladimir :: ApproximateAPBonusAvoidingRecursion(flat=0 AP=-0.05652767558927304) | ApproximateHPBonusAvoidingRecursion(flat=0 AP=1.6959999337196336)
+    Cada 30 pontos de Vida adicional concedem 1 de Poder de Habilidade a Vladimir, e cada 1 ponto de Poder de Habilidade concede a ele 1,6 de Vida adicional (não cumulativos entre si).
+Volibear :: ChainLightningDamage(flat=0 bAD=0.20000000298023224 AP=0.44999998807907104 L6=19) | AttackSpeedCalc(flat=0.05[%] AP=0.00039999998989515007)
+    Os Ataques e habilidades de Volibear concedem Velocidade de Ataque e, às vezes, fazem com que seus Ataques causem Dano Mágico adicional a inimigos próximos.
+Xerath :: MinionManaRestoreTT(flat=0 L6=54) | ChampionManaRestoreTT(flat=0 L6=108)
+    Os ataques básicos de Xerath restauram Mana periodicamente. Sempre que Xerath abate uma unidade, esse Tempo de Recarga é reduzido.
+XinZhao :: HealHPRatio(flat=0 L6=0.035) | HealAPRatio(flat=0 L6=0.5) | TotalHealing(flat=0)
+    Cada terceiro ataque básico causa dano adicional e cura Xin Zhao.
+Yasuo :: ShieldValue(flat=0 L6=235.368) | {74ce5438}(flat=0 L6=55) | CurrentCritDamage(flat=0[%])
+    A Chance de Acerto Crítico do Yasuo é aumentada. Além disso, Yasuo vai gerando um Escudo sempre que se movimenta. O Escudo é ativado quando Yasuo sofre dano de um Campeão ou monstro.
+Yone :: CurrentCritDamage(flat=0[%])
+    Yone causa Dano Mágico a cada segundo Ataque. Além disso, sua Chance de Acerto Crítico é aumentada.
+Yorick :: YorickPassiveGhoulHealth(flat=0 L6=146.471) | YorickPassiveGhoulDamage(flat=0 bAD=0.20000000298023224 L6=34.75) | YorickPassiveSpawnThreshold(flat=0 L6=6) | AOEDamageModifier(flat=0[%] L6=0.56) | BonusAttackSpeed(flat=0 L6=0.247)
+    A Horda Maldita: Yorick pode invocar Andarilhos da Névoa e atacar inimigos próximos.
+Yunara :: Calc_Damage_Amp(flat=0.1[%] AP=0.0010000000474974513)
+    Os Acertos Críticos de Yunara causam Dano Mágico adicional.
+Yuumi :: PassiveCooldown(flat=0 L6=15) | {656dde8a}(flat=0 L6=50) | HealAmount(flat=0 AP=0.30000001192092896 L6=46.471)
+    Periodicamente, quando Yuumi atinge um Campeão com um Ataque ou Habilidade, ela restaura Vida para si e para o próximo aliado a quem ela se Conectar.Enquanto Conectada, Yuumi cria um laço especial com os aliados. O aliado com o laço mais forte aprimora as Habilidades de Yuumi enquanto ela estiver Co
+Zaahen :: ReviveCooldownCalc(flat=0 L6=240) | RevivePercentCalc(flat=0[%])
+    Os ataques e as habilidades de Zaahen contra Campeões inimigos concedem a ele acúmulos de Determinação, que proporcionam Dano de Ataque adicional por acúmulo. Enquanto está com Determinação, Zaahen ganha mais Dano de Ataque e é capaz de ressuscitar.
+Zac :: HealPercent(flat=0[%] L6=0.052) | ReviveBlobletDuration(flat=0 L6=7) | TotalHeal(flat=0[%] L6=0.052)
+    Sempre que Zac atinge um inimigo com uma habilidade, ele perde parte de si mesmo que pode ser reabsorvida para restaurar Vida. Ao receber dano letal, Zac divide-se em 4 pedaços que tentam se recombinar. Se qualquer pedaço permanecer, ele ressuscitará uma quantia de Vida, dependendo da vida dos pedaç
+Zed :: {6a1a62e9}(flat=0[%] L6=0.05) | {ad3d785f}(flat=0.02[%] L6=0.05) | MaxHPDamage(flat=0.02[%] L6=0.05)
+    Os ataques básicos de Zed contra alvos com pouca Vida causam Dano Mágico adicional. Esse efeito pode ocorrer contra o mesmo Campeão inimigo apenas uma vez a cada poucos segundos.
+Zeri :: PassiveAttackSpeed(flat=0 L6=0.25)
+    Os Ataques de Zeri causam Dano Mágico e são considerados Habilidades. Mover-se e conjurar Rajada Reluzente armazena energia na Eletrobolsa. Quando estiver totalmente carregada, o próximo Ataque da Campeã causará dano adicional.
+Ziggs :: SpellCdr(flat=0 L6=4) | StructureDamage(flat=0 AP=0.875 L6=70)
+    Periodicamente, o próximo ataque básico de Ziggs causa Dano Mágico adicional. Esse Tempo de Recarga é reduzido sempre que Ziggs usa uma habilidade.
+Zilean :: {e359ec0d}(flat=0 L6=1.4) | TotalXP(flat=0) | XPPer5(flat=0 L6=3.5)
+    Zilean armazena tempo como Experiência, podendo concedê-la aos aliados. Quando tiver Experiência o suficiente para completar o nível de um aliado, Zilean pode clicar com o botão direito nele para conceder os pontos. Zilean recebe a mesma quantidade de Experiência que concede.
+Zyra :: SeedCooldown(flat=0 L6=12.262) | PlantDamage(flat=0 AP=0.20000000298023224 L6=32.647) | monstermod(flat=0 L6=64.706) | {c951f1e1}(flat=0 L6=45)
+    Sementes surgem periodicamente ao redor de Zyra, mais rapidamente dependendo do nível. Zyra pode conjurar Farpas Mortais ou Pântano das Raízes próximo a sementes para fazer surgir plantas que lutarão por ela.

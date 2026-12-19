@@ -1,0 +1,185 @@
+=== Calculos de dano que o motor pode estar SOMANDO como acertos separados (173 campeoes) ===
+
+### A_EMPOWERED | 27 habilidades | 20 campeoes
+  - Anivia / Frostbite: [EmpoweredDamage]  (todos os calculos de dano: TotalDamage, EmpoweredDamage)
+       texto antes de @EmpoweredDamage@: "...de Dano Mágico. Contra inimigos Congelados, ela causa "
+  - Brand / BrandW: [EmpoweredDamage]  (todos os calculos de dano: TotalDamage, EmpoweredDamage)
+       texto antes de @EmpoweredDamage@: "...de Dano Mágico.Unidades Incandescentes sofrem "
+  - Camille / CamilleQ: [EmpoweredBonusDamage]  (todos os calculos de dano: DamageConversionPercentage, BonusDamage, EmpoweredBonusDamage)
+       texto antes de @EmpoweredBonusDamage@: "...ngir um alvo em ao menos @QRampUpTime@s depois do primeiro, o dano adicional é aumentado para "
+  - Jayce / JayceShockBlast: [EmpoweredDamage]  (todos os calculos de dano: Damage, EmpoweredDamage)
+       texto antes de @EmpoweredDamage@: "...(placeholder nao aparece na descricao)"
+  - KSante / KSanteQ3: [EmpoweredAttackDamage]  (todos os calculos de dano: RDamage, EmpoweredAttackDamage)
+       texto antes de @EmpoweredAttackDamage@: "...(placeholder nao aparece na descricao)"
+  - LeeSin / LeeSinQOne: [EmpoweredDamage]  (todos os calculos de dano: InitialDamage, RecastDamage, EmpoweredDamage)
+       texto antes de @EmpoweredDamage@: "...o: Lee Sin avança até o inimigo atingido pela onda sonora, causando @RecastDamage@ - "
+  - Maokai / MaokaiE: [TotalEmpoweredDamage]  (todos os calculos de dano: TotalDamage, TotalEmpoweredDamage)
+       texto antes de @TotalEmpoweredDamage@: "...das em arbustos, as Mudas duram @EmpoweredSaplingDuration@s e geram uma explosão maior, causando "
+  - Mordekaiser / MordekaiserQ: [EmpoweredDamageTooltip]  (todos os calculos de dano: QDamage, EmpoweredDamageTooltip)
+       texto antes de @EmpoweredDamageTooltip@: "...m a Véu da Noite, causando @QDamage@ de Dano Mágico, que aumenta para "
+  - Pantheon / PantheonE: [EmpoweredDamageCalc]  (todos os calculos de dano: DamageCalc, EmpoweredDamageCalc)
+       texto antes de @EmpoweredDamageCalc@: "...alDamage>.Efeito adicional de Determinação Mortal: causa "
+  - Pantheon / PantheonQ: [EmpoweredDamageCalc]  (todos os calculos de dano: HoldDamageCalc, TapDamageCalc, EmpoweredDamageCalc, ExecuteDamageCalcModified)
+       texto antes de @EmpoweredDamageCalc@: "...alDamage>.Efeito adicional de Determinação Mortal: causa "
+  - Pantheon / PantheonW: [EmpoweredDamageMultCalcModified]  (todos os calculos de dano: DamageCalc, EmpoweredDamageMultCalcModified)
+       texto antes de @EmpoweredDamageMultCalcModified@: "...ortal: o próximo Ataque de Pantheon golpeia @EmpoweredNumHits@ vezes, causando "
+  - RekSai / RekSaiE: [EmpoweredDamageCalculation]  (todos os calculos de dano: BaseDamageCalculation, EmpoweredDamageCalculation)
+       texto antes de @EmpoweredDamageCalculation@: "...(placeholder nao aparece na descricao)"
+  - Renekton / RenektonCleave: [EmpDamage]  (todos os calculos de dano: BasicDamage, EmpDamage)
+       texto antes de @EmpDamage@: "...or Campeão atingido.Efeito de Fúria: o dano aumenta para "
+  - Renekton / RenektonPreExecute: [EmpTotalDamage]  (todos os calculos de dano: BasicTotalDamage, EmpTotalDamage, HitDamage)
+       texto antes de @EmpTotalDamage@: "...a: Renekton Ataca 3 vezes, destruindo Escudos antes de causar "
+  - Renekton / RenektonSliceAndDice: [EmpDamage]  (todos os calculos de dano: BasicDamage, EmpDamage)
+       texto antes de @EmpDamage@: "...or Campeão atingido.Efeito de Fúria: o dano aumenta para "
+  - Rengar / RengarE: [TotalEmpoweredDamage]  (todos os calculos de dano: TotalDamage, TotalEmpoweredDamage)
+       texto antes de @TotalEmpoweredDamage@: "...idão por @CCDuration@s.Ferocidade Máxima: causa "
+  - Rengar / RengarQ: [EmpoweredQTotalDamage]  (todos os calculos de dano: QBonusDamage, QTotalDamage, EmpoweredQTotalDamage)
+       texto antes de @EmpoweredQTotalDamage@: "...ysicalDamage>.Ferocidade Máxima: o primeiro Ataque causa "
+  - Rengar / RengarW: [TotalDamageEmpowered]  (todos os calculos de dano: TotalDamage, TotalDamageEmpowered)
+       texto antes de @TotalDamageEmpowered@: "...frido nos últimos @HealingWindow@s.Ferocidade Máxima: causa "
+  - Rumble / RumbleFlameThrower: [EmpoweredDamage]  (todos os calculos de dano: FlatDamage, EmpoweredDamage)
+       texto antes de @EmpoweredDamage@: "...ttention> contra tropas.Zona de Perigo: o dano aumenta para "
+  - Rumble / RumbleGrenade: [EmpDamage]  (todos os calculos de dano: TotalDamage, EmpDamage)
+       texto antes de @EmpDamage@: "...igo em @EnhancedMagicPen*100@%Zona de Perigo: o arpão causa "
+  - Samira / SamiraPassive: [EmpoweredMeleeDamageTooltip]  (todos os calculos de dano: BonusMeleeDamage, EmpoweredMeleeDamageTooltip)
+       texto antes de @EmpoweredMeleeDamageTooltip@: "...(placeholder nao aparece na descricao)"
+  - Seraphine / SeraphineQ: [TotalEmpoweredDamage]  (todos os calculos de dano: ExplosionDamage, TotalEmpoweredDamage)
+       texto antes de @TotalEmpoweredDamage@: "..., que aumenta contra Campeões e monstros de acordo com a porcentagem de Vida perdida do alvo até "
+  - Vayne / VayneCondemn: [EmpoweredDamageTT]  (todos os calculos de dano: TotalDamage, EmpoweredDamageTT)
+       texto antes de @EmpoweredDamageTT@: "...>@TotalDamage@ de Dano Físico. Se o alvo colidir com um terreno, ele sofrerá "
+  - Vladimir / VladimirQ: [EmpoweredDamageTooltip]  (todos os calculos de dano: BaseDamageTooltip, EmpoweredDamageTooltip)
+       texto antes de @EmpoweredDamageTooltip@: "... e fortalece o próximo uso da Habilidade por @FrenzyDuration@s.Quando fortalecida, causa "
+  - Volibear / VolibearW: [EmpoweredDamage]  (todos os calculos de dano: TotalDamage, EmpoweredDamage)
+       texto antes de @EmpoweredDamage@: "... @MarkDuration@s.Caso a Habilidade seja usada em um alvo marcado, o dano aumenta para "
+  - Yuumi / YuumiQ: [TotalMissileDamageEmpowered]  (todos os calculos de dano: TotalMissileDamage, TotalMissileDamageEmpowered, OnHitDamageCalc)
+       texto antes de @TotalMissileDamageEmpowered@: "...or do mouse por um breve período antes que ele acelere em linha reta. O projétil acelerado causa "
+  - Ziggs / ZiggsR: [EmpoweredDamage]  (todos os calculos de dano: EmpoweredDamage, BlastDamage)
+       texto antes de @EmpoweredDamage@: "...Ziggs arremessa sua criação suprema, causando "
+
+### B_SECONDARY | 18 habilidades | 16 campeoes
+  - Akshan / AkshanPassive: [SecondAutoDamage]  (todos os calculos de dano: PassiveProcDamage, SecondAutoDamage)
+       texto antes de @SecondAutoDamage@: "...(placeholder nao aparece na descricao)"
+  - Azir / AzirW: [SecondaryTargetDamageMod]  (todos os calculos de dano: SecondaryTargetDamageMod, TotalDamage)
+       texto antes de @SecondaryTargetDamageMod@: "...(placeholder nao aparece na descricao)"
+  - Bard / BardPTooltip_D_nS: [ChimesForSplashDamageUpgrade]  (todos os calculos de dano: MeepDamageNoChime, ChimesForSplashDamageUpgrade)
+       texto antes de @ChimesForSplashDamageUpgrade@: "...(placeholder nao aparece na descricao)"
+  - Caitlyn / CaitlynQ: [SecondaryDamage]  (todos os calculos de dano: InitialDamage, SecondaryDamage)
+       texto antes de @SecondaryDamage@: "...calDamage>. Depois de atingir o primeiro alvo, o projétil se abre e fica mais largo, causando "
+  - Naafiri / NaafiriE: [TotalDamageSecondSlash]  (todos os calculos de dano: TotalDamageFirstSlash, TotalDamageSecondSlash)
+       texto antes de @TotalDamageSecondSlash@: "...Slash@ de Dano Físico, depois explode em uma tempestade de lâminas, causando "
+  - Naafiri / NaafiriQ: [TotalMinDamageSecondCast, TotalMaxDamageSecondCast]  (todos os calculos de dano: TotalDamageFirstCast, TotalMinDamageSecondCast, TotalBleedDamage, TotalMaxDamageSecondCast)
+       texto antes de @TotalMinDamageSecondCast@: "...(placeholder nao aparece na descricao)"
+       texto antes de @TotalMaxDamageSecondCast@: "...(placeholder nao aparece na descricao)"
+  - Nautilus / NautilusGrandLine: [SecondaryTargetDamage]  (todos os calculos de dano: PrimaryTargetDamage, SecondaryTargetDamage)
+       texto antes de @SecondaryTargetDamage@: "...de choque também são Arremessados ao ar e Atordoados, sofrendo "
+  - Neeko / NeekoQ: [SecondDamage]  (todos os calculos de dano: ExplosionDamage, SecondDamage)
+       texto antes de @SecondDamage@: "...e abater uma unidade ou acertar um Campeão ou monstro grande, ela florescerá novamente, causando "
+  - Qiyana / QiyanaW: [CleaveDamage]  (todos os calculos de dano: CleaveDamage, TremorDamage, OnHitDamage)
+       texto antes de @CleaveDamage@: "...(placeholder nao aparece na descricao)"
+  - Sejuani / SejuaniW: [SecondHitDamageTooltip]  (todos os calculos de dano: FirstHitDamageTooltip, SecondHitDamageTooltip)
+       texto antes de @SecondHitDamageTooltip@: "...urrando para trás tropas e monstros da selva. Ela então o brande novamente, causando "
+  - Sivir / SivirW: [BounceDamage]  (todos os calculos de dano: BounceDamage, FirstTargetDamage, TotalMaxDamage)
+       texto antes de @BounceDamage@: "...kSpeed> e seus ataques básicos são fortalecidos e rebatem em mais inimigos próximos, causando "
+  - Velkoz / VelkozW: [SecondaryDamage]  (todos os calculos de dano: InitialDamage, SecondaryDamage)
+       texto antes de @SecondaryDamage@: "...io, causando @InitialDamage@ de Dano Mágico. A fenda detona, causando "
+  - Vi / ViR: [SecondaryTargetDamage]  (todos os calculos de dano: Damage, SecondaryTargetDamage)
+       texto antes de @SecondaryTargetDamage@: "...(placeholder nao aparece na descricao)"
+  - Viego / ViegoQ: [SecondAttackDamage]  (todos os calculos de dano: TotalDamage, SecondAttackDamage)
+       texto antes de @SecondAttackDamage@: "...que tiver sofrido dano de uma Habilidade recentemente atinge o alvo uma segunda vez, causando "
+  - Yunara / YunaraW: [Calc_Damage_Per_Second]  (todos os calculos de dano: Calc_Damage_Initial, Calc_Damage_Per_Second)
+       texto antes de @Calc_Damage_Per_Second@: "...Damage> e @Calc_Slow@ de Lentidão que decai ao longo de @Slow_Duration@s. Causa "
+  - Zaahen / ZaahenQ: [SecondHitDamage]  (todos os calculos de dano: InitialDamage, SecondHitDamage)
+       texto antes de @SecondHitDamage@: "...Vida máxima.Reconjuração: o próximo ataque de Zaahen causa "
+  - Zaahen / ZaahenW: [SecondaryDamage]  (todos os calculos de dano: InitialDamage, SecondaryDamage)
+       texto antes de @SecondaryDamage@: "... Físico aos inimigos atingidos, e Puxa-os para si, causando "
+  - Zac / ZacR: [DamagePerBounce, DamagePerSubsequentBounce]  (todos os calculos de dano: DamagePerBounce, DamagePerSubsequentBounce, MaxDamageTooltip)
+       texto antes de @DamagePerBounce@: "...s@ vezes. O primeiro pulo a atingir cada inimigo os Arremessa para trás e causa "
+       texto antes de @DamagePerSubsequentBounce@: "...s e causa @DamagePerBounce@ de Dano Mágico. Pulos subsequentes causam "
+
+### C_MODO | 22 habilidades | 20 campeoes
+  - Akali / AkaliR: [Cast2DamageMin]  (todos os calculos de dano: Cast1Damage, Cast2DamageMin, Cast2DamageMax)
+       texto antes de @Cast2DamageMin@: "...econjurar depois de @CooldownBetweenCasts@s, executando um avanço perfurante e causando "
+  - Ambessa / AmbessaQ: [Calc_Damage_1_Min_Ratio, Calc_Damage_2_Min_Ratio]  (todos os calculos de dano: Calc_Damage_1_Max, Calc_Damage_1_Percent_Max, Calc_Damage_2_Max, Calc_Damage_2_Percent_Max, Calc_Damage_1_Min_Ratio, Calc_Damage_2_Min_Ratio)
+       texto antes de @Calc_Damage_1_Min_Ratio@: "... Físico com base na Vida máxima a inimigos no limite do golpe. O restante dos inimigos sofre "
+       texto antes de @Calc_Damage_2_Min_Ratio@: "...Físico com base na Vida máxima contra o primeiro inimigo atingido. Os demais inimigos sofrem "
+  - Aphelios / ApheliosCrescendumQ: [MiniDamageMin]  (todos os calculos de dano: MiniDamageMin, MiniDamageMax, TurretDamage, AttackDamage)
+       texto antes de @MiniDamageMin@: "...(placeholder nao aparece na descricao)"
+  - AurelionSol / AurelionSolR2: [MinDamageTooltip]  (todos os calculos de dano: MaxDamageTooltip, MinDamageTooltip)
+       texto antes de @MinDamageTooltip@: "...(placeholder nao aparece na descricao)"
+  - Galio / GalioW: [MinTotalDamage]  (todos os calculos de dano: MagicDamageReduction, PhysicalDamageReduction, MinTotalDamage, MaxTotalDamage)
+       texto antes de @MinTotalDamage@: "... Galio Provoca Campeões inimigos por @CCDurationMin@s - @CCDurationMax@s, causa "
+  - Gragas / GragasQ: [MinDamage]  (todos os calculos de dano: MinDamage, MaxDamage)
+       texto antes de @MinDamage@: "...Gragas arremessa um barril que explode após @BarrelMaxDuration@s, causando "
+  - Hecarim / HecarimRamp: [MinDamage]  (todos os calculos de dano: MinDamage, MaxDamage)
+       texto antes de @MinDamage@: ".../speed> ao longo de @Duration@s. O próximo ataque do Campeão Empurra e causa "
+  - Irelia / IreliaW: [MinDamageCalc]  (todos os calculos de dano: MinDamageCalc, MaxDamageCalc)
+       texto antes de @MinDamageCalc@: "...o em @FinalMagicDR@%.Liberar: Irelia brande suas lâminas, causando "
+  - Locke / LockePassive: [MinOnHitDamage]  (todos os calculos de dano: MinOnHitDamage, MaxOnHitDamage)
+       texto antes de @MinOnHitDamage@: "...(placeholder nao aparece na descricao)"
+  - Morgana / MorganaW: [TotalMinDamage]  (todos os calculos de dano: TotalMinDamage, TotalMaxDamage)
+       texto antes de @TotalMinDamage@: "...Morgana incendeia o chão por @WDuration@s, causando "
+  - Naafiri / NaafiriQ: [TotalMinDamageSecondCast]  (todos os calculos de dano: TotalDamageFirstCast, TotalMinDamageSecondCast, TotalBleedDamage, TotalMaxDamageSecondCast)
+       texto antes de @TotalMinDamageSecondCast@: "...(placeholder nao aparece na descricao)"
+  - Nunu / NunuR: [MinDamage]  (todos os calculos de dano: MaximumDamage, MinDamage)
+       texto antes de @MinDamage@: "...(placeholder nao aparece na descricao)"
+  - Pantheon / PantheonQ: [HoldDamageCalc, TapDamageCalc]  (todos os calculos de dano: HoldDamageCalc, TapDamageCalc, EmpoweredDamageCalc, ExecuteDamageCalcModified)
+       texto antes de @HoldDamageCalc@: "...Habilidade.Segurar: Pantheon arremessa a lança, causando "
+       texto antes de @TapDamageCalc@: "...Pressionar: Pantheon desfere uma estocada com a lança, causando "
+  - Pantheon / PantheonR: [MinDamage]  (todos os calculos de dano: DamageCalc, MinDamage)
+       texto antes de @MinDamage@: "...(placeholder nao aparece na descricao)"
+  - Riven / RivenFengShuiEngine: [MinDamage]  (todos os calculos de dano: MinDamage, MaxDamage)
+       texto antes de @MinDamage@: "...rar.Reconjuração: Riven dispara um golpe de vento que causa "
+  - Sion / SionQ: [MinDamageTotal]  (todos os calculos de dano: MinDamageTotal, MaxDamageTotal)
+       texto antes de @MinDamageTotal@: "...: Sion bate no chão com seu machado, causando uma breve Lentidão e "
+  - Sion / SionR: [MinDamageTotal]  (todos os calculos de dano: MinDamageTotal, MaxDamageTotal)
+       texto antes de @MinDamageTotal@: "...: Sion bate no chão com seu machado, causando uma breve Lentidão e "
+  - Syndra / SyndraR: [MinDamageCalc]  (todos os calculos de dano: DamageCalc, MinDamageCalc, MaxDamageCalc)
+       texto antes de @MinDamageCalc@: "...(placeholder nao aparece na descricao)"
+  - Thresh / ThreshE: [PAttackDamageMin]  (todos os calculos de dano: PAttackDamageMin, PAttackDamageMax, TotalDamage)
+       texto antes de @PAttackDamageMin@: "...ues de Thresh causam dano adicional com base no tempo desde seu último Ataque. Eles causam entre "
+  - Veigar / VeigarR: [MinDamage]  (todos os calculos de dano: MinDamage, MaxDamage)
+       texto antes de @MinDamage@: "...Veigar dispara uma magia poderosa em um Campeão inimigo e causa "
+  - Vladimir / VladimirE: [MinDamageTooltip]  (todos os calculos de dano: MinDamageTooltip, MaxDamageTooltip)
+       texto antes de @MinDamageTooltip@: "...ar: Vladimir desfere uma onda de projéteis sanguíneos nos inimigos ao redor, causando "
+  - Zeri / ZeriQ: [MinDamage]  (todos os calculos de dano: ActiveDamageThatCanCrit, MinDamage, CurrentCritDamage, PassiveMaxDamage)
+       texto antes de @MinDamage@: "...(placeholder nao aparece na descricao)"
+
+### D_SUBVARIANTE | 15 habilidades | 14 campeoes
+  - Aatrox / AatroxQ: [QEdgeDamage]  (todos os calculos de dano: QDamage, QEdgeDamage)
+       texto antes de @QEdgeDamage@: "...imigos atingidos na área exterior são Arremessados ao ar brevemente e sofrem "
+  - Aphelios / ApheliosInfernumQ: [QWaveDamage]  (todos os calculos de dano: QWaveDamage, AttackDamage)
+       texto antes de @QWaveDamage@: "...(placeholder nao aparece na descricao)"
+  - Diana / DianaR: [RExplosionDamage]  (todos os calculos de dano: RExplosionDamage, MaxDamage)
+       texto antes de @RExplosionDamage@: "...lowDuration@s.Se Diana atingir pelo menos um Campeão inimigo, ela invoca a lua, causando "
+  - Ekko / EkkoQ: [RecallDamage]  (todos os calculos de dano: InitialDamage, RecallDamage)
+       texto antes de @RecallDamage@: "... aos inimigos atingidos. Depois da expansão, Ekko puxa o dispositivo de volta, causando "
+  - Hwei / HweiE: [Tooltip_EQDamage, Tooltip_EWDamage, Tooltip_EEDamage]  (todos os calculos de dano: Tooltip_EQDamage, Tooltip_EWDamage, Tooltip_EEDamage)
+       texto antes de @Tooltip_EQDamage@: "...ue faz o primeiro inimigo atingido Fugir por @Tooltip_EQFleeDuration@s e sofrer "
+       texto antes de @Tooltip_EWDamage@: "...que Enraíza o primeiro inimigo atingido por @Tooltip_EWRootDuration@s, causando "
+       texto antes de @Tooltip_EEDamage@: "...díbulas no local-alvo. Elas Arrastam os inimigos em direção ao centro, causando "
+  - Hwei / HweiQ: [Tooltip_QQDamage, Tooltip_QWDamage, Tooltip_QWBonusDamage, Tooltip_QEDamage, Tooltip_QEDamagePerSecond]  (todos os calculos de dano: Tooltip_QQDamage, Tooltip_QWDamage, Tooltip_QWBonusDamage, Tooltip_QEDamage, Tooltip_QEDamagePerSecond)
+       texto antes de @Tooltip_QQDamage@: "...lName>Hwei dispara uma bola de fogo veloz que explode no primeiro inimigo atingido, causando "
+       texto antes de @Tooltip_QWDamage@: "...pellName>Raio CortanteHwei envia de longe um raio que demora para cair, causando "
+       texto antes de @Tooltip_QWBonusDamage@: "...gico. Atingir um alvo isolado ou Imobilizado aumenta o dano a até "
+       texto antes de @Tooltip_QEDamage@: "...br>Fissura DerretidaHwei dispara um trajeto de erupções, causando "
+       texto antes de @Tooltip_QEDamagePerSecond@: "...do para trás poças de lava que causam @spell.HweiQE:SlowPercent@% de Lentidão e "
+  - Karma / KarmaMantra: [RQImpactDamage, RQFieldDamage]  (todos os calculos de dano: RQImpactDamage, RQFieldDamage)
+       texto antes de @RQImpactDamage@: "...a próxima Habilidade conjurada dentro de 8s.Chama Interior: causa "
+       texto antes de @RQFieldDamage@: "...agicDamage> adicional e deixa para trás um círculo de fogo, causando Lentidão e "
+  - Leblanc / LeblancR: [RWDamage]  (todos os calculos de dano: RQ1Damage, RQ2Damage, RWDamage, RE1Damage, RE2Damage)
+       texto antes de @RWDamage@: "...no Mágico quando é consumido.Distorção com Mímica causa "
+  - LeeSin / LeeSinQOne: [RecastDamage]  (todos os calculos de dano: InitialDamage, RecastDamage, EmpoweredDamage)
+       texto antes de @RecastDamage@: "...ecast>Reconjuração: Lee Sin avança até o inimigo atingido pela onda sonora, causando "
+  - Orianna / OrianaIzunaCommand: [ReducedDamage]  (todos os calculos de dano: TotalDamage, ReducedDamage)
+       texto antes de @ReducedDamage@: "... ela atravessar em seu trajeto e aos inimigos próximos ao destino.O dano é reduzido para "
+  - Pyke / PykeR: [ReducedDamageFinal]  (todos os calculos de dano: RDamage, RADDamage, RLethalityDamage, RBaseDamage, ReducedDamageFinal)
+       texto antes de @ReducedDamageFinal@: "...cima do limite e não Campeões sofrem Dano Físico equivalente a @ReducedDamage*100@% do valor ("
+  - Rammus / DefensiveBallCurl: [ReturnDamageCalc, RecastDamageTooltip]  (todos os calculos de dano: ReturnDamageCalc, RecastDamageTooltip)
+       texto antes de @ReturnDamageCalc@: "...madura e @BonusMRTooltip@ de Resistência Mágica, além de causar "
+       texto antes de @RecastDamageTooltip@: "...(placeholder nao aparece na descricao)"
+  - TwistedFate / PickACard: [RedDamage]  (todos os calculos de dano: BlueDamage, RedDamage, GoldDamage, ttBlueDamage, ttRedDamage, ttGoldDamage)
+       texto antes de @RedDamage@: "...agicDamage> e restaura @Effect6Amount@ de Mana.A Carta Vermelha causa "
+  - Vex / VexR: [RecastDamageCalc]  (todos os calculos de dano: RDamageCalc, RecastDamageCalc)
+       texto antes de @RecastDamageCalc@: "...(placeholder nao aparece na descricao)"
+  - Ziggs / ZiggsE: [ReducedDamage]  (todos os calculos de dano: TotalDamage, ReducedDamage)
+       texto antes de @ReducedDamage@: "...(placeholder nao aparece na descricao)"

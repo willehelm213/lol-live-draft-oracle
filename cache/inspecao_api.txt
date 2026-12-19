@@ -1,0 +1,949 @@
+================ 1. CAMPEOES (.bin.json + champions/*.json) ================
+
+==================== Aatrox ====================
+[CharacterRecords] (1):
+  * Characters/Aatrox/CharacterRecords/Root
+    baseHP=140 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":5,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["AatroxQAbility/AatroxQ","AatroxWAbility/AatroxW","AatroxEAbility/AatroxE","AatroxRAbility/AatroxR"]
+    extraSpells=["BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive","mComponentBuffs":["Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassiveReady","Characters/Aatrox/Spells/Aat...
+    mAbilities=["Characters/Aatrox/Spells/AatroxRAbility","Characters/Aatrox/Spells/AatroxQAbility","Characters/Aatrox/Spells/AatroxWAbility","Characters/Aatrox/Spells/AatroxEAbility","Characters/Aatrox/Spells/AatroxPassiveAbility"]
+  [PASSIVE] Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive -> Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target=(vazio)
+    DataValues (9):
+      - PBonusAARange: [50,50,50,50,50,50,50]
+      - PChargeRate: [2,2,2,2,2,2,2]
+      - PDamageTADBonusLevel1: [0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448...
+      - PDamageTADBonusLevel18: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - PStructureCap: [100,100,100,100,100,100,100]
+      - PHealShieldReduction: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - PDebuffDuration: [3,3,3,3,3,3,3]
+      - PHealingMinionMod: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - PHealingRatio: [1,1,1,1,1,1,1]
+    mSpellCalculations (3):
+      - PDamage: {"mFormulaParts":[{"mStartValue":0.03999999910593033,"mEndValue":0.10000000149011612,"__type":"ByCharLevelInterpolationCalculationPart"}],"mDisplayAsPercent":true,"__type":"GameCalculation"}
+      - PCooldown: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mStartValue":22,"mEndValue":10,"__type":"ByCharLevelInterpolationCalculationPart"}],"__type":"GameCalculation"}
+      - MonsterDamageCap: {"mFormulaParts":[{"mStartValue":100,"mEndValue":320,"__type":"ByCharLevelInterpolationCalculationPart"}],"__type":"GameCalculation"}
+  [Q] AatroxQAbility/AatroxQ -> Characters/Aatrox/Spells/AatroxQAbility/AatroxQ
+    cd=[14,14,12,10,8,6,4] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Direction"
+    DataValues (7):
+      - QBaseDamage: [-5,10,25,40,55,70,85]
+      - QTotalADRatio: [0.5249999761581421,0.6000000238418579,0.675000011920929,0.75,0.824999988079071,0.8999999761581421,0.9750000238418579]
+      - QSweetSpotBonus: [0.75,0.75,0.75,0.75,0.75,0.75,0.75]
+      - QKnockupDuration: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - QRampBonus: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - QMonsterBonus: [25,25,25,25,25,25,25]
+      - QExtensionTime: [4,4,4,4,4,4,4]
+    mSpellCalculations (3):
+      - QDamage: {"mFormulaParts":[{"mDataValue":"QBaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mDataValue":"QTotalADRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - QMinionDamage: {"mExpandedTooltipCalculationDisplay":5,"mFormulaParts":[{"mLevel1Value":0.550000011920929,"mBreakpoints":[{"mLevel":6,"mAdditionalBonusAtThisLevel":0.05000000074505806,"__type":"Breakpoint"},{"mLevel":11,"mAdditionalBonusAtThisLevel":0.05000000074505806,"__type":"Breakpoint"},{"mLevel":16,"mAdditionalBonusAtThisLevel"...
+      - QEdgeDamage: {"mMultiplier":{"mSubparts":[{"mNumber":1,"__type":"NumberCalculationPart"},{"mDataValue":"QSweetSpotBonus","__type":"NamedDataValueCalculationPart"}],"__type":"SumOfSubPartsCalculationPart"},"mSimpleTooltipCalculationDisplay":6,"tooltipOnly":true,"mModifiedGameCalculation":"QDamage","__type":"GameCalculationModified"}
+  [W] AatroxWAbility/AatroxW -> Characters/Aatrox/Spells/AatroxWAbility/AatroxW
+    cd=[18,18,16.5,15,13.5,12,12] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[825,825,825,825,825,825,825] target="LocationClamped"
+    DataValues (5):
+      - WBaseDamage: [20,30,40,50,60,70,80]
+      - WBonusADRatio: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - WSlowPercentage: [-0.25,-0.25,-0.2750000059604645,-0.30000001192092896,-0.32499998807907104,-0.3499999940395355,-0.3499999940395355]
+      - WSlowDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - WTotalADRatio: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+    mSpellCalculations (1):
+      - WDamage: {"mFormulaParts":[{"mDataValue":"WBaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mDataValue":"WTotalADRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+  [E] AatroxEAbility/AatroxE -> Characters/Aatrox/Spells/AatroxEAbility/AatroxE
+    cd=[9,9,8,7,6,5,4] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Location"
+    DataValues (10):
+      - ESpellVamp: [16,16,16,16,16,16,16]
+      - EBonusAD: [5,15,25,35,45,55,65]
+      - EResistancePerAD: [5,10,15,20,25,30,35]
+      - EDashSpeed: [800,800,800,800,800,800,800]
+      - EMaxRange: [300,300,300,300,300,300,300]
+      - EDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - EBaseRechargeTime: [30,26,22,18,14,10,6]
+      - EMinRange: [75,75,75,75,75,75,75]
+      - ESpellVampEmpowered: [16,16,16,16,16,16,16]
+      - EVampHPRatio: [0.013000000268220901,0.013000000268220901,0.013000000268220901,0.013000000268220901,0.013000000268220901,0.013000000268...
+    mSpellCalculations (1):
+      - TotalEVamp: {"mMultiplier":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"mFormulaParts":[{"mDataValue":"ESpellVamp","__type":"NamedDataValueCalculationPart"},{"mStat":12,"mStatFormula":2,"mDataValue":"EVampHPRatio","__type":"StatByNamedDataValueCalculationPart"}],"mDisplayAsPercent":true,"mPrecision":1,"__type...
+  [R] AatroxRAbility/AatroxR -> Characters/Aatrox/Spells/AatroxRAbility/AatroxR
+    cd=[120,120,100,80,80,80,80] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="SelfAoe"
+    DataValues (14):
+      - RDuration: [10,10,10,10,10,10,10]
+      - RERechargeBonus: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+      - RMovementSpeed: [0.10000000149011612,0.15000000596046448,0.20000000298023224,0.25,0.30000001192092896,0.3499999940395355,0.4000000059604...
+      - RMovementSpeedBonus: [0.4000000059604645,0.6000000238418579,0.800000011920929,1,1.2000000476837158,1.399999976158142,1.600000023841858]
+      - RTotalADAmp: [0.10000000149011612,0.20000000298023224,0.30000001192092896,0.4000000059604645,0.5,0.6000000238418579,0.699999988079071...
+      - RBonusADRange: [75,75,75,75,75,75,75]
+      - RSpeedMinDuration: [3,3,3,3,3,3,3]
+      - RFXExtraDuration: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.600...
+      - RPercentBloodWellToBoostToMax: [0.800000011920929,0.800000011920929,0.800000011920929,0.800000011920929,0.800000011920929,0.800000011920929,0.800000011...
+      - RHealingAmp: [0.25,0.5,0.75,1,1.25,1.5,1.75]
+      - RExtension: [5,5,5,5,5,5,5]
+      - RFearRadius: [600,600,600,600,600,600,600]
+      - RMinionFearDuration: [3,3,3,3,3,3,3]
+      - RChampionFearDuration: [1,1,1,1,1,1,1]
+  [EXTRA0] BaseSpell -> NAO ENCONTRADO
+  [EXTRA1] BaseSpell -> NAO ENCONTRADO
+  [EXTRA2] BaseSpell -> NAO ENCONTRADO
+  [EXTRA3] BaseSpell -> NAO ENCONTRADO
+  [EXTRA4] BaseSpell -> NAO ENCONTRADO
+  [EXTRA5] BaseSpell -> NAO ENCONTRADO
+  [CDragon pt_br] passive="Postura do Arauto da Morte": "Periodicamente, o próximo ataque básico de Aatrox causa <magicDamage>Dano Mágico</magicDamage> adicional e o cura com base na Vida máxima do alvo. "
+  [CD Q] "A Espada Darkin" cd=[14,12,10,8,6,4] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[25000,25000,25000,25000,25000,25000] dmgType=(vazio)
+    dynDesc: "Aatrox bate com sua espada no chão, causando <physicalDamage>@QDamage@ de Dano Físico</physicalDamage>. Inimigos atingidos na área exterior são <status>Arremessados ao ar</status> brevemente e sofrem <physicalDamage>@QEdgeDamage@ de Dano Físico</physicalDamage>. A Habilidade pode ser <recast>Reconjurada</recast> duas vezes, alterando o formato do golpe e ca...
+  [CD W] "Correntes Infernais" cd=[18,16.5,15,13.5,12,12] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[825,825,825,825,825,825] dmgType=(vazio)
+    dynDesc: "Aatrox arremessa uma corrente, causando ao primeiro inimigo atingido @WSlowPercentage*-100@% de <status>Lentidão</status> por @WSlowDuration@s e <physicalDamage>@WDamage@ de Dano Físico</physicalDamage>. Campeões e monstros grandes da selva devem sair da área de impacto em até @WSlowDuration@s ou serão <status>Puxados</status> de volta ao centro, sofrendo o...
+  [CD E] "Avanço Umbral" cd=[9,8,7,6,5,4] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[25000,25000,25000,25000,25000,25000] dmgType=(vazio)
+    dynDesc: "<spellPassive>Passivo:</spellPassive> Aatrox se cura em <lifeSteal>@TotalEVamp@</lifeSteal> do dano causado a Campeões.<br><br><spellActive>Ativo:</spellActive> Aatrox avança. Ele pode usar essa Habilidade durante as animações das outras Habilidades.@SpellModifierDescriptionAppend@"
+  [CD R] "Aniquilador de Mundos" cd=[120,100,80,80,80,80] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[25000,25000,25000,25000,25000,25000] dmgType=(vazio)
+    dynDesc: "Aatrox revela sua verdadeira forma demoníaca, causando <status>Temor</status> às tropas próximas por @RMinionFearDuration@s e recebendo <speed>@RMovementSpeedBonus*100@% de Velocidade de Movimento</speed> que decai ao longo de @RDuration@s. Ele também recebe <scaleAD>@RTotalADAmp*100@% de Dano de Ataque</scaleAD> e aumenta a <healing>própria cura em @RHeali...
+
+==================== Kled ====================
+[CharacterRecords] (1):
+  * Characters/Kled/CharacterRecords/Root
+    baseHP=130 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3.5,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["KledQAbility/KledQ","KledWAbility/KledW","KledEAbility/KledE","KledRAbility/KledR"]
+    extraSpells=["KledWAttack1","KledEDash","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Kled/Spells/KledPassiveAbility/KledPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Kled/Spells/KledPassiveAbility/KledPassive","mComponentBuffs":["Characters/Kled/Spells/KledPassiveAbility/KledPassiveCooldown"],"__type":"CharacterPassiveData"},{"mP...
+    mAbilities=["Characters/Kled/Spells/KledRAbility","Characters/Kled/Spells/KledQAbility","Characters/Kled/Spells/KledWAbility","Characters/Kled/Spells/KledEAbility","Characters/Kled/Spells/KledPassiveAbility","Characters/Kled/Spells/KledRiderQAbility"]
+  [PASSIVE] Characters/Kled/Spells/KledPassiveAbility/KledPassive -> Characters/Kled/Spells/KledPassiveAbility/KledPassive
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target="Self"
+    DataValues (15):
+      - CourageVsChamps: [15,15,15,15,15,15,15]
+      - CourageVsOther: [5,5,5,5,5,5,5]
+      - CourageLastHit: [5,5,5,5,5,5,5]
+      - CourageChampionTakedown: (vazio)
+      - DismountedResistRatio: [0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776482582,0.009999999776...
+      - DismountedMSPenalty: [40,40,40,40,40,40,40]
+      - RemountDashDuration: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - MountReturnTime: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - DismountInvulnWindow: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+      - DismountDistanceBase: [200,200,200,200,200,200,200]
+      - DismountDistancePerEnemyChamp: (vazio)
+      - DismountSpeedRadius: [1200,1200,1200,1200,1200,1200,1200]
+      - ResistBonusPerEnemy: [0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896...
+      - ResistBonusRange: [1400,1400,1400,1400,1400,1400,1400]
+      - MountCD: [30,30,30,30,30,30,30]
+    mSpellCalculations (7):
+      - DismountedMS: {"mFormulaParts":[{"mLevel1Value":70,"mInitialBonusPerLevel":5,"__type":"ByCharLevelBreakpointsCalculationPart"}],"__type":"GameCalculation"}
+      - SkaarlHealth: {"mFormulaParts":[{"mStartValue":400,"mEndValue":1400,"mScaleByStatProgressionMultiplier":true,"__type":"ByCharLevelInterpolationCalculationPart"}],"__type":"GameCalculation"}
+      - SkaarlRemountHealth: {"mFormulaParts":[{"mLevel1Value":0.4000000059604645,"mBreakpoints":[{"mLevel":6,"mAdditionalBonusAtThisLevel":0.10000000149011612,"__type":"Breakpoint"},{"mLevel":11,"mAdditionalBonusAtThisLevel":0.10000000149011612,"__type":"Breakpoint"},{"mLevel":16,"mAdditionalBonusAtThisLevel":0.10000000149011612,"__type":"Breakpo...
+      - DismountedResistBonus: {"mFormulaParts":[{"mNumber":4,"__type":"NumberCalculationPart"},{"mStat":12,"mStatFormula":2,"mDataValue":"DismountedResistRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - MountCooldown: {"mFormulaParts":[{"mDataValue":"MountCD","__type":"NamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - DismountedResistBonusMax: {"mMultiplier":{"mNumber":2.5,"__type":"NumberCalculationPart"},"mModifiedGameCalculation":"DismountedResistBonus","__type":"GameCalculationModified"}
+      - DismountedAttackPenalty: {"mFormulaParts":[{"mLevel1Value":0.15000000596046448,"mBreakpoints":[{"mLevel":6,"mAdditionalBonusAtThisLevel":-0.05000000074505806,"__type":"Breakpoint"},{"mLevel":11,"mAdditionalBonusAtThisLevel":-0.05000000074505806,"__type":"Breakpoint"},{"mLevel":16,"mAdditionalBonusAtThisLevel":-0.05000000074505806,"__type":"Bre...
+  [Q] KledQAbility/KledQ -> Characters/Kled/Spells/KledQAbility/KledQ
+    cd=[12,11,10,9,8,7,6] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[800,800,800,800,800,800,800] target="LocationClamped"
+    DataValues (13):
+      - GrievousAmount: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - GrievousDuration: [5,5,5,5,5,5,5]
+      - SlowAmount: [-0.25,-0.30000001192092896,-0.3499999940395355,-0.4000000059604645,-0.44999998807907104,-0.5,-0.550000011920929]
+      - SlowDuration: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+      - CouragePerPellet: [5,5,5,5,5,5,5]
+      - DismountedBaseDamage: [20,35,50,65,80,95,110]
+      - FirstHitBaseDamage: [5,30,55,80,105,130,155]
+      - TetherPopTime: [1.75,1.75,1.75,1.75,1.75,1.75,1.75]
+      - TetherPopDamageMultiplier: [2,2,2,2,2,2,2]
+      - MinionDamageMultiplier: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - MissileSpawnCheckRadius: [60,60,60,60,60,60,60]
+      - UnnamedEffectAmount0: (vazio)
+      - UnnamedEffectAmount3: (vazio)
+    mSpellCalculations (3):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"FirstHitBaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.6000000238418579,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - TotalYankDamage: {"mMultiplier":{"mDataValue":"TetherPopDamageMultiplier","__type":"NamedDataValueCalculationPart"},"mModifiedGameCalculation":"TotalDamage","__type":"GameCalculationModified"}
+      - DismountedQDamage: {"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"DismountedBaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.6499999761581421,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [W] KledWAbility/KledW -> Characters/Kled/Spells/KledWAbility/KledW
+    cd=[14,13,12,11,10,9,9] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target="Self"
+    DataValues (9):
+      - WCooldown: [14,13,12,11,10,9,8]
+      - ChampCooldownRefund: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - NonChampCooldownRefund: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+      - AttackSpeed: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - 4HitMaxHealthDamage: [4,4.5,5,5.5,6,6.5,7]
+      - BaseFlatDamage: [10,20,30,40,50,60,70]
+      - ActiveDuration: [4,4,4,4,4,4,4]
+      - MonsterCap: [200,200,200,200,200,200,200]
+      - UnnamedEffectAmount0: (vazio)
+    mSpellCalculations (1):
+      - PercentDamage: {"mMultiplier":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"mFormulaParts":[{"mDataValue":"4HitMaxHealthDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.019999999552965164,"__type":"StatByCoefficientCalculationPart"},{"mStat":12,"mStatFormula":2,"mCoef...
+  [E] KledEAbility/KledE -> Characters/Kled/Spells/KledEAbility/KledE
+    cd=[14,13,12,11,10,9,9] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[550,550,550,550,550,550,550] target="LocationClamped"
+    DataValues (8):
+      - DashSpeed: [600,600,600,600,600,600,600]
+      - BaseDamage: [10,35,60,85,110,135,160]
+      - MoveSpeed: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+      - MoveSpeedDuration: [1,1,1,1,1,1,1]
+      - RecastWindow: [3,3,3,3,3,3,3]
+      - PassthroughDistance: [350,350,350,350,350,350,350]
+      - TetherRange: [700,700,700,700,700,700,700]
+      - UnnamedEffectAmount0: (vazio)
+    mSpellCalculations (1):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.550000011920929,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [R] KledRAbility/KledR -> Characters/Kled/Spells/KledRAbility/KledR
+    cd=[140,140,125,110,110,110,110] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[3500,3500,4000,4500,4500,4500,4500] target="Location"
+    DataValues (7):
+      - ShieldCapBase: [100,200,300,400,500,600,700]
+      - PercentHPBase: [2,4,6,8,10,12,14]
+      - DashAreaRange: [700,700,700,700,700,700,700]
+      - BackwardsCheckRange: [150,150,150,150,150,150,150]
+      - AreaTriggerRadius: [500,500,500,500,500,500,500]
+      - TOOLTIPRange: [3000,3500,4000,4500,5000,5500,6000]
+      - SecondsToMaxPower: [3,3,3,3,3,3,3]
+    mSpellCalculations (5):
+      - {31b91b32}: {"mFormulaParts":[{"mStat":2,"mStatFormula":2,"mCoefficient":3,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - {598e3ed3}: {"mFormulaParts":[{"mDataValue":"PercentHPBase","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.029999999329447746,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - MaximumShield: {"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"ShieldCapBase","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":3,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - MaximumChargeDamage: {"mMultiplier":{"mNumber":0.029999999329447746,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"PercentHPBase","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.029999999329447746,"__type":"StatByCoefficientCalculationPart"}],"mDisplayAsPercent":t...
+      - MinimumDamageTooltip: {"mMultiplier":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"PercentHPBase","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.029999999329447746,"__type":"StatByCoefficientCalculationPart"}],"mDisplayAsPercent":t...
+  [EXTRA0] KledWAttack1 -> Characters/Kled/Spells/KledWAttack1
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[125,125,125,125,125,125,125] target=(vazio)
+  [EXTRA1] KledEDash -> Characters/Kled/Spells/KledEAbility/KledEDash
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[1000,1000,1000,1000,1000,1000,1000] target="Location"
+  [EXTRA2] BaseSpell -> NAO ENCONTRADO
+  [EXTRA3] BaseSpell -> NAO ENCONTRADO
+  [EXTRA4] BaseSpell -> NAO ENCONTRADO
+  [EXTRA5] BaseSpell -> NAO ENCONTRADO
+  [CDragon pt_br] passive="Skaarl, a Lagarto Covarde": "Kled fica em sua possante montaria, Skaarl, que toma dano por ele. Quando a Vida dela acaba, Kled desmonta.<br><br>Enquanto desmontado, as habilidades de Kled mudam e ele causa menos dano a Campeões. Kled pode restaurar a coragem de Skaarl ao enfrentar inimig...
+  [CD Q] "Armadilha na Corda" cd=[11,10,9,8,7,6] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[800,800,800,800,800,800] dmgType=(vazio)
+    dynDesc: "<keywordMajor>Montado:</keywordMajor> Kled arremessa uma armadilha de urso que causa <physicalDamage>@TotalDamage@ de Dano Físico</physicalDamage> e se prende ao primeiro Campeão inimigo ou monstro grande da selva atingido.<br><br>Se ficar próximo a um inimigo preso por @TetherPopTime@s, Kled arrancará a armadilha, causando <physicalDamage>@TotalYankDamage@...
+  [CD W] "Tendências Violentas" cd=[13,12,11,10,9,9] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[0,0,0,0,0,0] dmgType=(vazio)
+    dynDesc: "<spellPassive>Passivo:</spellPassive> o próximo Ataque de Kled concede <attackSpeed>@AttackSpeed*100@% de Velocidade de Ataque</attackSpeed> por quatro Ataques ou @ActiveDuration@s.<br><br>O quarto golpe causa <physicalDamage>@BaseFlatDamage@ + @PercentDamage@ da Vida máxima como Dano Físico</physicalDamage>.@SpellModifierDescriptionAppend@"
+  [CD E] "Justar" cd=[13,12,11,10,9,9] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[550,550,550,550,550,550] dmgType=(vazio)
+    dynDesc: "Kled avança, causando <physicalDamage>@TotalDamage@ de Dano Físico</physicalDamage> aos inimigos que ele atravessar no caminho e puxando tropas e monstros pequenos.<br><br>Se a Habilidade atingir um Campeão inimigo ou monstros grandes da selva, Kled recebe <speed>@MoveSpeed*100@% de Velocidade de Movimento</speed> por @MoveSpeedDuration@s e pode <recast>Rec...
+  [CD R] "Avançaaaaaaar!!!" cd=[140,125,110,110,110,110] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[3500,4000,4500,4500,4500,4500] dmgType=(vazio)
+    dynDesc: "Kled avança em direção a uma área, deixando um rastro que aumenta a <speed>Velocidade de Movimento</speed> dos aliados. Enquanto avança, e 2s depois de avançar, Kled recebe até <shield>@MaximumShield@ de Escudo</shield>. Skaarl atropela o primeiro Campeão inimigo no caminho, causando <magicDamage>@MinimumDamageTooltip@</magicDamage> - <magicDamage>@MaximumC...
+
+==================== Braum ====================
+[CharacterRecords] (3):
+  * Characters/Braum/CharacterRecords/URF
+    baseHP=110 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3.200000047683716,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["BraumQAbility/BraumQ","BraumWAbility/BraumW","BraumEAbility/BraumE","BraumRWrapperAbility/BraumRWrapper"]
+    extraSpells=["BraumQMissile","BaseSpell","BraumBasicAttackShieldOverride","BaseSpell","BraumRMissile","BraumBasicAttackPassiveOverride","BaseSpell","BaseSpell","BraumBasicAttackTower","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Braum/Spells/BraumPassiveAbility/BraumPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Braum/Spells/BraumPassiveAbility/BraumPassive","__type":"CharacterPassiveData"}]
+    mAbilities=["Characters/Braum/Spells/BraumQAbility","Characters/Braum/Spells/BraumWAbility","Characters/Braum/Spells/BraumEAbility","Characters/Braum/Spells/BraumRWrapperAbility","Characters/Braum/Spells/BraumPassiveAbility"]
+  * Characters/Braum/CharacterRecords/SLIME
+    baseHP=110 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3.200000047683716,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["BraumQAbility/BraumQ","BraumWAbility/BraumW","BraumEAbility/BraumE","BraumRWrapperAbility/BraumRWrapper"]
+    extraSpells=["BraumQMissile","BaseSpell","BraumBasicAttackShieldOverride","BaseSpell","BraumRMissile","BraumBasicAttackPassiveOverride","BaseSpell","BaseSpell","BraumBasicAttackTower","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Braum/Spells/BraumPassiveAbility/BraumPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Braum/Spells/BraumPassiveAbility/BraumPassive","__type":"CharacterPassiveData"}]
+    mAbilities=["Characters/Braum/Spells/BraumQAbility","Characters/Braum/Spells/BraumWAbility","Characters/Braum/Spells/BraumEAbility","Characters/Braum/Spells/BraumRWrapperAbility","Characters/Braum/Spells/BraumPassiveAbility"]
+  * Characters/Braum/CharacterRecords/Root
+    baseHP=110 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3.200000047683716,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["BraumQAbility/BraumQ","BraumWAbility/BraumW","BraumEAbility/BraumE","BraumRWrapperAbility/BraumRWrapper"]
+    extraSpells=["BraumQMissile","BaseSpell","BraumBasicAttackShieldOverride","BaseSpell","BraumRMissile","BraumBasicAttackPassiveOverride","BaseSpell","BaseSpell","BraumBasicAttackTower","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Braum/Spells/BraumPassiveAbility/BraumPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Braum/Spells/BraumPassiveAbility/BraumPassive","__type":"CharacterPassiveData"}]
+    mAbilities=["Characters/Braum/Spells/BraumQAbility","Characters/Braum/Spells/BraumWAbility","Characters/Braum/Spells/BraumEAbility","Characters/Braum/Spells/BraumRWrapperAbility","Characters/Braum/Spells/BraumPassiveAbility"]
+  [PASSIVE] Characters/Braum/Spells/BraumPassiveAbility/BraumPassive -> Characters/Braum/Spells/BraumPassiveAbility/BraumPassive
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target=(vazio)
+    DataValues (3):
+      - StackDuration: [4,4,4,4,4,4,4]
+      - StackCap: [4,4,4,4,4,4,4]
+      - AlreadyStunnedDamageAmp: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+    mSpellCalculations (4):
+      - TotalDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"values":[16,26,36,46,56,66,76,86,96,106,116,126,136,146,156,166,176,186,196,206,216,226,236,246,256,266,276,286,296,306,316],"__type":"ByCharLevelFormulaCalculationPart"}],"__type":"GameCalculation"}
+      - OnHitDamage: {"mMultiplier":{"mDataValue":"AlreadyStunnedDamageAmp","__type":"NamedDataValueCalculationPart"},"mSimpleTooltipCalculationDisplay":6,"mModifiedGameCalculation":"TotalDamage","__type":"GameCalculationModified"}
+      - StunCD: {"mFormulaParts":[{"mLevel1Value":8,"mBreakpoints":[{"mLevel":6,"mAdditionalBonusAtThisLevel":-2,"__type":"Breakpoint"},{"mLevel":11,"mAdditionalBonusAtThisLevel":-2,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationPart"}],"__type":"GameCalculation"}
+      - StunDuration: {"mFormulaParts":[{"mLevel1Value":1.25,"mBreakpoints":[{"mLevel":7,"mAdditionalBonusAtThisLevel":0.25,"__type":"Breakpoint"},{"mLevel":13,"mAdditionalBonusAtThisLevel":0.25,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationPart"}],"mPrecision":2,"__type":"GameCalculation"}
+  [Q] BraumQAbility/BraumQ -> Characters/Braum/Spells/BraumQAbility/BraumQ
+    cd=[8.5,8,7.5,7,6.5,6,5.5] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[200000,200000,200000,200000,200000,200000,200000] target="Location"
+    DataValues (7):
+      - BaseDamage: [30,75,120,165,210,255,300]
+      - MaxHPDamageValue: [0.02500000037252903,0.02500000037252903,0.02500000037252903,0.02500000037252903,0.02500000037252903,0.02500000037252903...
+      - InitialSlow: [70,70,70,70,70,70,70]
+      - MinSlow: [30,30,30,30,30,30,30]
+      - SlowDuration: [2,2,2,2,2,2,2]
+      - MissileRange: [1050,1050,1050,1050,1050,1050,1050]
+      - DebuffDuration: [4,4,4,4,4,4,4]
+    mSpellCalculations (1):
+      - TotalDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":12,"mDataValue":"MaxHPDamageValue","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=[30,75,120,165,210,255,300] | e2=[70,70,70,70,70,70,70] | e3=[30,30,30,30,30,30,30] | e4=[0.019999999552965164,0.019999999552965164,0.019999999552965164,0.0199... | e5=[2,2,2,2,2,2,2] | e6=[1050,1050,1050,1050,1050,1050,1050]
+  [W] BraumWAbility/BraumW -> Characters/Braum/Spells/BraumWAbility/BraumW
+    cd=[13,12,11,10,9,8,7] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target=(vazio)
+    DataValues (6):
+      - RangedDamageThreshold: [400,400,400,400,400,400,400]
+      - AllyArmorPercent: [0.11999999731779099,0.11999999731779099,0.11999999731779099,0.11999999731779099,0.11999999731779099,0.11999999731779099...
+      - BraumArmorPercent: [0.36000001430511475,0.36000001430511475,0.36000001430511475,0.36000001430511475,0.36000001430511475,0.36000001430511475...
+      - BaseResists: [15,20,25,30,35,40,45]
+      - Duration: [3,3,3,3,3,3,3]
+      - BonusDashSpeed: [750,750,750,750,750,750,750]
+    mSpellCalculations (4):
+      - GrantedAllyArmor: {"mFormulaParts":[{"mDataValue":"BaseResists","__type":"NamedDataValueCalculationPart"},{"mStat":1,"mStatFormula":2,"mDataValue":"AllyArmorPercent","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - GrantedAllyMR: {"mFormulaParts":[{"mDataValue":"BaseResists","__type":"NamedDataValueCalculationPart"},{"mStat":6,"mStatFormula":2,"mDataValue":"AllyArmorPercent","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - GrantedBraumArmor: {"mFormulaParts":[{"mDataValue":"BaseResists","__type":"NamedDataValueCalculationPart"},{"mStat":1,"mStatFormula":2,"mDataValue":"BraumArmorPercent","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - GrantedBraumMR: {"mFormulaParts":[{"mDataValue":"BaseResists","__type":"NamedDataValueCalculationPart"},{"mStat":6,"mStatFormula":2,"mDataValue":"BraumArmorPercent","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=[3,3,3,3,3,3,3] | e2=[750,750,750,750,750,750,750] | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=[40,40,40,40,40,40,40]
+  [E] BraumEAbility/BraumE -> Characters/Braum/Spells/BraumEAbility/BraumE
+    cd=[18,16,14,12,10,8,8] ammoCd=(vazio) castTime=0.009999999776482582 chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Direction"
+    DataValues (4):
+      - RangedReflect: [0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448...
+      - ShieldHoldDuration: [2.75,3,3.25,3.5,3.75,4,4.25]
+      - ShieldFacingDRAmount: [30,35,40,45,50,55,60]
+      - MoveSpeedPercent: [10,10,10,10,10,10,10]
+    mEffectAmount: e1=(vazio) | e2=[2.75,3,3.25,3.5,3.75,4,4.25] | e3=[30,35,40,45,50,55,60] | e4=[10,10,10,10,10,10,10] | e5=(vazio) | e6=(vazio)
+  [R] BraumRWrapperAbility/BraumRWrapper -> Characters/Braum/Spells/BraumRWrapperAbility/BraumRWrapper
+    cd=[130,130,115,100,85,85,85] ammoCd=(vazio) castTime=0.5 chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Location"
+    DataValues (9):
+      - BaseDamage: [50,150,250,350,450,550,650]
+      - KnockupDuration: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.600...
+      - FirstKnockupDuration: [0.5,1,1.5,2,2.5,3,3.5]
+      - MoveSpeedMod: [30,40,50,60,70,80,90]
+      - SlowZoneDuration: [4,4,4,4,4,4,4]
+      - SlowDebuffDuration: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - MinKnockup: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.600...
+      - MaxKnockup: [0.5,1,1.5,2,2.5,3,3.5]
+      - MaxKnockupRatio: [0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421,0.8999999761581421,0.899...
+    mSpellCalculations (1):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.6000000238418579,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [EXTRA0] BraumQMissile -> Characters/Braum/Spells/BraumQAbility/BraumQMissile
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[1050,1050,1050,1050,1050,1050,1050] target="Location"
+    mEffectAmount: e1=[75,250,425,600,0,0,175] | e2=(vazio) | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA1] BaseSpell -> NAO ENCONTRADO
+  [EXTRA3] BaseSpell -> NAO ENCONTRADO
+  [EXTRA4] BraumRMissile -> Characters/Braum/Spells/BraumRWrapperAbility/BraumRMissile
+    cd=[160,140,120,100,9,9,9] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[1200,1200,1200,1200,1200,1200,1200] target="Location"
+    mEffectAmount: e1=[50,150,250,350,0,0,100] | e2=[0.30000001192092896,0.30000001192092896,0.30000001192092896,0.3000000... | e3=[4,4,4,4,0,0,0] | e4=[60,60,60,60,0,0,0] | e5=[1.5,1.5,1.5,1.5,0,0,0] | e6=[1.5,1.5,1.5,1.5,0,0,0]
+  [CDragon pt_br] passive="Golpes Concussivos": "Os ataques básicos de Braum aplicam Golpes Concussivos. Uma vez que o primeiro acúmulo é aplicado, os ataques básicos de <font color='#FFF673'>aliados</font> também acumulam Golpes Concussivos. <br><br>Ao atingir 4 acúmulos, o alvo é atordoado e sofre Dano Má...
+  [CD Q] "Mordida do Inverno" cd=[8,7.5,7,6.5,6,5.5] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[1000,1000,1000,1000,1000,1000] dmgType=(vazio)
+    dynDesc: "Braum dispara gelo de seu escudo, causando ao primeiro inimigo atingido <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage> e @InitialSlow@% de <status>Lentidão</status> que decai ao longo de @SlowDuration@s.<br><br>Aplica um acúmulo de <keywordMajor>Golpes Concussivos</keywordMajor>. @SpellModifierDescriptionAppend@"
+  [CD W] "Eu te Protejo" cd=[12,11,10,9,8,7] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[650,650,650,650,650,650] dmgType=(vazio)
+    dynDesc: "Braum salta até um Campeão aliado ou tropa aliada. Ao aterrissar, ele concede ao alvo <scaleArmor>@GrantedAllyArmor@ de Armadura</scaleArmor> e <scaleMR>@GrantedAllyMR@ de Resistência Mágica</scaleMR> por @Duration@s. Braum recebe <scaleArmor>@GrantedBraumArmor@ de Armadura</scaleArmor> e <scaleMR>@GrantedBraumMR@ de Resistência Mágica</scaleMR> pela mesma ...
+  [CD E] "Inquebrável" cd=[16,14,12,10,8,8] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[25000,25000,25000,25000,25000,25000] dmgType=(vazio)
+    dynDesc: "Braum ergue seu escudo por @ShieldHoldDuration@s, bloqueando projéteis inimigos vindos da direção escolhida e fazendo com que atinjam Braum antes de serem destruídos. O primeiro projétil que Braum bloqueia não causa dano, e projéteis subsequentes causam @ShieldFacingDRAmount@% de dano reduzido.<br><br>Braum receberá <speed>@MoveSpeedPercent@% de Velocidade ...
+  [CD R] "Fissura Glacial" cd=[130,115,100,85,85,85] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[1250,1250,1250,1250,1250,1250] dmgType=(vazio)
+    dynDesc: "Braum bate com seu escudo no chão, enviando uma fissura que <status>Arremessa ao ar</status> os inimigos no trajeto e próximos a Braum, além de causar <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage>. O primeiro alvo atingido é <status>Arremessado ao ar</status> por @MinKnockup@s - @MaxKnockup@s, dependendo da distância entre ele e Braum. Todos os ou...
+
+==================== Rakan ====================
+[CharacterRecords] (1):
+  * Characters/Rakan/CharacterRecords/Root
+    baseHP=110 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3.5,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["RakanQAbility/RakanQ","RakanWAbility/RakanW","RakanEAbility/RakanE","RakanRAbility/RakanR"]
+    passiveSpell="Characters/Rakan/Spells/RakanPassiveAbility/RakanPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Rakan/Spells/RakanPassiveAbility/RakanPassive","mComponentBuffs":["Characters/Rakan/Spells/RakanPassiveAbility/RakanPassiveReady","Characters/Rakan/Spells/RakanPassi...
+    mAbilities=["Characters/Rakan/Spells/RakanRAbility","Characters/Rakan/Spells/RakanQAbility","Characters/Rakan/Spells/RakanWAbility","Characters/Rakan/Spells/RakanEAbility","Characters/Rakan/Spells/RakanPassiveAbility"]
+  [PASSIVE] Characters/Rakan/Spells/RakanPassiveAbility/RakanPassive -> Characters/Rakan/Spells/RakanPassiveAbility/RakanPassive
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target="Self"
+    DataValues (1):
+      - HitCooldown: [1,1,1,1,1,1,1]
+    mSpellCalculations (2):
+      - TotalShield: {"mFormulaParts":[{"mStartValue":30,"mEndValue":225,"__type":"ByCharLevelInterpolationCalculationPart"},{"mCoefficient":0.949999988079071,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - ShieldCooldown: {"mFormulaParts":[{"mLevel1Value":40,"mInitialBonusPerLevel":-1.5,"mBreakpoints":[{"mLevel":19,"mBonusPerLevelAtAndAfter":-0.875,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationPart"}],"mPrecision":1,"__type":"GameCalculation"}
+  [Q] RakanQAbility/RakanQ -> Characters/Rakan/Spells/RakanQAbility/RakanQ
+    cd=[11,11,10,9,8,7,6] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Location"
+    DataValues (5):
+      - BaseDamage: [25,70,115,160,205,250,295]
+      - HealDelay: [3,3,3,3,3,3,3]
+      - BaseCDActual: [12,11,10,9,8,7,6]
+      - DamageAPRatio: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988...
+      - HealAPRatio: [0.550000011920929,0.550000011920929,0.550000011920929,0.550000011920929,0.550000011920929,0.550000011920929,0.550000011...
+    mSpellCalculations (3):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mDataValue":"DamageAPRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - TotalHeal: {"mFormulaParts":[{"mStartValue":40,"mEndValue":210,"__type":"ByCharLevelInterpolationCalculationPart"},{"mDataValue":"HealAPRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - {b88e1204}: {"mFormulaParts":[{"mPart1":{"mDataValue":"BaseCDActual","__type":"NamedDataValueCalculationPart"},"mPart2":{"__type":"CooldownMultiplierCalculationPart"},"__type":"ProductOfSubPartsCalculationPart"}],"__type":"GameCalculation"}
+  [W] RakanWAbility/RakanW -> Characters/Rakan/Spells/RakanWAbility/RakanW
+    cd=[14,14,13,12,11,10,10] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+    DataValues (5):
+      - BasicBootsSpeedBonus: (vazio)
+      - CompletedBootsSpeedBonus: (vazio)
+      - BaseDashSpeed: [1700,1700,1700,1700,1700,1700,1700]
+      - BaseDamage: [20,70,120,170,220,270,320]
+      - KnockupDuration: [1,1,1,1,1,1,1]
+    mSpellCalculations (1):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.800000011920929,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=[70,70,120,170,220,270,320] | e2=(vazio) | e3=[1,1,1,1,1,1,1] | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [E] RakanEAbility/RakanE -> Characters/Rakan/Spells/RakanEAbility/RakanE
+    cd=[0,0,0,0,0,0,0] ammoCd=[22,20,18,16,14,12,12] castTime=(vazio) chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="TargetOrLocation"
+    DataValues (6):
+      - BaseShield: [25,50,75,100,125,150,175]
+      - RecastWindow: [5,5,5,5,5,5,5]
+      - Duration: [3,3,3,3,3,3,3]
+      - Cooldown: [20,20,18,16,14,12,12]
+      - BonusDashSpeed: [1150,1150,1150,1150,1150,1150,1150]
+      - XayahBonusDashSpeed: [1250,1250,1250,1250,1250,1250,1250]
+    mSpellCalculations (1):
+      - TotalShield: {"mFormulaParts":[{"mDataValue":"BaseShield","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.699999988079071,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=(vazio) | e2=[5,5,5,5,5,5,5] | e3=[3,3,3,3,3,3,3] | e4=[20,20,18,16,14,12,12] | e5=[40,40,45,50,55,60,110] | e6=[700,700,700,700,700,700,700]
+  [R] RakanRAbility/RakanR -> Characters/Rakan/Spells/RakanRAbility/RakanR
+    cd=[130,130,110,90,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[150,150,150,150,150,150,150] target="Self"
+    DataValues (7):
+      - BaseDamage: [100,100,200,300,0,0,0]
+      - Duration: [4,4,4,4,4,4,4]
+      - CharmDuration: [1,1,1.25,1.5,0,0,0]
+      - BuffExtensionDuration: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - InitialCastSpeed: [75,75,75,75,75,75,75]
+      - TouchSpeed: [150,150,150,150,150,150,150]
+      - TouchRadius: [150,150,150,150,150,150,150]
+    mSpellCalculations (1):
+      - TotalDamageTooltip: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.5,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=[100,100,200,300,0,0,0] | e2=[4,4,4,4,4,4,4] | e3=[1,1,1.25,1.5,0,0,0] | e4=[0.25,0.25,0.25,0.25,0.25,0.25,0.25] | e5=[75,75,75,75,75,75,75] | e6=[150,150,150,150,150,150,150]
+  [CDragon pt_br] passive="Plumas Mágicas": "Rakan recebe um escudo periodicamente."
+  [CD Q] "Pena Reluzente" cd=[11,10,9,8,7,6] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[850,850,850,850,850,850] dmgType=(vazio)
+    dynDesc: "Rakan arremessa uma pluma mágica que causa <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage> ao primeiro inimigo atingido.<br><br>Caso a pluma atinja um Campeão ou um monstro épico da selva, Rakan restaura <healing>@TotalHeal@ da própria Vida</healing> e da Vida de aliados próximos depois de @HealDelay@s ou ao encostar em um Campeão aliado.@SpellModif...
+  [CD W] "Entrada Triunfal" cd=[14,13,12,11,10,10] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[600,600,600,600,600,600] dmgType=(vazio)
+    dynDesc: "Rakan avança e dá um salto, <status>Arremessando ao ar</status> os inimigos por @KnockupDuration@s e causando <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage>.@SpellModifierDescriptionAppend@"
+  [CD E] "Dança da Batalha" cd=[0,0,0,0,0,0] ammo={"ammoRechargeTime":[20,18,16,14,12,12],"maxAmmo":[0,0,0,0,0,0]} range=[650,650,650,650,650,650] dmgType=(vazio)
+    dynDesc: "Rakan avança em direção a um Campeão aliado, concedendo a ele <shield>@TotalShield@ de Escudo</shield> por @Duration@s.<br><br>Rakan pode <recast>Reconjurar</recast> a Habilidade mais uma vez dentro de @RecastWindow@s.@SpellModifierDescriptionAppend@"
+  [CD R] "Rapidez" cd=[130,110,90,0,0,0] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[150,150,150,150,150,150] dmgType=(vazio)
+    dynDesc: "Rakan recebe <speed>@InitialCastSpeed@% de Velocidade de Movimento</speed> por @Duration@s. Rakan causa <magicDamage>@TotalDamageTooltip@ de Dano Mágico</magicDamage> e <status>Encanta</status> os inimigos por @CharmDuration@s na primeira vez que encosta neles. O primeiro Campeão encantado concede a Rakan <speed>@TouchSpeed@% de Velocidade de Movimento</spe...
+
+==================== Ahri ====================
+[CharacterRecords] (1):
+  * Characters/Ahri/CharacterRecords/Root
+    baseHP=94 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["AhriQAbility/AhriQ","AhriWAbility/AhriW","AhriEAbility/AhriE","AhriRAbility/AhriR"]
+    extraSpells=["AhriQMissile","AhriQReturnMissile","AhriWMissile","BaseSpell","AhriEMissile","AhriRMissile","","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Ahri/Spells/AhriPassiveAbility/AhriPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Ahri/Spells/AhriPassiveAbility/AhriPassive","mComponentBuffs":["Characters/Ahri/Spells/AhriPassiveAbility/AhriPassiveCounter"],"__type":"CharacterPassiveData"},{"mPa...
+    mAbilities=["Characters/Ahri/Spells/AhriRAbility","Characters/Ahri/Spells/AhriQAbility","Characters/Ahri/Spells/AhriWAbility","Characters/Ahri/Spells/AhriEAbility","Characters/Ahri/Spells/AhriPassiveAbility"]
+  [PASSIVE] Characters/Ahri/Spells/AhriPassiveAbility/AhriPassive -> Characters/Ahri/Spells/AhriPassiveAbility/AhriPassive
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target=(vazio)
+    DataValues (2):
+      - TakedownWindow: [3,3,3,3,3,3,3]
+      - MaxStacks: [9,9,9,9,9,9,9]
+    mSpellCalculations (2):
+      - ChampionHeal: {"mFormulaParts":[{"mStartValue":75,"mEndValue":165,"__type":"ByCharLevelInterpolationCalculationPart"},{"mCoefficient":0.30000001192092896,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - MinionHeal: {"mFormulaParts":[{"mStartValue":35,"mEndValue":95,"__type":"ByCharLevelInterpolationCalculationPart"},{"mCoefficient":0.20000000298023224,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [Q] AhriQAbility/AhriQ -> Characters/Ahri/Spells/AhriQAbility/AhriQ
+    cd=[7,7,7,7,7,7,7] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Location"
+    DataValues (1):
+      - BaseDamage: [10,35,60,85,110,135,160]
+    mSpellCalculations (1):
+      - TotalDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.5,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [W] AhriWAbility/AhriW -> Characters/Ahri/Spells/AhriWAbility/AhriW
+    cd=[9,9,8,7,6,5,4] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[600,600,600,600,600,600,600] target="SelfAoe"
+    DataValues (13):
+      - MovementSpeed: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - MovementSpeedDuration: [2,2,2,2,2,2,2]
+      - MinionBonusDamageMultiplier: [2,2,2,2,2,2,2]
+      - MinionBonusDamageThreshold: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224...
+      - BaseDamage: [20,40,60,80,100,120,140]
+      - RepeatDamageMod: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - AcquisitionRange: [550,550,550,550,550,550,550]
+      - BonusAcquisitionRange: [725,725,725,725,725,725,725]
+      - InitialDelay: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - SecondaryDelay: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - FlameDuration: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+      - OrbitRadius: [150,150,150,150,150,150,150]
+      - APRatio: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+    mSpellCalculations (2):
+      - SingleFireDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mDataValue":"APRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - MultiFireDamage: {"mMultiplier":{"mDataValue":"RepeatDamageMod","__type":"NamedDataValueCalculationPart"},"mSimpleTooltipCalculationDisplay":6,"mModifiedGameCalculation":"SingleFireDamage","__type":"GameCalculationModified"}
+  [E] AhriEAbility/AhriE -> Characters/Ahri/Spells/AhriEAbility/AhriE
+    cd=[12,12,12,12,12,12,12] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[10000,10000,10000,10000,10000,10000,10000] target="Location"
+    DataValues (4):
+      - BaseDamage: [40,80,120,160,200,240,280]
+      - SlowPercent: [-0.6499999761581421,-0.6499999761581421,-0.6499999761581421,-0.6499999761581421,-0.6499999761581421,-0.6499999761581421...
+      - CharmDuration: [1.0499999523162842,1.2000000476837158,1.350000023841858,1.5,1.649999976158142,1.7999999523162842,1.9500000476837158]
+      - APRatio: [0.8500000238418579,0.8500000238418579,0.8500000238418579,0.8500000238418579,0.8500000238418579,0.8500000238418579,0.850...
+    mSpellCalculations (1):
+      - TotalDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mDataValue":"APRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+  [R] AhriRAbility/AhriR -> Characters/Ahri/Spells/AhriRAbility/AhriR
+    cd=[140,140,120,100,100,100,100] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="Location"
+    DataValues (11):
+      - RBaseDamage: [25,75,125,175,225,275,325]
+      - RMaxTargetsPerCast: [3,3,3,3,3,3,3]
+      - RMaxCasts: [3,3,3,3,3,3,3]
+      - RDashDistance: [500,500,500,500,500,500,500]
+      - RBaseDashSpeed: [1200,1200,1200,1200,1200,1200,1200]
+      - RRecastWindow: [15,15,15,15,15,15,15]
+      - RAcquisitionRange: [600,600,600,600,600,600,600]
+      - RDashCooldown: [1,1,1,1,1,1,1]
+      - RAPCoefficient: [0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.349...
+      - RResetCasts: [1,1,1,1,1,1,1]
+      - PDurationExtension: [10,10,10,10,10,10,10]
+    mSpellCalculations (1):
+      - RCalculatedDamage: {"mFormulaParts":[{"mDataValue":"RBaseDamage","__type":"NamedDataValueCalculationPart"},{"mDataValue":"rAPCoefficient","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+  [EXTRA0] AhriQMissile -> Characters/Ahri/Spells/AhriQAbility/AhriQMissile
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[1000,1000,1000,1000,1000,1000,1000] target="Location"
+    mEffectAmount: e1=[20,50,80,110,140,170,200] | e2=(vazio) | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA1] AhriQReturnMissile -> Characters/Ahri/Spells/AhriQAbility/AhriQReturnMissile
+    cd=[11,11,11,11,11,11,11] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[25000,25000,25000,25000,25000,25000,25000] target="TargetOrLocation"
+    mEffectAmount: e1=[35,55,75,95,115,135,155] | e2=[1.5,1.5,1.5,1.5,1.5,1.5,1.5] | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA2] AhriWMissile -> Characters/Ahri/Spells/AhriWAbility/AhriWMissile
+    cd=[10,9,8,7,6,5,5] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[300,300,300,300,300,300,300] target=(vazio)
+    mEffectAmount: e1=[40,90,140,190,240,290,340] | e2=(vazio) | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA3] BaseSpell -> NAO ENCONTRADO
+  [EXTRA4] AhriEMissile -> Characters/Ahri/Spells/AhriEAbility/AhriEMissile
+    cd=[12,12,12,12,12,12,12] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[1000,1000,1000,1000,1000,1000,1000] target="Direction"
+    mEffectAmount: e1=[25,80,135,190,245,300,355] | e2=[1.75,2,2.25,2.5,2.75,3,3.25] | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA5] AhriRMissile -> Characters/Ahri/Spells/AhriRAbility/AhriRMissile
+    cd=[11,10,9,8,7,6,6] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[800,800,800,800,800,800,800] target=(vazio)
+    mEffectAmount: e1=[40,90,140,190,240,290,340] | e2=(vazio) | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [CDragon pt_br] passive="Furto de Essência": "Depois de abater 9 tropas ou monstros, Ahri se cura.<br>Depois de eliminar um Campeão inimigo, Ahri se cura em uma quantidade ainda maior."
+  [CD Q] "Orbe da Ilusão" cd=[7,7,7,7,7,7] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[970,970,970,970,970,970] dmgType=(vazio)
+    dynDesc: "Ahri lança seu orbe e puxa de volta, causando <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage> na ida e <trueDamage>@TotalDamage@ de Dano Verdadeiro</trueDamage> na volta.@SpellModifierDescriptionAppend@"
+  [CD W] "Fogo de Raposa" cd=[9,8,7,6,5,4] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[700,700,700,700,700,700] dmgType=(vazio)
+    dynDesc: "Ahri invoca 3 Fogos de Raposa que perseguem inimigos próximos e causam <magicDamage>@SingleFireDamage@ de Dano Mágico</magicDamage>, reduzido a <magicDamage>@MultiFireDamage@ do dano</magicDamage> após o primeiro. Ela também recebe <speed>@MovementSpeed*100@% de Velocidade de Movimento</speed> que decai ao longo de @MovementSpeedDuration@s.@SpellModifierDes...
+  [CD E] "Encanto" cd=[12,12,12,12,12,12] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[975,975,975,975,975,975] dmgType=(vazio)
+    dynDesc: "Ahri manda um beijo que <status>Encanta</status> o primeiro inimigo atingido por @CharmDuration@s e causa <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage>.@SpellModifierDescriptionAppend@"
+  [CD R] "Ímpeto Espiritual" cd=[140,120,100,100,100,100] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[450,450,450,450,450,450] dmgType=(vazio)
+    dynDesc: "Ahri avança rapidamente, disparando @RMaxTargetsPerCast@ raios de essência em inimigos próximos, priorizando Campeões. Cada raio causa <magicDamage>@RCalculatedDamage@ de Dano Mágico</magicDamage>. <spellName>Ímpeto Espiritual</spellName> pode ser <recast>Reconjurada</recast> mais 2 vezes dentro de @RRecastWindow@s.<br><br>Consumir a Essência de um Campeão ...
+
+==================== Syndra ====================
+[CharacterRecords] (1):
+  * Characters/Syndra/CharacterRecords/Root
+    baseHP=130 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":2.9000000953674316,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["SyndraQAbility/SyndraQ","SyndraWAbility/SyndraW","SyndraEAbility/SyndraE","SyndraRAbility/SyndraR"]
+    extraSpells=["SyndraQSpell","SyndraEMissile","SyndraEMissile2","SyndraRSpell","SyndraRBounce","SyndraESphereMissile","SyndraRTrigger","BaseSpell","SyndraQUpgrade","SyndraE5","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Syndra/Spells/SyndraPassiveAbility/SyndraPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Syndra/Spells/SyndraPassiveAbility/SyndraPassive","__type":"CharacterPassiveData"},{"mParentPassiveBuff":"Characters/Syndra/Spells/SyndraRVisual","__type":"Character...
+    mAbilities=["Characters/Syndra/Spells/SyndraQAbility","Characters/Syndra/Spells/SyndraWAbility","Characters/Syndra/Spells/SyndraEAbility","Characters/Syndra/Spells/SyndraRAbility","Characters/Syndra/Spells/SyndraPassiveAbility"]
+  [PASSIVE] Characters/Syndra/Spells/SyndraPassiveAbility/SyndraPassive -> Characters/Syndra/Spells/SyndraPassiveAbility/SyndraPassive
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target=(vazio)
+    DataValues (10):
+      - MarkDuration: [4,4,4,4,4,4,4]
+      - Q1UpgradeThreshold: [40,40,40,40,40,40,40]
+      - WUpgradeThreshold: [60,60,60,60,60,60,60]
+      - EUpgradeThreshold: [80,80,80,80,80,80,80]
+      - RUpgradeThreshold: [100,100,100,100,100,100,100]
+      - CapstoneAPPerc: [0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448...
+      - MaxStackAmount: [120,120,120,120,120,120,120]
+      - StackPerSiege: [1,1,1,1,1,1,1]
+      - PassiveMarkCooldown: [8,8,8,8,8,8,8]
+      - PassiveStacksPerLevel: [5,5,5,5,5,5,5]
+    mSpellCalculations (2):
+      - StacksPerProc: {"mFormulaParts":[{"mLevel1Value":1,"mBreakpoints":[{"mLevel":11,"mAdditionalBonusAtThisLevel":1,"__type":"Breakpoint"},{"mLevel":18,"mAdditionalBonusAtThisLevel":1,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationPart"}],"__type":"GameCalculation"}
+      - ManaPerProc: {"mFormulaParts":[{"mLevel1Value":20,"mInitialBonusPerLevel":4,"mBreakpoints":[{"mLevel":7,"mBonusPerLevelAtAndAfter":6,"__type":"Breakpoint"},{"mLevel":11,"mBonusPerLevelAtAndAfter":15,"__type":"Breakpoint"},{"mLevel":16,"mBonusPerLevelAtAndAfter":20,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationP...
+  [Q] SyndraQAbility/SyndraQ -> Characters/Syndra/Spells/SyndraQAbility/SyndraQ
+    cd=[7,7,7,7,7,7,7] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[800,800,800,800,800,800,800] target="AreaClamped"
+    DataValues (4):
+      - Upgrade1MaxAmmo: [2,2,2,2,2,2,2]
+      - Upgrade2MaxAmmo: [3,3,3,3,3,3,3]
+      - SphereDuration: [6,6,6,6,6,6,6]
+      - BaseDamage: [55,90,125,160,195,230,265]
+    mSpellCalculations (1):
+      - TotalDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.699999988079071,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [W] SyndraWAbility/SyndraW -> Characters/Syndra/Spells/SyndraWAbility/SyndraW
+    cd=[12,12,11,10,9,8,8] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[925,925,925,925,925,925,925] target="Location"
+    DataValues (4):
+      - BaseSlow: [25,25,25,25,25,25,25]
+      - SlowDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - BaseDamage: [40,70,100,130,160,190,220]
+      - ExtraSpherePickupRadius: [450,450,450,450,450,450,450]
+    mSpellCalculations (4):
+      - ThrowDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.6499999761581421,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - PassiveBonusDamage: {"mMultiplier":{"mSubparts":[{"mNumber":0.11999999731779099,"__type":"NumberCalculationPart"},{"mPart1":{"mCoefficient":0.019999999552965164,"__type":"StatByCoefficientCalculationPart"},"mPart2":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"__type":"ProductOfSubPartsCalculationPart"}],"__type":"Sum...
+      - TotalSlowAmount: {"mFormulaParts":[{"mDataValue":"BaseSlow","__type":"NamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - TOOLTIPONLYPassiveBonusPercent: {"mMultiplier":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mFormulaParts":[{"mNumber":12,"__type":"NumberCalculationPart"},{"mCoefficient":0.019999999552965164,"__type":"StatByCoefficientCalculationPart"}],"mDisplayAsPercent":true,"mPrecision":1,"__type":"GameCalculation"}
+  [E] SyndraEAbility/SyndraE -> Characters/Syndra/Spells/SyndraEAbility/SyndraE
+    cd=[15,15,15,15,15,15,15] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Cone"
+    DataValues (7):
+      - ConeAngle: [56,56,56,56,56,56,56]
+      - StunDuration: [1.25,1.25,1.25,1.25,1.25,1.25,1.25]
+      - UpgradedSlowDuration: [1.25,1.25,1.25,1.25,1.25,1.25,1.25]
+      - UpgradedSlowAmount: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988...
+      - UpgradedConeAngle: [84,84,84,84,84,84,84]
+      - BaseDamage: [25,60,95,130,165,200,235]
+      - APRatio: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.600...
+    mSpellCalculations (1):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mDataValue":"APRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+  [R] SyndraRAbility/SyndraR -> Characters/Syndra/Spells/SyndraRAbility/SyndraR
+    cd=[120,120,100,80,60,60,60] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[675,675,675,675,675,675,675] target=(vazio)
+    DataValues (7):
+      - DamagePerSphere: [40,80,120,160,200,240,280]
+      - MaxSpheresToUse: [7,7,7,7,7,7,7]
+      - UpgradeExecuteThreshold: [0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.15000000596046448...
+      - QHastePerRank: [10,10,10,10,10,10,10]
+      - TOOLTIPONLYTotalQHaste: [0,10,20,30,40,50,60]
+      - MinSpheresToUse: [3,3,3,3,3,3,3]
+      - APRatio: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224...
+    mSpellCalculations (3):
+      - DamageCalc: {"mFormulaParts":[{"mDataValue":"DamagePerSphere","__type":"NamedDataValueCalculationPart"},{"mDataValue":"APRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - MinDamageCalc: {"mMultiplier":{"mDataValue":"MinSpheresToUse","__type":"NamedDataValueCalculationPart"},"mModifiedGameCalculation":"DamageCalc","__type":"GameCalculationModified"}
+      - MaxDamageCalc: {"mMultiplier":{"mDataValue":"MaxSpheresToUse","__type":"NamedDataValueCalculationPart"},"mSimpleTooltipCalculationDisplay":6,"mModifiedGameCalculation":"DamageCalc","__type":"GameCalculationModified"}
+  [EXTRA0] SyndraQSpell -> Characters/Syndra/Spells/SyndraQAbility/SyndraQSpell
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=[1,1,1,1,1,1,1] range=[1100,1100,1100,1100,1100,1100,1100] target=(vazio)
+    mEffectAmount: e1=[50,80,110,140,170,200,230] | e2=[13,12,11,10,9,8,7] | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA1] SyndraEMissile -> Characters/Syndra/Spells/SyndraEAbility/SyndraEMissile
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[700,700,700,700,700,700,700] target="Location"
+  [EXTRA2] SyndraEMissile2 -> Characters/Syndra/Spells/SyndraEAbility/SyndraEMissile2
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[700,700,700,700,700,700,700] target="Location"
+  [EXTRA3] SyndraRSpell -> Characters/Syndra/Spells/SyndraRAbility/SyndraRSpell
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[4000,4000,4000,4000,4000,4000,4000] target=(vazio)
+  [EXTRA4] SyndraRBounce -> Characters/Syndra/Spells/SyndraRBounce
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[1100,1100,1100,1100,1100,1100,1100] target=(vazio)
+    mEffectAmount: e1=[50,80,110,140,170,200,230] | e2=[13,12,11,10,9,8,7] | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA5] SyndraESphereMissile -> Characters/Syndra/Spells/SyndraEAbility/SyndraESphereMissile
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[3000,3000,3000,3000,3000,3000,3000] target="Location"
+  [CDragon pt_br] passive="Transcender": "Syndra coleta Farpas de Ira ao subir de nível ou causar dano a inimigos, aprimorando as próprias habilidades.<br><br><font color='#FF9900'>Esfera Negra</font>: Syndra pode segurar uma carga adicional.<br><font color='#FF9900'>Força de Vontade</font>: Dano Ver...
+  [CD Q] "Esfera Negra" cd=[7,7,7,7,7,7] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[800,800,800,800,800,800] dmgType=(vazio)
+    dynDesc: "Syndra conjura uma <keywordMajor>Esfera Negra</keywordMajor>, causando <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage>. A <keywordMajor>Esfera Negra</keywordMajor> dura @SphereDuration@s e pode ser manipulada por outras Habilidades de Syndra.<br><br><evolve>@spell.SyndraPassive:Q1UpgradeThreshold@ Farpas de Ira</evolve>: Syndra pode armazenar até @U...
+  [CD W] "Força de Vontade" cd=[13,12,11,10,9,9] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[925,925,925,925,925,925] dmgType=(vazio)
+    dynDesc: "Syndra apanha uma <keywordMajor>Esfera Negra</keywordMajor>, tropa inimiga ou monstro não épico. Ela arrasta consigo o alvo apanhado e pode <recast>Reconjurar</recast> em até 5s.<br><br><recast>Reconjuração</recast>: Syndra arremessa o alvo apanhado, causando <magicDamage>@ThrowDamage@ de Dano Mágico</magicDamage> e @TotalSlowAmount@% de <status>Lentidão</s...
+  [CD E] "Dispersar os Fracos" cd=[17,16.5,16,15.5,15,15] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[650,650,650,650,650,650] dmgType=(vazio)
+    dynDesc: "Syndra projeta uma onda de força, <status>Empurrando</status> inimigos e <keywordMajor>Esferas Negras</keywordMajor> e causando <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage>.<br><br><keywordMajor>Esferas Negras</keywordMajor> impelidas <status>Atordoam</status> inimigos por @StunDuration@s e causam <magicDamage>@TotalDamage@ de Dano Mágico</magicD...
+  [CD R] "Poder Irrestrito" cd=[120,100,80,60,60,60] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[675,675,675,675,675,675] dmgType=(vazio)
+    dynDesc: "<spellPassive>Passivo</spellPassive>: <spellName>Esfera Negra</spellName> recebe @QHastePerRank@ de Aceleração de Habilidade adicional por cada ranque de <spellName>Poder Irrestrito</spellName>.<br><br>Syndra libera todo o seu poder cataclísmico, arremessando em um Campeão inimigo as 3 <keywordMajor>Esferas Negras</keywordMajor> que a orbitam e até outras 4...
+
+==================== Darius ====================
+[CharacterRecords] (1):
+  * Characters/Darius/CharacterRecords/Root
+    baseHP=(vazio) hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":5,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["DariusCleaveAbility/DariusCleave","DariusNoxianTacticsONHAbility/DariusNoxianTacticsONH","DariusAxeGrabConeAbility/DariusAxeGrabCone","DariusExecuteAbility/DariusExecute"]
+    extraSpells=["DariusNoxianTacticsONHAttack","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Darius/Spells/DariusHemoMarkerAbility/DariusHemoMarker" passiveBuffs=[{"mParentPassiveBuff":"Characters/Darius/Spells/DariusHemoMarkerAbility/DariusHemoMarker","__type":"CharacterPassiveData"}]
+    mAbilities=["Characters/Darius/Spells/DariusExecuteAbility","Characters/Darius/Spells/DariusCleaveAbility","Characters/Darius/Spells/DariusNoxianTacticsONHAbility","Characters/Darius/Spells/DariusAxeGrabConeAbility","Characters/Darius/Spells/DariusHemoMarkerAbility"]
+  [PASSIVE] Characters/Darius/Spells/DariusHemoMarkerAbility/DariusHemoMarker -> Characters/Darius/Spells/DariusHemoMarkerAbility/DariusHemoMarker
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=(vazio) target="Self"
+    DataValues (4):
+      - MonsterMod: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+      - SecondsPerTick: [1.2599999904632568,1.2599999904632568,1.2599999904632568,1.2599999904632568,1.2599999904632568,1.2599999904632568,1.259...
+      - BleedDuration: [5,5,5,5,5,5,5]
+      - MaxStacks: [5,5,5,5,5,5,5]
+    mSpellCalculations (2):
+      - BleedDamagePerStack: {"mFormulaParts":[{"mStartValue":13,"mEndValue":30,"__type":"ByCharLevelInterpolationCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.25,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - NoxianMightBonusAD: {"mFormulaParts":[{"mLevel1Value":30,"mInitialBonusPerLevel":5,"mBreakpoints":[{"mLevel":11,"mBonusPerLevelAtAndAfter":10,"__type":"Breakpoint"},{"mLevel":14,"mBonusPerLevelAtAndAfter":25,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationPart"}],"__type":"GameCalculation"}
+  [Q] DariusCleaveAbility/DariusCleave -> Characters/Darius/Spells/DariusCleaveAbility/DariusCleave
+    cd=[10,9,8,7,6,5,5] ammoCd=(vazio) castTime=0.23440000414848328 chan=(vazio) range=[270,270,270,270,270,270,270] target="SelfAoe"
+    DataValues (5):
+      - MissingHealthHeal: [17,17,17,17,17,17,17]
+      - TotalADRatio: [90,100,110,120,130,140,150]
+      - BaseDamage: [10,50,80,110,140,170,200]
+      - InnerCircleDamagePercent: [35,35,35,35,35,35,35]
+      - MissingHealPercent: [51,51,51,51,51,51,51]
+    mSpellCalculations (2):
+      - BladeDamage: {"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mSubpart":{"mPart1":{"mDataValue":"TotalADRatio","__type":"NamedDataValueCalculationPart"},"mPart2":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"__type":"ProductOfSubPartsCalculati...
+      - HandleDamage: {"mMultiplier":{"mNumber":0.3499999940395355,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mModifiedGameCalculation":"BladeDamage","__type":"GameCalculationModified"}
+    mEffectAmount: e1=[90,100,110,120,130,140,150] | e2=[10,50,80,110,140,170,200] | e3=[99,99,99,99,99,99,99] | e4=[0.10000000149011612,0.10000000149011612,0.10000000149011612,0.1000000... | e5=[17,17,17,17,17,17,17] | e6=[35,35,35,35,35,35,35]
+  [W] DariusNoxianTacticsONHAbility/DariusNoxianTacticsONH -> Characters/Darius/Spells/DariusNoxianTacticsONHAbility/DariusNoxianTacticsONH
+    cd=[5,5,5,5,5,5,5] ammoCd=(vazio) castTime=0.3666999936103821 chan=(vazio) range=[300,300,300,300,300,300,300] target="Self"
+    DataValues (4):
+      - SlowPercent: [90,90,90,90,90,90,90]
+      - PercentCDRefund: [50,50,50,50,50,50,50]
+      - ADRatio: [1.5,1.399999976158142,1.4500000476837158,1.5,1.5499999523162842,1.600000023841858,1.649999976158142]
+      - SlowDuration: [1,1,1,1,1,1,1]
+    mSpellCalculations (1):
+      - EmpoweredAttackDamage: {"tooltipOnly":true,"mFormulaParts":[{"mStat":2,"mSubpart":{"mDataValue":"ADRatio","__type":"NamedDataValueCalculationPart"},"__type":"StatBySubPartCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=(vazio) | e2=[90,90,90,90,90,90,90] | e3=[50,50,50,50,50,50,50] | e4=[1.5,1.399999976158142,1.4500000476837158,1.5,1.5499999523162842,1.600... | e5=[1,1,1,1,1,1,1] | e6=(vazio)
+  [E] DariusAxeGrabConeAbility/DariusAxeGrabCone -> Characters/Darius/Spells/DariusAxeGrabConeAbility/DariusAxeGrabCone
+    cd=[26,26,23.5,21,18.5,16,16] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[550,550,550,550,550,550,550] target="Cone"
+    DataValues (3):
+      - PassivePercentArmorPen: [20,20,25,30,35,40,45]
+      - SlowPercent: [40,40,40,40,40,40,40]
+      - SlowDuration: [1,1,1,1,1,1,1]
+    mEffectAmount: e1=[20,20,25,30,35,40,45] | e2=[40,40,40,40,40,40,40] | e3=[1,1,1,1,1,1,1] | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [R] DariusExecuteAbility/DariusExecute -> Characters/Darius/Spells/DariusExecuteAbility/DariusExecute
+    cd=[120,120,100,80,6,6,6] ammoCd=(vazio) castTime=0.3666999936103821 chan=(vazio) range=[475,475,475,475,475,475,375] target=(vazio)
+    DataValues (3):
+      - RBaseDamage: [0,125,250,375,500,625,750]
+      - RDamagePercentPerHemoStack: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224...
+      - RRecastDuration: [20,20,20,20,20,20,20]
+    mSpellCalculations (2):
+      - Damage: {"mFormulaParts":[{"mDataValue":"RBaseDamage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.75,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - MaximumDamage: {"mMultiplier":{"mNumber":2,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mModifiedGameCalculation":"Damage","__type":"GameCalculationModified"}
+  [EXTRA0] DariusNoxianTacticsONHAttack -> Characters/Darius/Spells/DariusNoxianTacticsONHAbility/DariusNoxianTacticsONHAttack
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=(vazio) target=(vazio)
+    mEffectAmount: e1=[25,75,125,175,225,275,325] | e2=[5,8,11,14,17,20,23] | e3=[80,80,80,80,80,80,80] | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [EXTRA1] BaseSpell -> NAO ENCONTRADO
+  [EXTRA2] BaseSpell -> NAO ENCONTRADO
+  [EXTRA3] BaseSpell -> NAO ENCONTRADO
+  [EXTRA4] BaseSpell -> NAO ENCONTRADO
+  [EXTRA5] BaseSpell -> NAO ENCONTRADO
+  [CDragon pt_br] passive="Hemorragia": "Os Ataques e Habilidades de dano de Darius fazem os inimigos sangrarem, causando Dano Físico ao longo de 5s e acumulando até 5 vezes. Darius se enfurece e recebe uma grande quantidade de Dano de Ataque quando o alvo alcança o máximo de acúmulos."
+  [CD Q] "Dizimar" cd=[9,7.75,6.5,5.25,4,2.75] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[1,1,1,1,1,1] dmgType=(vazio)
+    dynDesc: "Darius se prepara e gira seu machado, causando <physicalDamage>@BladeDamage@ de Dano Físico</physicalDamage> com a lâmina e <physicalDamage>@HandleDamage@ de Dano Físico</physicalDamage> com o cabo. Inimigos atingidos pelo cabo não recebem um acúmulo de <keywordMajor>Hemorragia</keywordMajor>.<br><br>Darius restaura <healing>@MissingHealthHeal@% da Vida per...
+  [CD W] "Ataque Mutilador" cd=[5,5,5,5,5,5] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[300,300,300,300,300,300] dmgType=(vazio)
+    dynDesc: "O próximo ataque de Darius causa <physicalDamage>@EmpoweredAttackDamage@ de Dano Físico</physicalDamage> e @SlowPercent@% de <status>Lentidão</status> por @SlowDuration@s.<br><br>Caso a habilidade abata o alvo, o Custo de Mana é restituído e o Tempo de Recarga é reduzido em @PercentCDRefund@%.<br><br><rules>Esta Habilidade ativa efeitos ao causar dano.</rul...
+  [CD E] "Apreender" cd=[26,23.5,21,18.5,16,16] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[535,535,535,535,535,535] dmgType=(vazio)
+    dynDesc: "<spellPassive>Passivo:</spellPassive> Darius recebe @PassivePercentArmorPen@% de Penetração de Armadura.<br><br><spellActive>Ativo:</spellActive> Darius maneja seu machado, <status>Puxando</status>, <status>Arremessando ao ar</status> e causando @SlowPercent@% de <status>Lentidão</status> por @SlowDuration@s.@SpellModifierDescriptionAppend@"
+  [CD R] "Guilhotina de Noxus" cd=[120,100,80,6,6,6] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[460,460,460,460,460,460] dmgType=(vazio)
+    dynDesc: "Darius salta na direção de um inimigo e o atinge com um golpe letal, causando <trueDamage>@Damage@ de Dano Verdadeiro</trueDamage>. Para cada acúmulo de <keywordMajor>Hemorragia</keywordMajor> no alvo, a Habilidade causa @RDamagePercentPerHemoStack*100@% de dano adicional, até um máximo de <trueDamage>@MaximumDamage@ de Dano Verdadeiro</trueDamage>.<br><br>...
+
+==================== Chogath ====================
+[CharacterRecords] (1):
+  * Characters/Chogath/CharacterRecords/Root
+    baseHP=93 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":4.199999809265137,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["RuptureAbility/Rupture","FeralScreamAbility/FeralScream","VorpalSpikesAbility/VorpalSpikes","FeastAbility/Feast"]
+    extraSpells=["VorpalSpikesMissle","VorpalSpikesMissle2","VorpalSpikesMissle3","VorpalSpikesMissle4","VorpalSpikesMissle5","VorpalSpikesMissle6","VorpalSpikesMissle7","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","Carnivore","BaseSpell"]
+    passiveSpell="Characters/Chogath/Spells/CarnivoreAbility/Carnivore" passiveBuffs=[{"mParentPassiveBuff":"Characters/Chogath/Spells/CarnivoreAbility/Carnivore","__type":"CharacterPassiveData"},{"mParentPassiveBuff":"Characters/Chogath/Spells/Chogath_Skin07_Blackhole","SkinFilter":{...
+    mAbilities=["Characters/Chogath/Spells/RuptureAbility","Characters/Chogath/Spells/FeralScreamAbility","Characters/Chogath/Spells/VorpalSpikesAbility","Characters/Chogath/Spells/FeastAbility","Characters/Chogath/Spells/CarnivoreAbility"]
+  [PASSIVE] Characters/Chogath/Spells/CarnivoreAbility/Carnivore -> Characters/Chogath/Spells/CarnivoreAbility/Carnivore
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target=(vazio)
+    mSpellCalculations (2):
+      - ChogathCarnivoreHeal: {"mFormulaParts":[{"mLevel1Value":18,"mInitialBonusPerLevel":2,"__type":"ByCharLevelBreakpointsCalculationPart"}],"__type":"GameCalculation"}
+      - ChogathCarnivoreMana: {"mFormulaParts":[{"mLevel1Value":4.71999979019165,"mInitialBonusPerLevel":0.2800000011920929,"__type":"ByCharLevelBreakpointsCalculationPart"}],"mPrecision":1,"__type":"GameCalculation"}
+    mEffectAmount: e1=[16,16,16,16,16,16,16] | e2=[2,2,2,2,2,2,2] | e3=[4.71999979019165,4.71999979019165,4.71999979019165,4.71999979019165,4... | e4=[0.2800000011920929,0.2800000011920929,0.2800000011920929,0.2800000011... | e5=(vazio) | e6=(vazio)
+  [Q] RuptureAbility/Rupture -> Characters/Chogath/Spells/RuptureAbility/Rupture
+    cd=[6,6,6,6,6,6,6] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[950,950,950,950,950,950,950] target="Area"
+    DataValues (2):
+      - BaseDamage: [25,80,135,190,245,300,355]
+      - SlowAmountPercentage: [60,60,60,60,60,60,60]
+    mSpellCalculations (1):
+      - TotalDamageTooltip: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":1,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=(vazio) | e2=[60,60,60,60,60,60,60] | e3=[1.5,1.5,1.5,1.5,1.5,1.5,1.5] | e4=[0.625,0.625,0.625,0.625,0.625,0.625,0.625] | e5=[1,1,1,1,1,1,1] | e6=(vazio)
+  [W] FeralScreamAbility/FeralScream -> Characters/Chogath/Spells/FeralScreamAbility/FeralScream
+    cd=[11,11,10.5,10,9.5,9,9] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[300,300,300,300,300,300,300] target="Cone"
+    mSpellCalculations (1):
+      - TotalDamageTooltip: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mEffectIndex":1,"__type":"EffectValueCalculationPart"},{"mCoefficient":0.699999988079071,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=[80,80,130,180,230,280,280] | e2=[1.600000023841858,1.600000023841858,1.7000000476837158,1.799999952316... | e3=(vazio) | e4=(vazio) | e5=(vazio) | e6=(vazio)
+  [E] VorpalSpikesAbility/VorpalSpikes -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikes
+    cd=[8,8,7,6,5,4,4] ammoCd=[6,6,6,6,6,6,6] castTime=(vazio) chan=(vazio) range=[40,40,40,40,40,40,40] target="Self"
+    DataValues (11):
+      - BaseDamage: [10,30,50,70,90,110,130]
+      - APRatio: [0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896,0.30000001192092896...
+      - PercentHealthDamage: [2.1500000953674316,2.5,2.8499999046325684,3.200000047683716,3.549999952316284,3.9000000953674316,4.25]
+      - FeastStackMultiplier: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+      - MonsterDamageCap: [200,200,200,200,200,200,200]
+      - SlowAmountPercentage: [25,30,35,40,45,50,55]
+      - SlowDuration: [1.5,1.5,1.5,1.5,1.5,1.5,1.5]
+      - AttackRangeIncrease: [50,50,50,50,50,50,50]
+      - MaximumAttacks: [3,3,3,3,3,3,3]
+      - BuffDuration: [6,6,6,6,6,6,6]
+      - ModifiedMonsterCap: [50,80,110,140,170,200,230]
+    mSpellCalculations (2):
+      - FlatDamageCalc: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mDataValue":"APRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - MaxHealthPercentCalc: {"mMultiplier":{"mNumber":0.009999999776482582,"__type":"NumberCalculationPart"},"mFormulaParts":[{"mDataValue":"PercentHealthDamage","__type":"NamedDataValueCalculationPart"},{"mBuffName":"{8682fc00}","mDataValue":"FeastStackMultiplier","__type":"BuffCounterByNamedDataValueCalculationPart"}],"mDisplayAsPercent":true,"...
+  [R] FeastAbility/Feast -> Characters/Chogath/Spells/FeastAbility/Feast
+    cd=[70,80,70,60,10,10,70] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[175,175,175,175,175,175,175] target=(vazio)
+    DataValues (9):
+      - RBaseMonsterDamage: [1200,1200,1200,1200,1200,1200,1200]
+      - RBaseDamage: [125,300,475,650,825,1000,1175]
+      - RHealthPerStack: [40,80,120,160,200,240,280]
+      - RMinionMaxStacks: [6,6,6,6,6,6,6]
+      - RStoneplateRatio: [1,1,1,1,1,1,1]
+      - CastRangePerStack: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+      - MaxBonusCastRange: [25,25,25,25,25,25,25]
+      - AttackRangePerStack: [3.200000047683716,4.699999809265137,6.199999809265137,7.699999809265137,9.199999809265137,10.699999809265137,12.1999998...
+      - MaxBonusAttackRange: [75,75,75,75,75,75,75]
+    mSpellCalculations (4):
+      - RMonsterDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"RBaseMonsterDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.5,"__type":"StatByCoefficientCalculationPart"},{"mStat":12,"mStatFormula":2,"mCoefficient":0.10000000149011612,"__type":"StatByCoefficientCalculationPart"}],"__type":"Gam...
+      - RDamage: {"mSimpleTooltipCalculationDisplay":6,"mFormulaParts":[{"mDataValue":"RBaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.5,"__type":"StatByCoefficientCalculationPart"},{"mStat":12,"mStatFormula":2,"mCoefficient":0.10000000149011612,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalcul...
+      - BonusAttackRange: {"mFormulaParts":[{"mBuffName":"{8682fc00}","mDataValue":"AttackRangePerStack","__type":"BuffCounterByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - {9f798bd0}: {"mFormulaParts":[{"mBuffName":"{8682fc00}","mDataValue":"CastRangePerStack","__type":"BuffCounterByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+  [EXTRA0] VorpalSpikesMissle -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikesMissle
+    cd=[14,14,14,14,14,14,14] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+  [EXTRA1] VorpalSpikesMissle2 -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikesMissle2
+    cd=[14,14,14,14,14,14,14] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+  [EXTRA2] VorpalSpikesMissle3 -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikesMissle3
+    cd=[14,14,14,14,14,14,14] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+  [EXTRA3] VorpalSpikesMissle4 -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikesMissle4
+    cd=[14,14,14,14,14,14,14] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+  [EXTRA4] VorpalSpikesMissle5 -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikesMissle5
+    cd=[14,14,14,14,14,14,14] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+  [EXTRA5] VorpalSpikesMissle6 -> Characters/Chogath/Spells/VorpalSpikesAbility/VorpalSpikesMissle6
+    cd=[14,14,14,14,14,14,14] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[650,650,650,650,650,650,650] target="Location"
+  [CDragon pt_br] passive="Carnívoro": "Sempre que Cho'Gath abate uma unidade, ele recupera Vida e Mana. Os valores restaurados aumentam com o nível de Cho'Gath."
+  [CD Q] "Ruptura" cd=[6,6,6,6,6,6] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[950,950,950,950,950,950] dmgType=(vazio)
+    dynDesc: "Cho'Gath rompe o chão e <status>Arremessa ao ar</status> os inimigos por @Effect5Amount@s, causando a eles <magicDamage>@TotalDamageTooltip@ de Dano Mágico</magicDamage> e @Effect2Amount@% de <status>Lentidão</status> por @Effect3Amount@s.@SpellModifierDescriptionAppend@"
+  [CD W] "Grito Selvagem" cd=[11,10.5,10,9.5,9,9] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[300,300,300,300,300,300] dmgType=(vazio)
+    dynDesc: "Cho'Gath ruge, <status>Silenciando</status> os inimigos por @Effect2Amount@s e causando <magicDamage>@TotalDamageTooltip@ de Dano Mágico</magicDamage>.@SpellModifierDescriptionAppend@"
+  [CD E] "Espinhos Vorpais" cd=[8,7,6,5,4,4] ammo={"ammoRechargeTime":[6,6,6,6,6,6],"maxAmmo":[0,0,0,0,0,0]} range=[40,40,40,40,40,40] dmgType=(vazio)
+    dynDesc: "Os próximos 3 Ataques de Cho'Gath lançam espinhos que causam <magicDamage>@FlatDamageCalc@ mais @MaxHealthPercentCalc@ da Vida máxima do alvo como Dano Mágico</magicDamage> e @SlowAmountPercentage@% de <status>Lentidão</status>, decaindo ao longo de @SlowDuration@s.@SpellModifierDescriptionAppend@"
+  [CD R] "Banquete" cd=[80,70,60,10,10,70] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[175,175,175,175,175,175] dmgType=(vazio)
+    dynDesc: "Cho'Gath alimenta-se ferozmente de um inimigo, causando <trueDamage>@RDamage@ de Dano Verdadeiro</trueDamage> a Campeões ou <trueDamage>@RMonsterDamage@</trueDamage> a tropas e monstros da selva. Caso a habilidade abata o alvo, Cho'Gath recebe um acúmulo, aumentando de tamanho e ganhando <healing>@RHealthPerStack@ de Vida máxima</healing>. O máximo de acúmu...
+
+==================== Jax ====================
+[CharacterRecords] (1):
+  * Characters/Jax/CharacterRecords/Root
+    baseHP=(vazio) hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":4.25,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["JaxQAbility/JaxQ","JaxWAbility/JaxW","JaxEAbility/JaxE","JaxRAbility/JaxR"]
+    extraSpells=["","","JaxRPassiveAttack","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell","BaseSpell"]
+    passiveSpell="Characters/Jax/Spells/JaxPassiveAbility/JaxPassive" passiveBuffs=[{"mParentPassiveBuff":"Characters/Jax/Spells/JaxPassiveAbility/JaxPassive","mComponentBuffs":["Characters/Jax/Spells/JaxPassiveAbility/JaxPassiveAS"],"__type":"CharacterPassiveData"},{"mParentPassive...
+    mAbilities=["Characters/Jax/Spells/JaxQAbility","Characters/Jax/Spells/JaxWAbility","Characters/Jax/Spells/JaxEAbility","Characters/Jax/Spells/JaxPassiveAbility","Characters/Jax/Spells/JaxRAbility"]
+  [PASSIVE] Characters/Jax/Spells/JaxPassiveAbility/JaxPassive -> Characters/Jax/Spells/JaxPassiveAbility/JaxPassive
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[0,0,0,0,0,0,0] target=(vazio)
+    DataValues (4):
+      - BuffDuration: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+      - MaxStacks: [8,8,8,8,8,8,8]
+      - FallOffRate: [0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.3499999940395355,0.349...
+      - BelvethVsJaxQuestRewardStacks: [5,5,5,5,5,5,5]
+    mSpellCalculations (4):
+      - AttackSpeedPerStack: {"mFormulaParts":[{"mLevel1Value":0.05000000074505806,"mBreakpoints":[{"mLevel":4,"mAdditionalBonusAtThisLevel":0.014999999664723873,"__type":"Breakpoint"},{"mLevel":7,"mAdditionalBonusAtThisLevel":0.014999999664723873,"__type":"Breakpoint"},{"mLevel":10,"mAdditionalBonusAtThisLevel":0.014999999664723873,"__type":"Brea...
+      - MaxBonusAttackSpeed: {"mMultiplier":{"mDataValue":"MaxStacks","__type":"NamedDataValueCalculationPart"},"tooltipOnly":true,"mModifiedGameCalculation":"AttackSpeedPerStack","__type":"GameCalculationModified"}
+      - BelvethVsJaxQuestRewardAttackSpeedPerStack: {"mFormulaParts":[{"mLevel1Value":0.00279999990016222,"mInitialBonusPerLevel":0.0006000000284984708,"mBreakpoints":[{"mLevel":14,"__type":"Breakpoint"}],"__type":"ByCharLevelBreakpointsCalculationPart"}],"mDisplayAsPercent":true,"mPrecision":2,"__type":"GameCalculation"}
+      - BelvethVsJaxQuestRewardAttackSpeed: {"mMultiplier":{"mBuffName":"{a8a3dd7a}","mCoefficient":1,"__type":"BuffCounterByCoefficientCalculationPart"},"mSimpleTooltipCalculationDisplay":5,"mExpandedTooltipCalculationDisplay":5,"mModifiedGameCalculation":"BelvethVsJaxQuestRewardAttackSpeedPerStack","__type":"GameCalculationModified"}
+  [Q] JaxQAbility/JaxQ -> Characters/Jax/Spells/JaxQAbility/JaxQ
+    cd=[8,8,7.5,7,6.5,6,5.5] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[700,700,700,700,700,700,700] target=(vazio)
+    DataValues (1):
+      - Damage: [25,65,105,145,185,225,265]
+    mSpellCalculations (1):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"Damage","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":1,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+  [W] JaxWAbility/JaxW -> Characters/Jax/Spells/JaxWAbility/JaxW
+    cd=[8,7,6,5,4,3,3] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[300,300,300,300,300,300,300] target="Self"
+    DataValues (2):
+      - Damage: [15,50,85,120,155,190,225]
+      - StructureMod: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+    mSpellCalculations (2):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"Damage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.6000000238418579,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - FinalDamage: {"mConditionalGameCalculation":"TotalDamage","mConditionalCalculationRequirements":{"mBuffName":"{12395d09}","__type":"HasBuffCastRequirement"},"__type":"GameCalculationConditional"}
+  [E] JaxEAbility/JaxE -> Characters/Jax/Spells/JaxEAbility/JaxE
+    cd=[17,17,15,13,11,9,9] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[20,20,20,20,20,20,20] target="Self"
+    DataValues (8):
+      - BaseDamage: [10,40,70,100,130,160,190]
+      - StunDuration: [1,1,1,1,1,1,1]
+      - PercentIncreasedPerDodge: [0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224,0.20000000298023224...
+      - MaxDodgesForDamageIncrease: [5,5,5,5,5,5,5]
+      - PercentHealthDamage: [4,4,4,4,4,4,4]
+      - DodgeDuration: [2,2,2,2,2,2,2]
+      - AoEDamageReduction: [25,25,25,25,25,25,25]
+      - APRatio: [0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988079071,0.699999988...
+    mSpellCalculations (4):
+      - TotalDamage: {"mFormulaParts":[{"mDataValue":"BaseDamage","__type":"NamedDataValueCalculationPart"},{"mStatFormula":2,"mDataValue":"APRatio","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - MaxDamage: {"mMultiplier":{"mNumber":2,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mModifiedGameCalculation":"TotalDamage","__type":"GameCalculationModified"}
+      - MaxPercentHealthDamage: {"mMultiplier":{"mNumber":2,"__type":"NumberCalculationPart"},"mExpandedTooltipCalculationDisplay":5,"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"PercentHealthDamage","__type":"NamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - MonsterDamageCap: {"mFormulaParts":[{"mStartValue":9000,"mEndValue":9000,"__type":"ByCharLevelInterpolationCalculationPart"}],"__type":"GameCalculation"}
+  [R] JaxRAbility/JaxR -> Characters/Jax/Spells/JaxRAbility/JaxR
+    cd=[110,110,100,90,8,7,7] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[0,0,0,0,0,0,0] target="SelfAoe"
+    DataValues (9):
+      - Duration: [8,8,8,8,8,8,8]
+      - PassiveBaseDamage: [20,75,130,185,240,295,350]
+      - PassiveFallOffTime: [2.5,2.5,2.5,2.5,2.5,2.5,2.5]
+      - BaseResists: [30,45,60,75,90,105,120]
+      - ResistsPerExtraTarget: [15,20,25,30,35,40,45]
+      - MRMult: [0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.6000000238418579,0.600...
+      - SwingDamageBase: [25,100,175,250,325,400,475]
+      - AoESize: [375,375,375,375,375,375,375]
+      - StructureMod: [0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+    mSpellCalculations (7):
+      - OnHitDamage: {"mFormulaParts":[{"mDataValue":"PassiveBaseDamage","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.6000000238418579,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - BaseArmor: {"mFormulaParts":[{"mDataValue":"BaseResists","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.4000000059604645,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - BonusArmor: {"mFormulaParts":[{"mDataValue":"ResistsPerExtraTarget","__type":"NamedDataValueCalculationPart"},{"mStat":2,"mStatFormula":2,"mCoefficient":0.10000000149011612,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - SwingDamageTotal: {"mFormulaParts":[{"mDataValue":"SwingDamageBase","__type":"NamedDataValueCalculationPart"},{"mStatFormula":2,"mCoefficient":1,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+      - BaseMR: {"mMultiplier":{"mDataValue":"MRMult","__type":"NamedDataValueCalculationPart"},"mModifiedGameCalculation":"BaseArmor","__type":"GameCalculationModified"}
+      - BonusMR: {"mMultiplier":{"mDataValue":"MRMult","__type":"NamedDataValueCalculationPart"},"mModifiedGameCalculation":"BonusArmor","__type":"GameCalculationModified"}
+      - FinalDamage: {"mConditionalGameCalculation":"OnHitDamage","mConditionalCalculationRequirements":{"mBuffName":"{1e75ffdf}","__type":"HasBuffCastRequirement"},"__type":"GameCalculationConditional"}
+  [EXTRA2] JaxRPassiveAttack -> Characters/Jax/Spells/JaxRAbility/JaxRPassiveAttack
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[900,900,900,900,900,900,900] target=(vazio)
+  [EXTRA3] BaseSpell -> NAO ENCONTRADO
+  [EXTRA4] BaseSpell -> NAO ENCONTRADO
+  [EXTRA5] BaseSpell -> NAO ENCONTRADO
+  [CDragon pt_br] passive="Investida Implacável": "Os ataques básicos consecutivos de Jax continuamente aumentam sua Velocidade de Ataque."
+  [CD Q] "Salto Atacante" cd=[8,7.5,7,6.5,6,5.5] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[700,700,700,700,700,700] dmgType=(vazio)
+    dynDesc: "Jax salta até uma unidade ou sentinela, causando <physicalDamage>@TotalDamage@ de Dano Físico</physicalDamage> caso seja um inimigo.@SpellModifierDescriptionAppend@"
+  [CD W] "Energizar" cd=[7,6,5,4,3,3] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[300,300,300,300,300,300] dmgType=(vazio)
+    dynDesc: "Jax acumula energia na arma, fazendo com que o próximo Ataque ou <spellName>Salto Atacante</spellName> cause <magicDamage>@TotalDamage@ de Dano Mágico</magicDamage> adicional.@SpellModifierDescriptionAppend@"
+  [CD E] "Contra-Ataque" cd=[17,15,13,11,9,9] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[300,300,300,300,300,300] dmgType=(vazio)
+    dynDesc: "Jax adota uma postura defensiva por até @DodgeDuration@s, desviando de Ataques recebidos e sofrendo @AoEDamageReduction@% a menos de dano de Habilidades em área de ação. Depois de @DodgeDuration@s ou ao <recast>Reconjurar</recast> a Habilidade, Jax causa <magicDamage>@TotalDamage@ + @PercentHealthDamage@% da Vida máxima como Dano Mágico</magicDamage> e <sta...
+  [CD R] "Grão-Mestre de Armas" cd=[110,100,90,8,7,7] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[260,260,260,260,260,260] dmgType=(vazio)
+    dynDesc: "<spellPassive>Passivo:</spellPassive> todo terceiro Ataque dentro de @PassiveFallOffTime@s causa <magicDamage>@OnHitDamage@ de Dano Mágico</magicDamage> adicional. <br><br><spellActive>Ativo:</spellActive> Jax golpeia com a lanterna, causando <magicDamage>@SwingDamageTotal@ de Dano Mágico</magicDamage> aos inimigos próximos. Se acertar um Campeão, ele receb...
+
+==================== Singed ====================
+[CharacterRecords] (1):
+  * Characters/Singed/CharacterRecords/Root
+    baseHP=110 hpPerLvl=(vazio) baseAD=(vazio) adPerLvl={"baseValue":3.4000000953674316,"__type":"ModifiableFloat"} range=(vazio) ms=(vazio)
+    spellNames=["PoisonTrailAbility/PoisonTrail","MegaAdhesiveAbility/MegaAdhesive","FlingAbility/Fling","InsanityPotionAbility/InsanityPotion"]
+    passiveSpell="Characters/Singed/Spells/SingedPAbility/SingedP" passiveBuffs=[{"mParentPassiveBuff":"Characters/Singed/Spells/SingedPAbility/SingedP","__type":"CharacterPassiveData"},{"mParentPassiveBuff":"Characters/Singed/Spells/SingedStatStonePoisonTracker","mAllowOnClones"...
+    mAbilities=["Characters/Singed/Spells/PoisonTrailAbility","Characters/Singed/Spells/MegaAdhesiveAbility","Characters/Singed/Spells/FlingAbility","Characters/Singed/Spells/InsanityPotionAbility","Characters/Singed/Spells/SingedPAbility"]
+  [PASSIVE] Characters/Singed/Spells/SingedPAbility/SingedP -> Characters/Singed/Spells/SingedPAbility/SingedP
+    cd=(vazio) ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[225,225,225,225,225,225,225] target="Self"
+    DataValues (4):
+      - MSPercent: [0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+      - MSDuration: [2,2,2,2,2,2,2]
+      - PerTargetCD: [8,8,8,8,8,8,8]
+      - TriggerArea: [225,225,225,225,225,225,225]
+  [Q] PoisonTrailAbility/PoisonTrail -> Characters/Singed/Spells/PoisonTrailAbility/PoisonTrail
+    cd=[0,0,0,0,0,0,0] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[20,20,20,20,20,20,20] target="Self"
+    DataValues (8):
+      - BaseDamagePerSecond: [10,20,30,40,50,60,70]
+      - APRatioPerSecond: [0.42500001192092896,0.42500001192092896,0.42500001192092896,0.42500001192092896,0.42500001192092896,0.42500001192092896...
+      - ToggleCooldown: [1,1,1,1,1,1,1]
+      - CloudDuration: [3.25,3.25,3.25,3.25,3.25,3.25,3.25]
+      - PoisonDuration: [2,2,2,2,2,2,2]
+      - TicksPerSecond: [4,4,4,4,4,4,4]
+      - MaxLingerTicks: [8,8,8,8,8,8,8]
+      - DamagePerTick: (vazio)
+    mSpellCalculations (2):
+      - DamagePerSecond: {"mFormulaParts":[{"mDataValue":"BaseDamagePerSecond","__type":"NamedDataValueCalculationPart"},{"mDataValue":"APRatioPerSecond","__type":"StatByNamedDataValueCalculationPart"}],"__type":"GameCalculation"}
+      - ApproximateTotalDamageTooltip: {"mMultiplier":{"mNumber":4.75,"__type":"NumberCalculationPart"},"tooltipOnly":true,"mModifiedGameCalculation":"DamagePerSecond","__type":"GameCalculationModified"}
+  [W] MegaAdhesiveAbility/MegaAdhesive -> Characters/Singed/Spells/MegaAdhesiveAbility/MegaAdhesive
+    cd=[17,17,16,15,14,13,13] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[1000,1000,1000,1000,1000,1000,1000] target="Area"
+    DataValues (5):
+      - SlowPercent: [45,50,55,60,65,70,75]
+      - WDuration: [3,3,3,3,3,3,3]
+      - WRadius: [265,265,265,265,265,265,265]
+      - DelayExecute: [0.375,0.375,0.375,0.375,0.375,0.375,0.375]
+      - Radius: (vazio)
+  [E] FlingAbility/Fling -> Characters/Singed/Spells/FlingAbility/Fling
+    cd=[10,10,9.5,9,8.5,8,8] ammoCd=(vazio) castTime=0.25 chan=(vazio) range=[125,125,125,125,125,125,125] target=(vazio)
+    DataValues (5):
+      - BaseDamageValue: [50,50,60,70,80,90,100]
+      - RootDuration: [0.75,1,1.25,1.5,1.75,2,2.25]
+      - MaxHPDamage: [6,6,6.5,7,7.5,8,8.5]
+      - FlingDistance: [420,420,420,420,420,420,420]
+      - NonChampionDamageCap: [300,300,300,300,300,300,300]
+    mSpellCalculations (1):
+      - BaseDamage: {"tooltipOnly":true,"mFormulaParts":[{"mDataValue":"BaseDamageValue","__type":"NamedDataValueCalculationPart"},{"mCoefficient":0.550000011920929,"__type":"StatByCoefficientCalculationPart"}],"__type":"GameCalculation"}
+    mEffectAmount: e1=[50,50,60,70,80,90,100] | e2=[0.75,1,1.25,1.5,1.75,2,2.25] | e3=[6,6,6.5,7,7.5,8,8.5] | e4=[420,420,420,420,420,420,420] | e5=[300,300,300,300,300,300,300] | e6=(vazio)
+  [R] InsanityPotionAbility/InsanityPotion -> Characters/Singed/Spells/InsanityPotionAbility/InsanityPotion
+    cd=[100,100,100,100,100,100,100] ammoCd=(vazio) castTime=(vazio) chan=(vazio) range=[20,20,20,20,20,20,20] target="Self"
+    DataValues (4):
+      - StatAmount: [-5,25,55,85,115,145,175]
+      - Duration: [25,25,25,25,25,25,25]
+      - GrievousAmount: [0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.4000000059604645,0.400...
+      - GrievousDuration: [1,1,1,1,1,1,1]
+  [CDragon pt_br] passive="Corrente de Ar Nociva": "Ao passar por Campeões próximos, Singed ganha Velocidade de Movimento."
+  [CD Q] "Rastro de Veneno" cd=[0,0,0,0,0,0] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[20,20,20,20,20,20] dmgType=(vazio)
+    dynDesc: "<toggle>Alternar:</toggle> Singed deixa um rastro venenoso que causa <magicDamage>@DamagePerSecond@ de Dano Mágico</magicDamage> por segundo.@SpellModifierDescriptionAppend@"
+  [CD W] "Mega Adesivo" cd=[17,16,15,14,13,13] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[1000,1000,1000,1000,1000,1000] dmgType=(vazio)
+    dynDesc: "Singed arremessa um líquido pegajoso, <status>Prendendo ao chão</status> os inimigos na área e causando a eles @SlowPercent@% de <status>Lentidão</status> por @WDuration@s.@SpellModifierDescriptionAppend@"
+  [CD E] "Lançar" cd=[10,9.5,9,8.5,8,8] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[125,125,125,125,125,125] dmgType=(vazio)
+    dynDesc: "Singed arremessa um inimigo para trás, causando <magicDamage>@BaseDamage@ mais @MaxHPDamage@% da Vida máxima como Dano Mágico</magicDamage>.<br><br>Se Singed arremessar o alvo para seu <spellName>Mega Adesivo</spellName>, o alvo será <status>Enraizado</status> por @RootDuration@s.@SpellModifierDescriptionAppend@"
+  [CD R] "Poção da Insanidade" cd=[100,100,100,100,100,100] ammo={"ammoRechargeTime":[0,0,0,0,0,0],"maxAmmo":[0,0,0,0,0,0]} range=[20,20,20,20,20,20] dmgType=(vazio)
+    dynDesc: "Singed bebe uma mistura de compostos químicos potentes que concede a ele @StatAmount@ de <scaleAP>Poder de Habilidade</scaleAP>, <scaleArmor>Armadura</scaleArmor>, <scaleMR>Resistência Mágica</scaleMR>, <speed>Velocidade de Movimento</speed>, <healing>Regeneração de Vida</healing> e <scaleMana>Regeneração de Mana</scaleMana> por @Duration@s. Durante o efeit...
+
+================ 2. ITENS (bundle_pt_BR.json + catalog/items.json) ================
+
+--- ITEM 3078: Força da Trindade (gold=3333) ---
+  DD stats={"FlatHPPoolMod":333,"FlatPhysicalDamageMod":36,"PercentAttackSpeedMod":0.3} tags=["Health","Damage","AttackSpeed","CooldownReduction","OnHit","NonbootsMovement","AbilityHaste"]
+  DD desc="<mainText><stats><attention>36</attention> de Dano de Ataque<br><attention>30%</attention> de Velocidade de Ataque<br><attention>333</attention> de Vida<br><attention>15</attention> de Aceleração de Habilidade</stats><br><br><passive>Lâmina Arcana</passive><br>Após usar uma Habilidade, seu próximo Ataque causa <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit>.<br> <br><passive>Apressar</passive><br>Ataques concedem <speed>20 de Velocidade de Movimento</speed> por 2s.</mainText>"
+  CD cats=["Health","Damage","AttackSpeed","CooldownReduction","OnHit","NonbootsMovement","AbilityHaste"] desc="<mainText><stats><attention> 36</attention> de Dano de Ataque<br><attention> 30%</attention> de Velocidade de Ataque<br><attention> 333</attention> de Vida<br><attention> 15</attention> de Aceleração de Habilidade</stats><br><br><passive>Lâmina Arcana</passive><br>Após usar uma Habilidade, seu próximo Ataque causa <physicalDamage>Dano Físico adicional</physicalDamage>  <OnHit>ao contato</OnHit>.<br> <br><passive>Apressar</passive><br>Ataques concedem <speed>20 de Velocidade de Movimento</speed> por 2s.</mainText>"
+
+--- ITEM 3153: Espada do Rei Destruído (gold=3200) ---
+  DD stats={"FlatPhysicalDamageMod":40,"PercentAttackSpeedMod":0.25,"PercentLifeStealMod":0.1} tags=["Damage","AttackSpeed","LifeSteal","Slow","OnHit"]
+  DD desc="<mainText><stats><attention>40</attention> de Dano de Ataque<br><attention>25%</attention> de Velocidade de Ataque<br><attention>10%</attention> de Roubo de Vida</stats><br><br><passive>Gume da Névoa</passive><br>Ataques causam <physicalDamage>uma porcentagem</physicalDamage> da Vida atual do inimigo como <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit>.<br><br><passive>Sombras da Tirania</passive><br>Atacar um Campeão 3 vezes causa 30% de <status>Lentidão</status> por 1s.</mainText...
+  CD cats=["Damage","AttackSpeed","LifeSteal","Slow","OnHit"] desc="<mainText><stats><attention> 40</attention> de Dano de Ataque<br><attention> 25%</attention> de Velocidade de Ataque<br><attention> 10%</attention> de Roubo de Vida</stats><br><br><passive>Gume da Névoa</passive><br>Ataques causam <physicalDamage>uma porcentagem</physicalDamage> da Vida atual do inimigo como <physicalDamage>Dano Físico adicional</physicalDamage>  <OnHit>ao contato</OnHit>.<br><br><passive>Sombras da Tirania</passive><br>Atacar um Campeão 3 vezes causa 30% de <status>Lentidão</status> por 1s.</main...
+
+--- ITEM 6672: Mata-Cráquens (gold=3000) ---
+  DD stats={"FlatPhysicalDamageMod":45,"PercentAttackSpeedMod":0.4,"PercentMovementSpeedMod":0.04} tags=["Damage","AttackSpeed","OnHit","NonbootsMovement"]
+  DD desc="<mainText><stats><attention>45</attention> de Dano de Ataque<br><attention>40%</attention> de Velocidade de Ataque<br><attention>4%</attention> de Velocidade de Movimento</stats><br><br><passive>Derrubar</passive><br>Cada terceiro Ataque causa <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit>, aumentado com base na Vida perdida do alvo.</mainText>"
+  CD cats=["Damage","AttackSpeed","OnHit","NonbootsMovement"] desc="<mainText><stats><attention> 45</attention> de Dano de Ataque<br><attention> 40%</attention> de Velocidade de Ataque<br><attention> 4%</attention> de Velocidade de Movimento</stats><br><br><passive>Derrubar</passive><br>Cada terceiro Ataque causa <physicalDamage>Dano Físico adicional</physicalDamage>  <OnHit>ao contato</OnHit>, aumentado com base na Vida perdida do alvo.</mainText>"
+
+--- ITEM 6653: Tormento de Liandry (gold=3000) ---
+  DD stats={"FlatHPPoolMod":300,"FlatMagicDamageMod":60} tags=["Health","SpellDamage"]
+  DD desc="<mainText><stats><attention>60</attention> de Poder de Habilidade<br><attention>300</attention> de Vida</stats><br><br><passive>Tormento</passive><br>Habilidades de dano queimam inimigos em <magicDamage>2% da Vida máxima como Dano Mágico</magicDamage> por segundo durante 3s.<br><br><passive>Sofrimento</passive><br>Para cada segundo em combate com Campeões inimigos, causa 2% de dano adicional, até um máximo de 6%.</mainText>"
+  CD cats=["Health","SpellDamage"] desc="<mainText><stats><attention> 60</attention> de Poder de Habilidade<br><attention> 300</attention> de Vida</stats><br><br><passive>Tormento</passive><br>Habilidades de dano queimam inimigos em <magicDamage>2% da Vida máxima como Dano Mágico</magicDamage> por segundo durante 3s.<br><br><passive>Sofrimento</passive><br>Para cada segundo em combate com Campeões inimigos, causa 2% de dano adicional, até um máximo de 6%.</mainText>"
+
+--- ITEM 6655: Eco de Luden (gold=2750) ---
+  DD stats={"FlatMPPoolMod":600,"FlatMagicDamageMod":100} tags=["SpellDamage","Mana","CooldownReduction","AbilityHaste"]
+  DD desc="<mainText><stats><attention>100</attention> de Poder de Habilidade<br><attention>600</attention> de Mana<br><attention>10</attention> de Aceleração de Habilidade</stats><br><br><passive>Eco</passive><br>Habilidades de dano lançam 6 Ecos que causam <magicDamage>Dano Mágico adicional</magicDamage> ao alvo e a inimigos próximos. Ecos restantes atingem o alvo primeiro, causando 20% de dano.<br></mainText>"
+  CD cats=["SpellDamage","Mana","CooldownReduction","AbilityHaste"] desc="<mainText><stats><attention> 100</attention> de Poder de Habilidade<br><attention> 600</attention> de Mana<br><attention> 10</attention> de Aceleração de Habilidade</stats><br><br><passive>Eco</passive><br>Habilidades de dano lançam 6 Ecos que causam <magicDamage>Dano Mágico adicional</magicDamage> ao alvo e a inimigos próximos. Ecos restantes atingem o alvo primeiro, causando 20% de dano.<br></mainText>"
+
+--- ITEM 6692: Eclipse (gold=2900) ---
+  DD stats={"FlatPhysicalDamageMod":60} tags=["Damage","CooldownReduction","AbilityHaste"]
+  DD desc="<mainText><stats><attention>60</attention> de Dano de Ataque<br><attention>15</attention> de Aceleração de Habilidade</stats><br><br><passive>Lua Sempre Crescente</passive><br>Atingir um Campeão com 2 Ataques ou Habilidades separados dentro de 2s concede ao usuário um <shield>Escudo</shield> por 2s.</mainText>"
+  CD cats=["Damage","CooldownReduction","AbilityHaste"] desc="<mainText><stats><attention> 60</attention> de Dano de Ataque<br><attention> 15</attention> de Aceleração de Habilidade</stats><br><br><passive>Lua Sempre Crescente</passive><br>Atingir um Campeão com 2 Ataques ou Habilidades separados dentro de 2s concede ao usuário um <shield>Escudo</shield> por 2s.</mainText>"
+
+--- ITEM 6610: Céu Dividido (gold=3100) ---
+  DD stats={"FlatHPPoolMod":400,"FlatPhysicalDamageMod":40} tags=["Health","Damage","CooldownReduction","AbilityHaste"]
+  DD desc="<mainText><stats><attention>40</attention> de Dano de Ataque<br><attention>400</attention> de Vida<br><attention>10</attention> de Aceleração de Habilidade</stats><br><br><passive>Golpe de Lumescudo</passive><br>Seu primeiro Ataque contra um Campeão causa <attention>Acerto Crítico</attention> e <healing>restaura Vida</healing>.</mainText>"
+  CD cats=["Health","Damage","CooldownReduction","AbilityHaste"] desc="<mainText><stats><attention> 40</attention> de Dano de Ataque<br><attention> 400</attention> de Vida<br><attention> 10</attention> de Aceleração de Habilidade</stats><br><br><passive>Golpe de Lumescudo</passive><br>Seu primeiro Ataque contra um Campeão causa <attention>Acerto Crítico</attention> e <healing>restaura Vida</healing>.</mainText>"
+
+--- ITEM 3071: Cutelo Negro (gold=3000) ---
+  DD stats={"FlatHPPoolMod":400,"FlatPhysicalDamageMod":45} tags=["Health","Damage","CooldownReduction","OnHit","NonbootsMovement","ArmorPenetration","AbilityHaste"]
+  DD desc="<mainText><stats><attention>45</attention> de Dano de Ataque<br><attention>400</attention> de Vida<br><attention>20</attention> de Aceleração de Habilidade</stats><br><br><passive>Talhar</passive><br>Causar <physicalDamage>Dano Físico</physicalDamage> a Campeões reduz a <scaleArmor>Armadura do alvo em 6%</scaleArmor> por 6s (acumula 5x).<br><br><passive>Fervor</passive><br>Causar <physicalDamage>Dano Físico</physicalDamage> concede <speed>0 de Velocidade de Movimento</speed> por 2s.</mainText>"
+  CD cats=["Health","Damage","CooldownReduction","OnHit","NonbootsMovement","ArmorPenetration","AbilityHaste"] desc="<mainText><stats><attention> 45</attention> de Dano de Ataque<br><attention> 400</attention> de Vida<br><attention> 20</attention> de Aceleração de Habilidade</stats><br><br><passive>Talhar</passive><br>Causar <physicalDamage>Dano Físico</physicalDamage> a Campeões reduz a <scaleArmor>Armadura do alvo em 6%</scaleArmor> por 6s (acumula 5x).<br><br><passive>Fervor</passive><br>Causar <physicalDamage>Dano Físico</physicalDamage> concede <speed>0 de Velocidade de Movimento</speed> por 2s.</mainText>"
+
+--- ITEM 3068: Égide de Fogo Solar (gold=2800) ---
+  DD stats={"FlatHPPoolMod":350,"FlatArmorMod":50} tags=["Health","Armor","Aura","AbilityHaste"]
+  DD desc="<mainText><stats><attention>350</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>10</attention> de Aceleração de Habilidade</stats><br><br><passive>Imolar</passive><br>Depois de causar ou sofrer qualquer dano, você causa <magicDamage>Dano Mágico</magicDamage> por segundo a inimigos próximos por 3s. </mainText>"
+  CD cats=["Health","Armor","Aura","AbilityHaste"] desc="<mainText><stats><attention> 350</attention> de Vida<br><attention> 50</attention> de Armadura<br><attention> 10</attention> de Aceleração de Habilidade</stats><br><br><passive>Imolar</passive><br>Depois de causar ou sofrer qualquer dano, você causa <magicDamage>Dano Mágico</magicDamage> por segundo a inimigos próximos por 3s. </mainText>"
+
+--- ITEM 3075: Armadura de Espinhos (gold=2450) ---
+  DD stats={"FlatHPPoolMod":150,"FlatArmorMod":75} tags=["Health","Armor"]
+  DD desc="<mainText><stats><attention>150</attention> de Vida<br><attention>75</attention> de Armadura</stats><br><br><passive>Espinhos</passive><br>Ao ser atingido por um Ataque, causa <magicDamage>Dano Mágico</magicDamage> ao atacante e aplica 40% de <keyword>Ferimentos</keyword> por 3s se ele for um Campeão.</mainText>"
+  CD cats=["Health","Armor"] desc="<mainText><stats><attention> 150</attention> de Vida<br><attention> 75</attention> de Armadura</stats><br><br><passive>Espinhos</passive><br>Ao ser atingido por um Ataque, causa <magicDamage>Dano Mágico</magicDamage> ao atacante e aplica 40% de <keyword>Ferimentos</keyword> por 3s se ele for um Campeão.</mainText>"
+
+--- ITEM 3047: Botas Galvanizadas de Aço (gold=1200) ---
+  DD stats={"FlatMovementSpeedMod":45,"FlatArmorMod":25} tags=["Armor","Boots"]
+  DD desc="<mainText><stats><attention>25</attention> de Armadura<br><attention>45</attention> de Velocidade de Movimento</stats><br><br><passive>Barricada</passive><br>Reduz o dano sofrido de Ataques em 10%.</mainText>"
+  CD cats=["Armor","Boots"] desc="<mainText><stats><attention> 25</attention> de Armadura<br><attention> 45</attention> de Velocidade de Movimento</stats><br><br><passive>Barricada</passive><br>Reduz o dano sofrido de Ataques em 10%.</mainText>"
+
+--- ITEM 3110: Coração Congelado (gold=2500) ---
+  DD stats={"FlatMPPoolMod":400,"FlatArmorMod":75} tags=["Armor","Mana","Aura","CooldownReduction","AbilityHaste"]
+  DD desc="<mainText><stats><attention>75</attention> de Armadura<br><attention>400</attention> de Mana<br><attention>20</attention> de Aceleração de Habilidade</stats><br><br><passive>Carícia do Inverno</passive><br>Reduz a <attackSpeed>Velocidade de Ataque</attackSpeed> dos Campeões próximos em <attackSpeed>20%</attackSpeed>.</mainText>"
+  CD cats=["Armor","Mana","Aura","CooldownReduction","AbilityHaste"] desc="<mainText><stats><attention> 75</attention> de Armadura<br><attention> 400</attention> de Mana<br><attention> 20</attention> de Aceleração de Habilidade</stats><br><br><passive>Carícia do Inverno</passive><br>Reduz a <attackSpeed>Velocidade de Ataque</attackSpeed> dos Campeões próximos em <attackSpeed>20%</attackSpeed>.</mainText>"
+
+================ 3. RUNAS (catalog/perks.json) ================
+
+--- PERK 8010: Conquistador ---
+  longDesc="Ataques básicos ou habilidades que causam dano a um Campeão inimigo concedem 2 acúmulos de Conquistador por 5s, recebendo 1.8 - 4 <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_Adaptive'> de <font color='#48C4B7'>Força Adaptativa</font></lol-uikit-tooltipped-keyword> por acúmulo. Acumula-se até 12 vezes. Campeões de ataque à distância recebem somente 1 acúmulo por ataque básico.<br><br>Ao chegar no máximo de acúmulos, cura 8% do dano que você causa a Campeões (5% para Campeões de ataque à distância)."
+
+--- PERK 8008: Ritmo Fatal ---
+  longDesc="Atacar um Campeão inimigo concede a você [6% para atacantes corpo a corpo || 4% para atacantes à distância] de Velocidade de Ataque por 6s, até 6. Com o máximo de acúmulos, causa [9 - 30 para atacantes corpo a corpo || 6 - 24 para atacantes à distância] de <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_AdaptiveDmg'>Dano Adaptativo adicional ao contato, aumentado em 1% a cada 1% de Velocidade de Ataque adicional</lol-uikit-tooltipped-keyword>."
+
+--- PERK 8112: Eletrocutar ---
+  longDesc="Acertar um Campeão com 3 Ataques ou Habilidades <b>separadas</b> em até 3s causa <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_AdaptiveDmg'><font color='#48C4B7'>Dano Adaptativo</font></lol-uikit-tooltipped-keyword> adicional.<br><br>Dano: 70 - 240 (+0.1 de DdA adicional, +0.05 de PdH) de dano.<br>Tempo de Recarga: 20s<br><br><i>''Nós os chamávamos de Senhores do Trovão, porque mencionar seus raios era um prenúncio para um desastre.''</i>"

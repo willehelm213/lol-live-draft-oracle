@@ -1,0 +1,82 @@
+=== 1. Tipos de nó NÃO tratados (5) em 173 campeões (inclui hasheados) ===
+
+### CooldownMultiplierCalculationPart | ocorrências=17 | campeões=12
+  ex: Aphelios / ApheliosGravitumQ / GravitumQCD
+  {"__type":"CooldownMultiplierCalculationPart"}
+  TODOS (campeão / habilidade / cálculo):
+    - Aphelios / ApheliosCalibrumQ / CalibrumQCD
+    - Aphelios / ApheliosCrescendumQ / CrescendumQCD
+    - Aphelios / ApheliosGravitumQ / GravitumQCD
+    - Aphelios / ApheliosInfernumQ / InfernumQCD
+    - Aphelios / ApheliosSeverumQ / SeverumQCD
+    - Ashe / AsheSpiritOfTheHawk / ChargeCooldown
+    - Galio / GalioPassive / PassiveCooldownModified
+    - Heimerdinger / HeimerdingerQ / BeamCooldown
+    - Heimerdinger / HeimerdingerQ / KitCooldown
+    - Katarina / KatarinaEWrapper / DaggerCooldownReduction
+    - Kled / KledRiderQ / TOOLTIPAmmoRecharge
+    - MissFortune / MissFortuneViciousStrikes / LoveTapRefund
+    - Olaf / OlafAxeThrowCast / TooltipCDRefund
+    - Rakan / RakanQ / {b88e1204}
+    - Sylas / SylasR / PerTargetCooldown
+    - TahmKench / TahmKenchRWrapper / CDCalc
+    - Taric / TaricPassive / CDR
+
+### {0333530c} | ocorrências=11 | campeões=4
+  ex: Akali / AkaliP / PassiveSpeedBonus
+  {"level":6,"{ae9b464d}":"MSAdditionalBonusAtThreshold","{b0d8b2ac}":"MSBonusPerLevelAtAndAfter","__type":"{0333530c}"}
+  TODOS (campeão / habilidade / cálculo):
+    - Akali / AkaliP / PassiveSpeedBonus
+    - Belveth / BelvethPassive / AttackSpeedPerStack
+    - Gragas / GragasPassive / HealCooldown
+    - Zaahen / ZaahenPassive / RevivePercentCalc
+
+### {4ce08984} | ocorrências=4 | campeões=4
+  ex: Akali / AkaliP / PassiveSpeedBonus
+  {"{91d404a5}":"Level1MS","{bbd778a2}":"MSBonusPerLevelAtAndAfter","{9823b29a}":[{"level":6,"{ae9b464d}":"MSAdditionalBonusAtThreshold","{b0d8b2ac}":"MSBonusPerLevelAtAndAfter","__type":"{0333530c}"},{"level":11,"{ae9b464d}":"MSAdditionalBonusAtThreshold","{b0d8b2ac}":"MSBonusPerLevelAtAndAfter","__type":"{0333530c}"},{"level":16,"{ae9b464d}":"MSAdditionalBonusAtThreshold","{b0d8b2ac}":"MSBonusPerLevelAtAndAfter","__t...
+  TODOS (campeão / habilidade / cálculo):
+    - Akali / AkaliP / PassiveSpeedBonus
+    - Belveth / BelvethPassive / AttackSpeedPerStack
+    - Gragas / GragasPassive / HealCooldown
+    - Zaahen / ZaahenPassive / RevivePercentCalc
+
+### {9e9e2e5c} | ocorrências=1 | campeões=1
+  ex: Elise / EliseR / {e5407a95}
+  {"SourceObject":"Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial","DataValue":"PBonusIncrease","__type":"{9e9e2e5c}"}
+  TODOS (campeão / habilidade / cálculo):
+    - Elise / EliseR / {e5407a95}
+
+### {b22609db} | ocorrências=1 | campeões=1
+  ex: Irelia / IreliaPassive / OnHitBonus
+  {"{91d404a5}":"OnHitBaseDamage","{b2cd0eb0}":"OnHitPerLevel","__type":"{b22609db}"}
+  TODOS (campeão / habilidade / cálculo):
+    - Irelia / IreliaPassive / OnHitBonus
+
+
+=== 2. Bug #13 — mStat explícito + nome tipo MaxHP… (comportamento muda na v4.1.3) (4 campeões) ===
+- KSante: KSanteP.MaxHealthDamagePercent -> MaxHealthDamageResistRatio (mStat=1); KSanteP.MaxHealthDamagePercent -> MaxHealthDamageResistRatio (mStat=6); KSanteW.TotalMaxHealthDamage -> MaxHealthDamageResistRatio (mStat=1); KSanteW.TotalMaxHealthDamage -> MaxHealthDamageResistRatio (mStat=6)
+- Kayn: KaynR.SlayerDamage -> SlayerMaxHPDamagerPer100AD (mStat=2); KaynQ.DarkinPercentDamage -> SlayerMaxHPPer100BADTOOLTIPONLY (mStat=2)
+- Sett: SettQ.MaxHealthDamageCalc -> MaxHealthTADRatio (mStat=2)
+- Udyr: UdyrQ.MaxHPOnHit1 -> MaxHPADRatio (mStat=2); UdyrQ.Q2TotalOnHitHPDamage -> Q2MaxHPADRatio (mStat=2)
+
+=== 3. Bug #12 — Soma/Produto com atributo aninhado (comportamento muda na v4.1.3) (17 campeões) ===
+- Aphelios: ApheliosR.CritDamageModCalc
+- Belveth: BelvethE.TotalStrikes
+- Graves: GravesPassive.CritDamageMult
+- Gwen: GwenQ.MaxDamage
+- Janna: HowlingGale.MaxDamage
+- Jhin: JhinE.AmmoRechargeRateTooltip
+- Kaisa: KaisaQ.MaxDamageTotal; KaisaQ.{b2bd0d2f}
+- Lucian: LucianR.TotalNumShots
+- MasterYi: AlphaStrike.SubesquentDamage; AlphaStrike.SingleCritTotalDamage
+- Nasus: NasusQ.CritDamage
+- Shaco: Deceive.QCritDamageMod
+- Sivir: SivirW.TotalMaxDamage
+- Tryndamere: TryndamereQ.MaximumHeal
+- Udyr: UdyrQ.EmpoweredLightningBonusMax
+- Viego: ViegoQ.HealthCritDamage
+- Vladimir: VladimirBloodGorged.ApproximateAPBonusAvoidingRecursion; VladimirBloodGorged.ApproximateHPBonusAvoidingRecursion
+- Zac: ZacR.MaxDamageTooltip; ZacW.TooltipHealthCost; ZacQ.HealthCostTooltip; ZacE.HealthCostTooltip
+
+=== 4. P4 — fator de ricochete 1+(N-1)xpenalidade (v4.1.5: vale 1 em 1v1) (1 campeões) ===
+- Udyr: UdyrQ.EmpoweredLightningBonusMax

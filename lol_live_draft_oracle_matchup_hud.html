@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORACLE // Tactical Draft & Matchup HUD</title>
+  <script src="cache/offline_16.24/vendor/tailwindcss.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Cascadia Mono', 'Consolas', 'monospace'],
+          },
+          colors: {
+            hud: {
+              bg: '#06070a',
+              panel: '#0b0d13',
+              card: '#10131c',
+              cardHover: '#161a26',
+              gold: '#e4e4e7',
+              goldLight: '#fafafa',
+              goldDark: '#27272a',
+              blue: '#38bdf8',
+              blueDeep: '#0284c7',
+              red: '#fb7185',
+              redDeep: '#e11d48',
+              emerald: '#34d399',
+              amber: '#fbbf24'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #06070a;
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -12%, rgba(56, 189, 248, 0.08), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 95% 105%, rgba(244, 63, 94, 0.045), transparent 70%);
+      color: #f4f4f5;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .font-mono, .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .oracle-card {
+      background: linear-gradient(180deg, rgba(20, 24, 35, 0.92) 0%, rgba(14, 17, 25, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+    }
+    .oracle-subcard {
+      background: rgba(9, 11, 17, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .hud-border {
+      border: 1px solid rgba(255, 255, 255, 0.075);
+    }
+    .hud-border-strong {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .my-slot-pulse {
+      border-color: rgba(56, 189, 248, 0.6) !important;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, rgba(17, 20, 29, 0.95) 85%) !important;
+      box-shadow: inset 2px 0 0 #38bdf8, 0 0 18px -6px rgba(56, 189, 248, 0.35);
+    }
+    .my-slot-red {
+      border-color: rgba(251, 113, 133, 0.6) !important;
+      background: linear-gradient(270deg, rgba(244, 63, 94, 0.14) 0%, rgba(17, 20, 29, 0.95) 85%) !important;
+      box-shadow: inset -2px 0 0 #fb7185, 0 0 18px -6px rgba(244, 63, 94, 0.35);
+    }
+    .oracle-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      padding-right: 24px !important;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  </style>
+</head>
+<body class="antialiased lg:h-screen lg:overflow-hidden flex flex-col text-zinc-100 selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- ===================================================================== -->
+  <!-- TOPBAR TÁTICA UNIFICADA (1 LINHA LIMPA: MODOS • CONTEXTO • BRIDGE)    -->
+  <!-- ===================================================================== -->
+  <header class="shrink-0 min-h-[50px] bg-[#090b10]/95 backdrop-blur-md border-b border-white/[0.075] px-2.5 py-1.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 z-40">
+    <!-- Esquerda: Identidade + Navegação Principal -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500/20 to-sky-600/5 border border-sky-400/35 flex items-center justify-center text-sky-400 shadow-[0_0_15px_-3px_rgba(56,189,248,0.35)]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polygon points="12 2 21 12 12 22 3 12 12 2"></polygon>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+        </div>
+        <div class="leading-none flex items-center gap-1.5">
+          <span class="text-xs font-extrabold tracking-[0.18em] text-zinc-100 uppercase">ORACLE</span>
+          <span id="dd-patch-label" class="hidden 2xl:inline-block px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.07] text-[9px] font-mono font-semibold text-zinc-400">Patch 26.24</span>
+        </div>
+      </div>
+
+      <div class="h-4 w-px bg-white/[0.08]"></div>
+
+      <!-- Segmented Control Principal: Ao Vivo | Sandbox | Análise -->
+      <nav class="flex items-center bg-[#11141e] p-0.5 rounded-lg border border-white/[0.08] gap-0.5">
+        <button id="main-phase-btn-draft" onclick="setAppMode('live')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-100 text-zinc-950 flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="2.8"></circle><path d="M19.4 15a8 8 0 0 0 0-6M4.6 9a8 8 0 0 0 0 6"></path></svg>
+          <span>Ao Vivo</span>
+        </button>
+        <button id="main-phase-btn-live" onclick="setAppMode('sandbox')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+          <span>Sandbox</span>
+        </button>
+        <button id="main-phase-btn-analysis" onclick="setAppMode('analysis')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Pós-Jogo</span>
+        </button>
+      </nav>
+
+      <!-- Mantido oculto p/ compatibilidade legada (sub-vistas agora estão integradas dentro de cada palco) -->
+      <div id="view-toggle" class="hidden">
+        <button id="btn-import-live" onclick="importLiveToSandbox()"></button>
+      </div>
+    </div>
+
+    <!-- Centro: Contexto do Jogador (Auto LCU / Override), Filtro de Classe & Variedade -->
+    <div id="topbar-context-controls" class="flex flex-wrap lg:flex-nowrap items-center gap-1 min-w-0">
+      <div class="relative" id="context-chip-wrapper">
+        <button id="context-chip-btn" onclick="toggleContextPopover(event)" title="Detectado automaticamente do LoL. Clique se trocou de rota no chat ou quiser simular ordem de pick." class="h-[30px] bg-[#11141e] hover:bg-[#181c2a] border border-white/[0.09] rounded-lg px-2 flex items-center gap-1.5 text-[11px] transition shadow-sm">
+          <span id="ctx-chip-mode" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[9px] font-bold tracking-wider">AUTO</span>
+          <span id="ctx-chip-side" class="font-mono font-bold text-sky-400">AZUL</span>
+          <span class="text-zinc-600">•</span>
+          <span id="ctx-chip-role" class="font-mono font-extrabold text-zinc-100">TOP</span>
+          <span class="text-zinc-600">•</span>
+          <span id="ctx-chip-pick" class="font-mono text-[10px] text-zinc-300">B1 • BLIND</span>
+          <svg class="w-3 h-3 text-zinc-500 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+
+        <!-- Popover de Contexto Manual -->
+        <div id="context-override-popover" onclick="event.stopPropagation()" class="hidden absolute left-0 top-[36px] z-50 w-72 oracle-card rounded-xl p-3.5 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200">Contexto do Jogador</span>
+            <button id="btn-reset-auto-ctx" onclick="resetContextToAuto()" class="hidden px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-[9px] font-mono font-bold transition">
+              Voltar p/ Auto
+            </button>
+          </div>
+          <p class="text-[10px] text-zinc-400 leading-snug">
+            Posição, Lado e Ordem (<span class="font-mono text-zinc-200">B1..R5</span>) sincronizam sozinhos do LoL. Altere abaixo só se trocou de rota no lobby.
+          </p>
+
+          <div class="space-y-1">
+            <div class="text-[9px] font-mono uppercase tracking-wider text-zinc-500">Posição</div>
+            <div class="grid grid-cols-5 gap-1 bg-[#090b10] p-1 rounded-lg border border-white/[0.07]" id="my-role-selector">
+              <button onclick="setUserRole('TOP')" data-role="TOP" class="role-btn py-1 rounded text-[11px] font-mono font-bold transition bg-zinc-100 text-zinc-950">TOP</button>
+              <button onclick="setUserRole('JNG')" data-role="JNG" class="role-btn py-1 rounded text-[11px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">JNG</button>
+              <button onclick="setUserRole('MID')" data-role="MID" class="role-btn py-1 rounded text-[11px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">MID</button>
+              <button onclick="setUserRole('ADC')" data-role="ADC" class="role-btn py-1 rounded text-[11px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">ADC</button>
+              <button onclick="setUserRole('SUP')" data-role="SUP" class="role-btn py-1 rounded text-[11px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">SUP</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-[9px] font-mono uppercase tracking-wider text-zinc-500">Lado do Mapa</div>
+            <div class="grid grid-cols-2 gap-1 bg-[#090b10] p-1 rounded-lg border border-white/[0.07]">
+              <button id="side-btn-blue" onclick="setUserSide('blue')" class="py-1 rounded text-[11px] font-mono font-bold transition bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                AZUL
+              </button>
+              <button id="side-btn-red" onclick="setUserSide('red')" class="py-1 rounded text-[11px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100 border border-transparent">
+                VERMELHO
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider text-zinc-500">
+              <span>Ordem do Pick</span>
+              <span class="text-zinc-600">1º Blind ↔ 5º Counter</span>
+            </div>
+            <div class="grid grid-cols-6 gap-1 bg-[#090b10] p-1 rounded-lg border border-white/[0.07]" id="pick-order-selector">
+              <button onclick="setManualPickOrder(0)" data-pick-order="0" class="pick-order-btn py-1 rounded text-[10px] font-mono font-bold transition bg-zinc-100 text-zinc-950">AUTO</button>
+              <button onclick="setManualPickOrder(1)" data-pick-order="1" title="1º Pick do Time (Blind)" class="pick-order-btn py-1 rounded text-[10px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">1º</button>
+              <button onclick="setManualPickOrder(2)" data-pick-order="2" class="pick-order-btn py-1 rounded text-[10px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">2º</button>
+              <button onclick="setManualPickOrder(3)" data-pick-order="3" class="pick-order-btn py-1 rounded text-[10px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">3º</button>
+              <button onclick="setManualPickOrder(4)" data-pick-order="4" class="pick-order-btn py-1 rounded text-[10px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">4º</button>
+              <button onclick="setManualPickOrder(5)" data-pick-order="5" title="5º Pick do Time (Last Pick / Counter)" class="pick-order-btn py-1 rounded text-[10px] font-mono font-bold transition text-zinc-400 hover:text-zinc-100">5º</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros Compactos -->
+      <select id="pool-filter-select" onchange="recalculateDraftOracle()" title="Filtrar classe nas recomendações" class="oracle-select h-[30px] bg-[#11141e] border border-white/[0.08] hover:border-white/[0.16] rounded-lg pl-2 text-[11px] font-medium text-zinc-300 focus:outline-none focus:border-sky-400/60 transition">
+        <option value="ALL" selected>Todas Classes</option>
+        <option value="Fighter">Lutadores</option>
+        <option value="Tank">Tanques</option>
+        <option value="Assassin">Assassinos</option>
+        <option value="Mage">Magos</option>
+        <option value="Marksman">Atiradores</option>
+        <option value="Support">Suportes</option>
+      </select>
+
+      <select id="variety-select" onchange="recalculateDraftOracle()" title="Focado: 100% encaixe puro. Equilibrado: leve rotação. Explorar: destaca escolhas novas viáveis." class="oracle-select h-[30px] bg-[#11141e] border border-white/[0.08] hover:border-white/[0.16] rounded-lg pl-2 text-[11px] font-medium text-zinc-300 focus:outline-none focus:border-sky-400/60 transition">
+        <option value="focus">Focado</option>
+        <option value="balanced" selected>Equilibrado</option>
+        <option value="explore">Explorar</option>
+      </select>
+
+      <!-- Ações Rápidas -->
+      <button id="btn-reset-board-top" onclick="resetDraftBoard()" title="Limpar todos os slots do Draft no Sandbox" class="hidden h-[30px] px-2 rounded-lg bg-[#11141e] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/40 text-zinc-400 hover:text-rose-300 text-[11px] font-medium transition items-center gap-1 shrink-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>
+        <span class="hidden 2xl:inline">Limpar</span>
+      </button>
+    </div>
+
+    <!-- Direita: Cluster Integrado de Captura LCU / 2999 -->
+    <div class="flex items-center gap-1.5">
+      <span id="hud-gametime" class="hidden xl:inline-flex items-center h-[30px] px-2 rounded-lg bg-[#11141e] border border-white/[0.07] font-mono text-[11px] font-semibold text-zinc-400">00:00</span>
+
+      <div class="flex items-center bg-[#11141e] p-0.5 rounded-lg border border-white/[0.08] gap-0.5">
+        <button onclick="syncDraftFromLocalClient(false)" title="Forçar leitura imediata do cliente do LoL" class="h-[26px] px-2 rounded-md hover:bg-white/[0.06] text-[11px] font-medium text-zinc-300 hover:text-white transition flex items-center gap-1">
+          <svg class="w-3 h-3 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+          <span class="hidden sm:inline">Sync</span>
+        </button>
+        <button id="btn-lcu-autosync" onclick="toggleLcuAutoSync()" title="Alternar captura contínua automática do LoL" class="h-[26px] px-2 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-mono font-bold tracking-wider transition">
+          AUTO
+        </button>
+        <button onclick="probeLocalBridge(true)" id="bridge-status-pill" title="Status da conexão local (lol_bridge.js)" class="h-[26px] flex items-center gap-1.5 hover:bg-white/[0.06] px-2.5 rounded-md text-[11px] transition">
+          <span id="bridge-status-dot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+          <span class="font-medium text-zinc-200 whitespace-nowrap" id="bridge-status-label">Conectando...</span>
+          <span class="hidden" id="bridge-sub-label">LCU</span>
+        </button>
+      </div>
+
+      <div class="hidden">
+        <span id="live-mode-badge">AO VIVO</span>
+        <span id="dd-status-dot"></span>
+        <span id="dd-version-label"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Flutuante Discreto -->
+  <div id="draft-sync-status" class="hidden fixed bottom-9 right-4 z-50 max-w-md rounded-xl px-3.5 py-2.5 text-xs border border-white/[0.12] bg-[#121520]/95 backdrop-blur-md shadow-2xl flex items-center justify-between gap-3"></div>
+
+  <!-- ===================================================================== -->
+  <!-- COCKPIT PRINCIPAL (100VH SEM SCROLL DE PÁGINA)                        -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 min-h-0 overflow-hidden flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- MODO 3: PÓS-JOGO / TIMELINE MATCH-V5                                -->
+    <!-- =================================================================== -->
+    <div id="phase-analysis-container" class="hidden flex-1 min-h-0 overflow-y-auto p-4 text-zinc-200 text-xs">
+      <div class="mx-auto max-w-[1440px] grid xl:grid-cols-12 gap-4 items-start">
+        <section class="xl:col-span-4 oracle-card rounded-xl p-4 space-y-3.5 xl:sticky xl:top-0">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400">Match-V5 & Timeline</span>
+              <h2 class="text-sm font-bold text-zinc-100 mt-0.5">Revisão Pós-Partida</h2>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Busque pelo Riot ID via bridge local ou abra um arquivo JSON de timeline.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-[1fr_92px] gap-2">
+            <label class="block"><span class="text-[11px] text-zinc-400 font-medium">Riot ID</span><input id="an-name" autocomplete="off" placeholder="Ex.: Faker" class="mt-1 w-full bg-[#090b10] border border-white/[0.09] rounded-lg px-2.5 py-1.5 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-sky-400/60"></label>
+            <label class="block"><span class="text-[11px] text-zinc-400 font-medium">Tag</span><input id="an-tag" autocomplete="off" placeholder="BR1" class="mt-1 w-full bg-[#090b10] border border-white/[0.09] rounded-lg px-2.5 py-1.5 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-sky-400/60"></label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block"><span class="text-[11px] text-zinc-400 font-medium">Região</span><select id="an-plat" class="oracle-select mt-1 w-full bg-[#090b10] border border-white/[0.09] rounded-lg px-2.5 py-1.5 text-zinc-100 focus:outline-none focus:border-sky-400/60"><option>BR1</option><option>NA1</option><option>LA1</option><option>LA2</option><option>EUW1</option><option>EUN1</option><option>TR1</option><option>KR</option><option>JP1</option><option>OC1</option></select></label>
+            <label class="block"><span class="text-[11px] text-zinc-400 font-medium">Perspectiva</span><select id="an-side" onchange="renderAnalysis()" class="oracle-select mt-1 w-full bg-[#090b10] border border-white/[0.09] rounded-lg px-2.5 py-1.5 text-zinc-100 focus:outline-none focus:border-sky-400/60"><option value="blue">Time Azul</option><option value="red">Time Vermelho</option></select></label>
+          </div>
+          <label class="block">
+            <span class="text-[11px] text-zinc-400 font-medium">RGAPI Key</span>
+            <input id="an-key" type="password" autocomplete="off" placeholder="RGAPI-..." class="mt-1 w-full bg-[#090b10] border border-white/[0.09] rounded-lg px-2.5 py-1.5 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-sky-400/60">
+            <span class="block text-[10px] text-zinc-500 mt-1">Chave de developer.riotgames.com (usada apenas localmente via header no bridge).</span>
+          </label>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button onclick="searchMyMatches()" class="py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-semibold transition">Buscar Partidas</button>
+            <label class="py-2 text-center rounded-lg bg-[#090b10] border border-white/[0.09] hover:border-white/[0.2] text-zinc-300 font-medium cursor-pointer transition">Importar JSON<input type="file" accept=".json" class="sr-only" onchange="loadAnalysisFile(this.files[0])"></label>
+          </div>
+        </section>
+
+        <section class="xl:col-span-8 space-y-3.5 min-w-0">
+          <div class="oracle-card rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">Histórico Recente</h2>
+              <span id="an-count" class="text-[11px] font-mono text-zinc-500"></span>
+            </div>
+            <div id="an-list" class="grid sm:grid-cols-2 2xl:grid-cols-3 gap-2">
+              <p class="col-span-full text-zinc-500 py-2">Nenhuma busca realizada ainda.</p>
+            </div>
+          </div>
+          <div id="an-out" class="space-y-3 text-zinc-400 oracle-card rounded-xl p-6 text-center">
+            Selecione uma partida acima ou carregue um JSON de timeline para inspecionar curvas de ouro, XP, CS e conversões de objetivo minuto a minuto.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Mantido oculto p/ compatibilidade legada (substituído por #aovivo-pane-goals integrado ao palco) -->
+    <div id="phase-picks-container" class="hidden"></div>
+
+    <!-- =================================================================== -->
+    <!-- PALCO DE DRAFT & AO VIVO (QUADRO 5v5 FACE-OFF + COCKPIT CAMALEÃO)   -->
+    <!-- =================================================================== -->
+    <div id="phase-draft-container" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+
+      <!-- COLUNA ESQUERDA FIXA: QUADRO 5v5 ESPORTS FACE-OFF (AZUL vs VERMELHO) -->
+      <aside class="w-full lg:w-[420px] xl:w-[456px] shrink-0 border-b lg:border-b-0 lg:border-r border-white/[0.075] bg-[#090b11]/90 flex flex-col lg:h-full overflow-hidden">
+
+        <!-- Banner Contextual do Tabuleiro (Ao Vivo LCU vs Edição Sandbox) -->
+        <div id="draft-board-mode-banner" class="px-3.5 py-2 border-b border-white/[0.06] bg-[#0d1018] flex items-center justify-between gap-2 text-[10px] font-mono shrink-0">
+          <div class="flex items-center gap-1.5 text-zinc-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Espelho LCU Ao Vivo</span>
+          </div>
+          <button onclick="setAppMode('sandbox')" class="text-sky-400 hover:text-sky-300 font-semibold transition">Editar no Sandbox →</button>
+        </div>
+
+        <!-- Barra de Projeção 5v5 & 10 Bans Agrupados -->
+        <div class="px-3.5 py-3 border-b border-white/[0.07] space-y-2.5 shrink-0">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-sm font-extrabold text-sky-400" id="draft-blue-wr">50.0%</span>
+                <span class="text-[10px] font-semibold text-zinc-500 uppercase">Azul</span>
+              </div>
+              <span class="text-[9px] font-mono uppercase tracking-[0.16em] text-zinc-500">Projeção Draft</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[10px] font-semibold text-zinc-500 uppercase">Verm</span>
+                <span class="text-sm font-extrabold text-rose-400" id="draft-red-wr">50.0%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-rose-500/80 rounded-full overflow-hidden flex p-[1px] border border-white/[0.06]">
+              <div id="draft-wr-bar" style="width: 50%" class="h-full bg-gradient-to-r from-sky-500 to-sky-300 rounded-l-full transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <!-- Faixa 5 Bans Azul vs 5 Bans Vermelho -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div id="blue-bans-container" class="flex items-center gap-1"></div>
+            <span class="px-1.5 py-0.5 rounded bg-white/[0.03] border border-white/[0.05] text-[8px] font-mono font-bold uppercase tracking-widest text-zinc-500">Bans</span>
+            <div id="red-bans-container" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+
+        <!-- Confrontos Pareados das 5 Rotas (TOP / JNG / MID / ADC / SUP) -->
+        <div class="flex-1 min-h-0 overflow-y-auto px-3 py-2.5 space-y-2">
+          <div class="flex items-center justify-between px-1 text-[10px] font-mono text-zinc-500">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+              <span class="font-bold text-sky-400 uppercase">Azul</span>
+              <span id="blue-draft-profile" class="truncate text-zinc-500">0 AD • 0 AP</span>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0 text-right">
+              <span id="red-draft-profile" class="truncate text-zinc-500">0 AD • 0 AP</span>
+              <span class="font-bold text-rose-400 uppercase">Verm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Espinha 5v5 Pareada (Azul <-> Rota/1v1% <-> Vermelho) -->
+          <div id="draft-faceoff-rows" class="space-y-1.5"></div>
+          <div id="blue-draft-slots" class="hidden"></div>
+          <div id="red-draft-slots" class="hidden"></div>
+
+          <!-- Telemetria Ao Vivo da Partida 2999 (quando em jogo) -->
+          <div id="live-home-section" class="hidden pt-2 border-t border-white/[0.07] space-y-2"></div>
+        </div>
+
+        <!-- Rodapé da Coluna: Diagnóstico de Composição & Ação -->
+        <div class="px-3.5 py-2.5 border-t border-white/[0.07] bg-[#07090e] shrink-0 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">Diagnóstico da Comp</span>
+            <button onclick="openDraftInSandboxWorkbench()" class="px-2 py-0.5 rounded-md bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-[10px] font-mono font-semibold text-sky-300 transition flex items-center gap-1">
+              <span>Bancada 5v5</span>
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+          <ul id="team-needs-list" class="flex flex-wrap gap-1"></ul>
+          <div id="draft-comp-badges" class="hidden"></div>
+        </div>
+      </aside>
+
+      <!-- PALCO DIREITO CAMALEÃO: RECOMENDAÇÃO & BANS | DUELOS TTK | PLANO DE JOGO -->
+      <section class="flex-1 min-w-0 flex flex-col lg:h-full overflow-hidden">
+
+        <!-- Sub-Barra do Palco (Abas Camaleão + Busca / Inspeção de Campeão) -->
+        <div class="min-h-[46px] px-4 py-1.5 border-b border-white/[0.075] bg-[#0b0e15]/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center bg-[#121622] p-0.5 rounded-lg border border-white/[0.08] gap-0.5">
+              <button id="aovivo-btn-pick" onclick="setAoVivoSubMode('pick', true)" class="px-3 py-1 rounded-md text-xs font-semibold transition bg-zinc-100 text-zinc-950">
+                Recomendação & Bans
+              </button>
+              <button id="aovivo-btn-goals" onclick="setAoVivoSubMode('goals', true)" class="px-3 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100">
+                Duelos TTK (Fases)
+              </button>
+              <button id="aovivo-btn-plan" onclick="setAoVivoSubMode('plan', true)" class="px-3 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100">
+                Plano de Jogo & CDs
+              </button>
+            </div>
+
+            <span id="chameleon-phase-badge" class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[10px] font-mono text-zinc-400">
+              <span id="chameleon-phase-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="chameleon-phase-text">Champ Select</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="oracle-context-badge" class="hidden xl:inline-block px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[11px] font-mono text-zinc-300">
+              TOP • Azul
+            </span>
+            <span id="gameplan-active-champ-badge" class="hidden px-2 py-0.5 rounded-md bg-sky-500/10 border border-sky-400/30 text-[11px] font-mono text-sky-300"></span>
+
+            <button onclick="openDraftChampModal('analyze', 'blue', 0)" class="h-7 px-2.5 rounded-lg bg-[#131724] hover:bg-[#1a2032] border border-white/[0.10] text-[11px] font-medium text-zinc-200 transition flex items-center gap-1.5">
+              <svg class="w-3 h-3 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              <span>Inspecionar Campeão</span>
+            </button>
+            <button id="btn-clear-analysis" onclick="setCustomPick('')" class="hidden h-7 px-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-[11px] font-semibold text-rose-300 transition">
+              Voltar p/ #1
+            </button>
+          </div>
+        </div>
+
+        <!-- VISÃO A: CHAMP SELECT (HERO PICK + ALTERNATIVAS + RUNAS 1-CLICK + BANS 2x2) -->
+        <div id="aovivo-pane-pick" class="flex-1 min-h-0 overflow-y-auto p-4">
+          <div id="oracle-section" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+            <div class="xl:col-span-7 space-y-3.5" id="best-pick-recommendations-area"></div>
+            <div class="xl:col-span-5 space-y-3.5">
+              <div id="pick-advisor-body" class="space-y-3.5"></div>
+              <div id="ban-reco-section" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISÃO B: RANKING PURO DE DUELO TTK POR OBJETIVO (EARLY / NV.6 / MID / LATE / SEGURO) -->
+        <div id="aovivo-pane-goals" class="hidden flex-1 min-h-0 overflow-y-auto p-4">
+          <div class="max-w-5xl mx-auto space-y-3.5">
+            <div class="oracle-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-zinc-100">Simulador de Duelo até a Morte por Janela de Jogo</div>
+                <div class="text-[11px] text-zinc-400">Simula quem abate primeiro (até 20s) e quanta vida sobra contra a rota inimiga ou contra toda a pool aberta.</div>
+              </div>
+              <div id="pick-goals-bar" class="flex flex-wrap items-center bg-[#090b10] p-0.5 rounded-lg border border-white/[0.08] gap-0.5 text-[11px]">
+                <button data-goal="early" onclick="computePickRecs('early')" class="px-2.5 py-1 rounded-md font-semibold transition text-zinc-400 hover:text-zinc-100">Early (Nv.3)</button>
+                <button data-goal="spike" onclick="computePickRecs('spike')" class="px-2.5 py-1 rounded-md font-semibold transition bg-zinc-100 text-zinc-950">Pico Ult (Nv.6)</button>
+                <button data-goal="mid" onclick="computePickRecs('mid')" class="px-2.5 py-1 rounded-md font-semibold transition text-zinc-400 hover:text-zinc-100">Mid (Nv.11)</button>
+                <button data-goal="late" onclick="computePickRecs('late')" class="px-2.5 py-1 rounded-md font-semibold transition text-zinc-400 hover:text-zinc-100">Late (Nv.18)</button>
+                <button data-goal="safe" onclick="computePickRecs('safe')" class="px-2.5 py-1 rounded-md font-semibold transition text-zinc-400 hover:text-zinc-100">Blind Seguro</button>
+              </div>
+            </div>
+            <div id="pk-out" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- VISÃO C: PLANO DE JOGO VISUAL-FIRST & JANELAS DE COOLDOWN -->
+        <div id="aovivo-pane-plan" class="hidden flex-1 min-h-0 overflow-y-auto p-4">
+          <div id="live-game-plan-container" class="space-y-3.5"></div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODO 2: BANCADA SANDBOX 5v5 (MATCHUPS 1v1/2v2, TEAM FIGHT & RUNAS)  -->
+    <!-- =================================================================== -->
+    <div id="phase-live-container" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+      <div id="live-advisor" class="px-4 py-2 text-xs text-zinc-200 bg-[#0b0e16] border-b border-emerald-500/25 empty:hidden"></div>
+
+      <!-- Barra de Ferramentas da Bancada Sandbox -->
+      <div class="min-h-[46px] px-4 py-1.5 border-b border-white/[0.075] bg-[#0b0e15]/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <!-- Sub-vistas da Bancada (inclui acesso direto ao Editor de Draft & Bans) -->
+        <div id="live-subtabs" class="flex flex-wrap items-center bg-[#121622] p-0.5 rounded-lg border border-white/[0.08] gap-0.5">
+          <button data-tab="draft_edit" onclick="setLivePane('draft_edit')" class="px-3 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100">Draft & Bans</button>
+          <button data-tab="sandbox" onclick="setLivePane('sandbox')" class="px-3 py-1 rounded-md text-xs font-semibold transition bg-zinc-100 text-zinc-950">Matchups 1v1 & 2v2</button>
+          <button data-tab="tf" onclick="setLivePane('tf')" class="px-3 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100">Team Fight 5v5</button>
+          <button data-tab="runes" onclick="setLivePane('runes')" class="px-3 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-zinc-100">Runas Tick-a-Tick (17)</button>
+        </div>
+
+        <!-- Estágio, Presets Rápidos & Sincronização -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="lane-eval-stage" onchange="recalculateLiveMatch()" class="oracle-select h-7 bg-[#121622] border border-white/[0.09] rounded-lg pl-2.5 text-[11px] font-medium text-zinc-200 focus:outline-none focus:border-sky-400/60">
+            <option value="current" selected>Níveis & Itens Atuais</option>
+            <option value="lvl3">All-In Early (Nv.3)</option>
+            <option value="lvl6">Pico Ultimate (Nv.6)</option>
+            <option value="lvl18">Full Build (Nv.18 / Top Nv.20)</option>
+          </select>
+
+          <div class="hidden md:flex items-center bg-[#121622] p-0.5 rounded-lg border border-white/[0.08] text-[10px] font-mono">
+            <button onclick="loadSimulatedMatch('loading_ranked')" title="Carregar preset Nv.1 sem itens" class="px-2 py-1 rounded text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05] transition">Preset Nv.1</button>
+            <button onclick="loadSimulatedMatch('midgame_items')" title="Carregar preset Mid-Game (22m, 2-3 itens)" class="px-2 py-1 rounded text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05] transition">Preset 22m</button>
+            <button onclick="loadSimulatedMatch('lategame_baron')" title="Carregar preset Late-Game Full Build (Top Nv.20, ADC 7 slots)" class="px-2 py-1 rounded text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05] transition">Preset 35m</button>
+          </div>
+
+          <button onclick="syncSandboxFromLiveClientOrDraft()" class="h-7 px-3 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 font-semibold text-[11px] transition flex items-center gap-1.5">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Puxar do LoL / Draft</span>
+          </button>
+
+          <button onclick="toggleMathNotesModal()" class="h-7 px-2.5 rounded-lg bg-[#121622] hover:bg-[#191f30] border border-white/[0.08] text-zinc-300 text-[11px] font-medium transition">
+            Premissas
+          </button>
+        </div>
+      </div>
+
+      <!-- Gaveta de Premissas do Motor Matemático -->
+      <div id="math-notes-panel" class="hidden border-b border-white/[0.08] bg-[#0e111a] px-4 py-3 text-xs text-zinc-300 shrink-0">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-200">Motor Físico de Combate — <span id="engine-patch-label">Patch 26.24</span></span>
+          <button onclick="toggleMathNotesModal()" class="text-zinc-400 hover:text-white text-xs">Fechar ✕</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] text-zinc-400">
+          <div class="oracle-subcard rounded-lg p-2.5">
+            <div class="font-semibold text-zinc-200 mb-1">1. Kits Reais Offline (CDragon 16.24 .bin + GameData)</div>
+            Curva oficial de nível, Cap 3.00 AS, Crítico 200% (230% Gume), Top Nv.20, ADC 7º slot, Penetrações, Letalidade, Corta-Cura (-40%) e CDs reais por rank.
+          </div>
+          <div class="oracle-subcard rounded-lg p-2.5">
+            <div class="font-semibold text-zinc-200 mb-1">2. TTK Acoplado & Bloqueio de CC</div>
+            Simulação tick a tick (dt = 0.05s). Quando um campeão chega a HP ≤ 0, seu dano cessa imediatamente. Stun, Knockup e Silence descontam janelas reais de ação.
+          </div>
+          <div class="oracle-subcard rounded-lg p-2.5">
+            <div class="font-semibold text-zinc-200 mb-1">3. Team Fight 5v5 por Alvo Individual</div>
+            Gastar CC e burst na Frontline consome cooldowns sem eliminar o DPS inimigo; atingir Carries elimina DPS dentro do stun com rollover real de dano.
+          </div>
+        </div>
+      </div>
+
+      <!-- PAINEL SANDBOX 1: MATCHUPS 1v1 & 5v5 -->
+      <div data-pane="sandbox" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+        <!-- Coluna Esquerda: Resumo 5v5, Curva de Fases & Radar -->
+        <aside class="w-full lg:w-[336px] xl:w-[366px] shrink-0 border-b lg:border-b-0 lg:border-r border-white/[0.075] bg-[#090b11]/90 p-4 overflow-y-auto space-y-3.5">
+          <div class="oracle-card rounded-xl p-3.5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Probabilidade 5v5</div>
+                <h2 class="text-sm font-bold text-zinc-100 mt-0.5" id="overall-verdict-title">Time Azul Favorecido (50.0%)</h2>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.07] text-[10px] font-mono text-zinc-300" id="win-margin-tag">Equilibrado</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-baseline justify-between font-mono">
+                <div>
+                  <span class="text-[10px] text-zinc-500 block">AZUL</span>
+                  <span class="text-2xl font-extrabold text-sky-400" id="blue-win-pct">50.0%</span>
+                </div>
+                <div class="text-center text-[10px] font-mono text-zinc-500">
+                  <span class="text-sky-400 font-semibold" id="blue-gold-est">2.500g</span>
+                  <span class="mx-1">vs</span>
+                  <span class="text-rose-400 font-semibold" id="red-gold-est">2.500g</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-zinc-500 block">VERM</span>
+                  <span class="text-2xl font-extrabold text-rose-400" id="red-win-pct">50.0%</span>
+                </div>
+              </div>
+              <div class="w-full h-2 bg-rose-500/80 rounded-full overflow-hidden flex p-[1px] border border-white/[0.06]">
+                <div id="main-win-bar" class="h-full bg-gradient-to-r from-sky-500 to-sky-300 rounded-l-full transition-all duration-300" style="width: 50.0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oracle-card rounded-xl p-3.5 space-y-2.5">
+            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">Curva por Fase de Jogo</div>
+            <div class="grid grid-cols-3 gap-1.5 text-center" id="game-phases-cards"></div>
+          </div>
+
+          <div class="oracle-card rounded-xl p-3.5 space-y-2.5">
+            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">Métricas Estruturais 5v5</div>
+            <div class="space-y-2" id="team-radar-bars"></div>
+          </div>
+
+          <div class="space-y-1.5" id="match-key-insights"></div>
+
+          <div id="stack-tracker-section" class="hidden oracle-card rounded-xl p-3 space-y-2"></div>
+        </aside>
+
+        <!-- Coluna Direita: Bancada Interativa das 5 Rotas -->
+        <div class="flex-1 min-w-0 h-full overflow-y-auto p-4">
+          <div id="lane-matchups-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- PAINEL SANDBOX 2: SIMULADOR TÁTICO DE TEAM FIGHT 5v5 -->
+      <div data-pane="tf" class="hidden flex-1 min-h-0 overflow-y-auto p-4 space-y-3.5">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+          <div id="tf-auto-panel" class="xl:col-span-7"></div>
+
+          <div class="xl:col-span-5 oracle-card rounded-xl p-3.5 flex flex-col justify-between space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-300">Parâmetros de Simulação de Engage</span>
+              <span id="tf-cc-dur-label" class="text-[10px] font-mono text-sky-400">Auto (1.50s)</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-zinc-500 block">Iniciador</span>
+                <div class="grid grid-cols-3 gap-0.5 bg-[#090b10] p-0.5 rounded-md border border-white/[0.06]">
+                  <button data-tf-init="blue" onclick="setTfScenario('initiator','blue')" class="tf-init-btn py-1 rounded text-[10px] font-semibold">Azul</button>
+                  <button data-tf-init="neutral" onclick="setTfScenario('initiator','neutral')" class="tf-init-btn py-1 rounded text-[10px] font-semibold">Neutra</button>
+                  <button data-tf-init="red" onclick="setTfScenario('initiator','red')" class="tf-init-btn py-1 rounded text-[10px] font-semibold">Verm</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-zinc-500 block">Alvos no CC</span>
+                <div class="grid grid-cols-5 gap-0.5 bg-[#090b10] p-0.5 rounded-md border border-white/[0.06]">
+                  <button data-tf-targets="1" onclick="setTfScenario('targetsHit',1)" class="tf-tgt-btn py-1 rounded text-[10px] font-mono font-bold">1</button>
+                  <button data-tf-targets="2" onclick="setTfScenario('targetsHit',2)" class="tf-tgt-btn py-1 rounded text-[10px] font-mono font-bold">2</button>
+                  <button data-tf-targets="3" onclick="setTfScenario('targetsHit',3)" class="tf-tgt-btn py-1 rounded text-[10px] font-mono font-bold">3</button>
+                  <button data-tf-targets="4" onclick="setTfScenario('targetsHit',4)" class="tf-tgt-btn py-1 rounded text-[10px] font-mono font-bold">4</button>
+                  <button data-tf-targets="5" onclick="setTfScenario('targetsHit',5)" class="tf-tgt-btn py-1 rounded text-[10px] font-mono font-bold">5</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-zinc-500 block">Prioridade</span>
+                <div class="grid grid-cols-2 gap-0.5 bg-[#090b10] p-0.5 rounded-md border border-white/[0.06]">
+                  <button data-tf-focus="carries" onclick="setTfScenario('targetFocus','carries')" class="tf-focus-btn py-1 rounded text-[10px] font-semibold">Carries</button>
+                  <button data-tf-focus="frontline" onclick="setTfScenario('targetFocus','frontline')" class="tf-focus-btn py-1 rounded text-[10px] font-semibold">Front</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-zinc-500 block">Follow-Up</span>
+                <div class="grid grid-cols-2 gap-0.5 bg-[#090b10] p-0.5 rounded-md border border-white/[0.06]">
+                  <button data-tf-follow="partial" onclick="setTfScenario('followUp','partial')" class="tf-follow-btn py-1 rounded text-[10px] font-mono font-semibold">50%</button>
+                  <button data-tf-follow="full" onclick="setTfScenario('followUp','full')" class="tf-follow-btn py-1 rounded text-[10px] font-mono font-semibold">100%</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 pt-0.5">
+              <span class="text-[10px] font-mono text-zinc-500 whitespace-nowrap">Duração CC</span>
+              <input id="tf-cc-slider" type="range" min="0.5" max="3.0" step="0.25" value="1.5" oninput="setTfScenario('ccDurationSec', Number(this.value))" class="w-full accent-sky-400 h-1 bg-zinc-800 rounded-lg cursor-pointer" />
+              <button onclick="HUD_STATE.tfScenario.ccDurationSec=null;HUD_STATE.tfScenario.mode='auto';recalculateLiveMatch()" class="px-2 py-0.5 rounded bg-white/[0.06] hover:bg-white/[0.12] text-[10px] font-mono text-zinc-300">Auto</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tf-targets-strip" class="oracle-card rounded-xl p-3.5 space-y-2.5"></div>
+        <div id="tf-simulator-output" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5"></div>
+      </div>
+
+      <!-- PAINEL SANDBOX 3: LABORATÓRIO MATEMÁTICO DAS 17 KEYSTONES -->
+      <div data-pane="runes" class="hidden flex-1 min-h-0 overflow-y-auto p-4 space-y-3.5">
+        <div class="oracle-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-zinc-100">Simulador Tick-a-Tick das 17 Keystones (dt = 0.05s)</div>
+            <div class="text-[11px] text-zinc-400">Avalia dano pós-mitigação, cura/escudo e tempo real de ativação contra o oponente direto da rota.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="rune-opt-target" onchange="renderRuneOptimizer()" class="oracle-select h-8 bg-[#090b10] border border-white/[0.09] rounded-lg pl-2.5 text-xs text-zinc-100 focus:outline-none focus:border-sky-400/60"></select>
+            <div class="flex bg-[#090b10] p-0.5 rounded-lg border border-white/[0.07] gap-0.5">
+              <button onclick="setRuneOptWindow('short')" data-ro-win="short" class="ro-win-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition text-zinc-400 hover:text-white">Curta (3s)</button>
+              <button onclick="setRuneOptWindow('mixed')" data-ro-win="mixed" class="ro-win-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition bg-zinc-100 text-zinc-950">Misto (3s+8s)</button>
+              <button onclick="setRuneOptWindow('long')" data-ro-win="long" class="ro-win-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition text-zinc-400 hover:text-white">All-In (8s)</button>
+            </div>
+          </div>
+        </div>
+        <div id="rune-optimizer-output" class="space-y-3.5"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ DE TELEMETRIA DOCKED (SEM COBRIR ELEMENTOS DA TELA)            -->
+  <!-- ===================================================================== -->
+  <footer class="shrink-0 h-[28px] bg-[#07090e] border-t border-white/[0.065] px-4 flex items-center justify-between gap-3 text-[10px] font-mono text-zinc-500 z-30">
+    <div id="precalc-status-slot" class="flex items-center gap-2 min-w-0 truncate">
+      <span class="text-zinc-500">Inicializando matriz offline...</span>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <div id="connection-status-box" class="hidden sm:flex items-center gap-1.5 text-[10px] text-zinc-400">
+        <div class="flex items-center gap-1.5" id="connection-status-text">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          <span>Motor TTK dt=0.05s</span>
+        </div>
+        <span id="last-sync-time" class="hidden xl:inline text-zinc-600"></span>
+      </div>
+      <span id="cdragon-bin-badge" class="text-emerald-400/90 font-semibold">CDragon 16.24: Carregando</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SELETOR DE CAMPEÃO                                           -->
+  <!-- ===================================================================== -->
+  <div id="draft-champ-modal" onclick="if(event.target===this)closeDraftChampModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="oracle-card rounded-2xl w-full max-w-3xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl border border-white/[0.12]">
+      <div class="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between">
+        <h3 class="font-bold text-sm text-zinc-100" id="draft-modal-title">Selecionar Campeão</h3>
+        <button onclick="closeDraftChampModal()" class="w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] text-zinc-400 hover:text-white text-xs flex items-center justify-center transition">✕</button>
+      </div>
+      <div class="p-3 bg-[#090b10] border-b border-white/[0.07] flex gap-2">
+        <input type="text" id="draft-champ-search" oninput="renderDraftChampGrid()" placeholder="Buscar campeão ou classe (ex: Lutador, Mago, Tanque)..." class="flex-1 bg-[#121622] border border-white/[0.09] rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-sky-400/60" />
+        <button id="draft-modal-clear-btn" onclick="selectChampInDraftModal(null)" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold whitespace-nowrap transition">
+          Limpar Slot
+        </button>
+      </div>
+      <div id="draft-champ-suggest" class="hidden px-3 py-2.5 bg-[#0e111a] border-b border-white/[0.07]"></div>
+      <div id="draft-champ-grid" class="p-3 overflow-y-auto grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SELETOR DE ITENS                                             -->
+  <!-- ===================================================================== -->
+  <div id="live-item-modal" onclick="if(event.target===this)closeLiveItemModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="oracle-card rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden shadow-2xl border border-white/[0.12]">
+      <div class="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between">
+        <h3 class="font-bold text-sm text-zinc-100" id="item-modal-player-title">Equipar Item</h3>
+        <button onclick="closeLiveItemModal()" class="w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] text-zinc-400 hover:text-white text-xs flex items-center justify-center transition">✕</button>
+      </div>
+      <div class="p-3 bg-[#090b10] border-b border-white/[0.07] flex gap-2">
+        <input type="text" id="live-item-search" oninput="renderLiveItemGrid()" placeholder="Buscar item (ex: Trindade, Gume do Infinito, Zhonya)..." class="flex-1 bg-[#121622] border border-white/[0.09] rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-sky-400/60" />
+        <button onclick="assignItemToPlayer(null)" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold whitespace-nowrap transition">
+          Remover Item
+        </button>
+      </div>
+      <div id="live-item-grid" class="p-3 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+    </div>
+  </div>
+
+  <script src="js/01_estado_e_dados.js"></script>
+  <script src="js/02_conexao_bridge_e_draft.js"></script>
+  <script src="js/03_motor_de_recomendacao.js"></script>
+  <script src="js/04_plano_de_jogo.js"></script>
+  <script src="js/05_modais_e_selecao.js"></script>
+  <script src="js/06_calculo_de_atributos.js"></script>
+  <script src="js/07_otimizador_de_runas.js"></script>
+  <script src="js/08_simulador_team_fight.js"></script>
+  <script src="js/09_edicao_modos_analise_picks.js"></script>
+  <script src="js/10_precalculo.js"></script>
+</body>
+</html>

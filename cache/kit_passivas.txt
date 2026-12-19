@@ -1,0 +1,70 @@
+==================== Sona ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=true heal=false shield=false
+  [P] calc PowerChordDamage flat=0 tAD=0 bAD=0 AP=0.20000000298023224 %HP=0 L6=70 -> onHitFormula
+  [P] calc AccelerandoAHCurrent flat=0 tAD=0 bAD=0 AP=0 %HP=0 -> NAO MAPEADO
+  [P] texto: Accelerando: Sona recebe Aceleração permanentemente para as Habilidades básicas (exceto a ultimate), caso use-as corretamente, até um limite. Depois disso, o uso bem-sucedido reduz o Tempo de Recarga restante da ultimate.Power Chord: depois de algumas Habilidades conjuradas, o próximo Ataque de Sona causará Dano Mágico adicional e um efeito extra com base na última Habilidade básica ativada por ela.
+TRACOS: aoeEngage=true isEngage=false initiator=false antiTank=false healer=true poke=true enchanter=true
+  [Q] Hino do Valor | cd=[8,8,8] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dano magic [TotalDamage] flat=190 tAD=0 bAD=0 AP=0.4000000059604645 %HP=0
+       dano magic [TotalOnHitDamage] flat=30 tAD=0 bAD=0 AP=0.10000000149011612 %HP=0
+       dano magic [TotalStaccatoDamage] flat=0 tAD=0 bAD=0 AP=0.30000001192092896 %HP=0 L6=105
+       dvObj: basedamage=50, baseonhitdamage=10, aurarange=400, onhitduration=5, enemiestohit=2, auraduration=3, baseglobalcd=0.5, onhitprocs=1, onhitratio=0.10000000149011612
+       texto: Sona causa @TotalDamage@ de Dano Mágico aos dois inimigos mais próximos, priorizando Campeões. Então, ela começa uma nova Melodia. Ganha um acúmulo de Accelerando para cada Campeão a quem causar dano com esta Habilidade.Melodia: Sona recebe uma aura por @AuraDuration@s que concede @TotalOnHitDamage@ de Dano Mágico %i:OnHit% adicional ao próximo Ataque de Campeões aliados dentro de @OnHitDuration@s.Power Chord – Stacc
+  [W] Ária da Perseverança | cd=[10,10,10] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dvObj: baseheal=30, baseshield=25, auraduration=3, aurarange=400, baseglobalcd=0.5, diminuendoduration=3, healrange=1000, shieldduration=1.5, accelerandoshieldbreakpoint=25, healratio=0.30000001192092896, shieldratio=0.25
+       texto: Ativo: Sona restaura @TotalHeal@ de Vida para si e para um Campeão aliado próximo, priorizando o mais ferido. Então, ela começa uma nova Melodia.Melodia: por @AuraDuration@s, Sona recebe uma aura que concede @TotalShield@ de Escudo aos Campeões aliados por @ShieldDuration@s.Você recebe um acúmulo de Accelerando sempre que curar outro aliado ferido e sempre que proteger outro aliado de pelo menos @AccelerandoShieldBre
+  [E] Canção da Celeridade | cd=[14,14,14] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dvObj: selfbasemovementspeed=0.20000000298023224, allybasemovementspeed=0.10000000149011612, selfmovementspeeddurationmin=3, selfmovementspeeddurationmax=7, allymovementspeedduration=3, aurarange=400, auraduration=3, baseglobalcd=0.5, tempoduration=2
+       texto: Ativo: ela começa uma nova Melodia e concede @TotalSelfMovementSpeed@ de Velocidade de Movimento a si mesma por @SelfMovementSpeedDurationMin@s, que estende-se em até @SelfMovementSpeedDurationMax@s caso não sofra dano. Melodia: por @AuraDuration@s, Sona recebe uma aura que concede @TotalAllyMovementSpeed@ de Velocidade de Movimento aos Campeões aliados por @AllyMovementSpeedDuration@s.Power Chord – Tempo: Power Chor
+  [R] Crescendo | cd=[140,120,100] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[1.5,1.5,1.5]
+       dano magic [TotalDamage] flat=350 tAD=0 bAD=0 AP=0.5 %HP=0
+       dvObj: basedamage=150, stunduration=1.5
+       texto: Sona toca um acorde irresistível, Atordoando os Campeões inimigos por @StunDuration@s e causando @TotalDamage@ de Dano Mágico.@SpellModifierDescriptionAppend@
+
+==================== Locke ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=true heal=false shield=false
+  [P] calc MinOnHitDamage flat=0 tAD=0 bAD=0 AP=0.10000000149011612 %HP=0 L6=15.2941 -> onHitFormula
+  [P] calc MaxOnHitDamage flat=0 tAD=0 bAD=0 AP=0.20000000298023224 %HP=0 L6=30.5882 -> NAO MAPEADO
+  [P] texto: Os Ataques de Locke causam Dano Mágico adicional ao contato, aumentado com base na Vida perdida do inimigo.
+TRACOS: aoeEngage=false isEngage=false initiator=false antiTank=true healer=true poke=true enchanter=false
+  [Q] Pregos Ritualísticos | cd=[10,9,8] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano magic [MissileDamage] flat=72 tAD=0 bAD=0 AP=0.20000000298023224 %HP=0
+       dano magic [NailDamage] flat=43 tAD=0 bAD=0 AP=0.3499999940395355 %HP=0
+       dvObj: basemissiledamage=40, duration=4, ammo=3, maxstacks=3, nailduration=4, slowamount1=0.25, slowamount2=0.25, slowamount3=0.6000000238418579, slowduration1=1, slowduration2=1, slowduration3=2, markdamage=15, markratio=0.25, twomarkbonuspercent=20, threemarkbonuspercent=40, qmissileminionmod=1, qmarkminionmod=1
+       texto: Locke prepara um conjunto de Pregos Anímicos para arremessar, causando @MissileDamage@ de Dano Mágico e marcando os inimigos atingidos. Os pregos aplicam @SlowAmount1*100@/@SlowAmount2*100@/@SlowAmount3*100@% de Lentidão por @SlowDuration1@/@SlowDuration2@/@SlowDuration3@s, acumulando com a quantidade de pregos que acertarem.Atacar o inimigo consome os Pregos Anímicos, causando @NailDamage@ de Dano Mágico por acúmulo
+  [W] Ignição da Alma | cd=[20,18,16] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[0,0,0,0,0]
+       dano true [HealthCost*100] flat=0 tAD=0 bAD=0 AP=0 %HP=0.019999999552965164
+       dvObj: basemovespeed=0.4000000059604645, baseduration=5, radius=250, basedamagerestoreamount=40, healthcost=0.019999999552965164, decaytime=1, minmovespeed=0.20000000298023224, timemaxpower=1, healcapapratio=0.6000000238418579, healcaplevel1value=100, healcaplevel18value=500
+       texto: Locke incendeia a própria alma, recebendo @AttackSpeed@ de Velocidade de Ataque e @MoveSpeed@ de Velocidade de Movimento que decai ao longo de @DecayTimeHelper@s.Por @BaseDuration@s, ele sofre @HealthCost*100@% da Vida atual como Dano Verdadeiro por segundo, mas se cura com base nos últimos @DamageRestoreAmount@ de dano sofrido e recebe @AdditionalHeal@ de Vida adicional com base na Vida perdida e no tempo decorrido,
+  [E] Perseguição das Cinzas | cd=[10,10,10] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=false cc=[0,0,0,0,0]
+       dano magic [OnHitDamage] flat=100 tAD=0 bAD=0 AP=0.5 %HP=0
+       dano magic [DashDamage] flat=120 tAD=0 bAD=0 AP=0.4000000059604645 %HP=0
+       dvObj: baseonhitdamage=40, mincastrange=150, radius=100, basedashdamage=40, bonusrange=275, e2attackdelay=0.10000000149011612, apratio=0.4000000059604645
+       texto: Locke se teleporta para o local-alvo e, ao chegar, causa @OnHitDamage@ de Dano Mágico a inimigos próximos. O próximo Ataque dele o faz avançar em direção ao alvo, causando @DashDamage@ de Dano Mágico a todos os inimigos no caminho. Cada acerto consome Pregos Anímicos.Se Locke conseguir uma eliminação, o Tempo de Recarga desta Habilidade zera.@SpellModifierDescriptionAppend@
+  [R] Purgatório | cd=[120,100,80] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0]
+       dano magic [Damage] flat=300 tAD=0 bAD=0 AP=0.6000000238418579 %HP=0
+       dvObj: basedamage=150, slowduration=2, radius=400, slowamount=0.9900000095367432, executionthreshold=0.10000000149011612, duration=5, cooldownreduction=20, abilityhasteperstack=6, anim_bitetime=0.38999998569488525, executethresholdperstack=0.004999999888241291
+       texto: Locke arremessa um artefato de restrição no local-alvo, causando @Damage@ de Dano Mágico e @SlowAmount*100@% de Lentidão a inimigos na área, que decai ao longo de @SlowDuration@s. O artefato aplica uma marca por @Duration@s nos inimigos atingidos, selando Campeões inimigos marcados que ficarem com menos de @ExecuteTooltipCalc@ de Vida e redefinindo a duração da marca nos outros Campeões afetados.Ao final da duração, 
+
+==================== Warwick ====================
+PASSIVA: maxStacks=0 extraHp=false bonusAdMax=false asPorStack=false bleed=false onHit=true heal=false shield=false
+  [P] calc OnHitDamage flat=0 tAD=0 bAD=0.15000000596046448 AP=0.10000000149011612 %HP=0 L6=20.4118 -> onHitFormula
+  [P] texto: Os ataques básicos de Warwick causam Dano Mágico adicional. Se ele estiver com menos de 50% de Vida, cura a si mesmo com a mesma quantia. Se ele estiver com menos de 25% de Vida, a cura é triplicada.
+TRACOS: aoeEngage=false isEngage=true initiator=false antiTank=false healer=true poke=false enchanter=false
+  [Q] Presas da Fera | cd=[8,7.5,7] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=true aoe=true cc=[0,0,0,0,0]
+       dano magic [BaseBiteDamage+TargetPercentHPDamage] flat=0 tAD=1.2000000476837158 bAD=0 AP=1 %HP=0.1
+       dvObj: targetpercenthpdamage=6, adratio=1.2000000476837158, bitezonelength=450, hpdamagecap=150, apratio=1, lifestealpercent=25, cheatlength=200, cheatlengthmoveblock=300, qcastrangeoverride=425
+       texto: Pressionar: Warwick avança no alvo e morde, causando @BaseBiteDamage@ e mais @TargetPercentHPDamage@% da Vida máxima como Dano Mágico, e curando-se em @LifestealPercent@% do dano causado.Segurar: Warwick avança e prende as presas no alvo, saltando para trás dele. Enquanto está com as presas no alvo, Warwick segue todos os movimentos dele. Depois de soltar, ele causa o mesmo dano e cura.@SpellModifierDescriptionAppend
+  [W] Caçada Sangrenta | cd=[80,70,60] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0,0,0,0,0]
+       dvObj: passiveasbonus=70, duration=8, movespeedbonus=15, passivemsbonus=35, notargetcdreduction=0.699999988079071, passiveasduration=1.25, firsthpthreshold=0.5, secondhpthreshold=0.25, msbonus=35, asbonus=70
+       texto: Passivo: Warwick pode sentir a presença de Campeões com menos de 50% de Vida, recebendo @PassiveMSBonus@% de Velocidade de Movimento ao ir em direção a eles. Habilidades e Ataques contra inimigos com menos de 50% de Vida concedem @PassiveASBonus@% de Velocidade de Ataque. Esses efeitos são aumentados em 200% contra inimigos com menos de 25% de Vida. Ativo: Warwick consegue sentir brevemente a presença de todos os ini
+  [E] Uivo Primitivo | cd=[15,14,13] | tagDano=false hasDamage=false | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=false cc=[1,1,1,1,1]
+       dvObj: dramount=35, drduration=2.75, recastdelay=1, fearduration=1, drdurationtooltiponly=2.5
+       texto: Warwick recebe @DRAmount@% de redução de dano por @DRDuration@s. Quando o efeito acaba, Warwick uiva, causando Temor aos inimigos próximos por @FearDuration@s. É possível Reconjurar para finalizar a Habilidade antecipadamente.@SpellModifierDescriptionAppend@
+  [R] Coerção Infinita | cd=[110,90,70] | tagDano=true hasDamage=true | nthHit=0 recast=1 empAA=0 toggle=false dash=false aoe=true cc=[0.75,0.75,0.75]
+       dano magic [DamageCumulative] flat=525 tAD=0 bAD=1.6699999570846558 AP=0 %HP=0
+       dvObj: rduration=1.5, rbasedamage=175
+       texto: Warwick dá um longo salto que escala com Velocidade de Movimento, Suprimindo o primeiro Campeão atingido enquanto canaliza por @RDuration@s. Ele Ataca esse Campeão três vezes ao longo da duração, causando @DamageCumulative@ de Dano Mágico. Warwick cura-se em 100% de todo o dano causado durante a canalização.@SpellModifierDescriptionAppend@
+
+
+Salvo em: C:\Users\Guilherme\Downloads\oracle_corrigido\cache\diagnostico_kit.txt

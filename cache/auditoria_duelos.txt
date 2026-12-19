@@ -1,0 +1,20 @@
+=== ORACLE PRÉ-CÁLCULO & DOWNLOAD OFFLINE v4 — 100% API (COMMUNITYDRAGON 16.24) ===
+[1/7] Catálogo base carregado do disco offline (C:\Users\Guilherme\Downloads\oracle_corrigido\cache\offline_16.24\catalog\bundle_pt_BR.json).
+[1/7] Sincronizando catálogos CommunityDragon 16.24 para disco offline...
+   -> 173 campeões | 254 itens compráveis no SR
+[2/7] Lendo e reconciliando 173 .bin.json × 173 champions pt_br em cache/offline_16.24/...
+   -> Kits 16.24 reconciliados: 173 .bin (+0 baixados), 173 CDragon pt_br (+0 baixados)
+
+=== LOTE DE DUELOS Nv.6 (Motor v4 100% API, sem itens) ===
+┌─────────┬───────────────────┬─────────┬──────────┬──────────┬────────┬────────┬─────────┬─────────┬─────────┬─────────┬─────────┬─────────┬──────┬──────┐
+│ (index) │ duelo             │ chanceA │ curta3sA │ longa8sA │ hpA    │ hpB    │ stacksA │ stacksB │ dano3sA │ dano3sB │ dano8sA │ dano8sB │ ccA  │ ccB  │
+├─────────┼───────────────────┼─────────┼──────────┼──────────┼────────┼────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼──────┼──────┤
+│ 0       │ 'Vayne x Darius'  │ 29      │ 32       │ 24       │ 1032.1 │ 1167.3 │ 0       │ 0       │ 332.2   │ 652.7   │ 626.9   │ 1275    │ 1.41 │ 0.57 │
+│ 1       │ 'Syndra x Yone'   │ 58      │ 59       │ 53       │ 1043   │ 1099.8 │ 0       │ 0       │ 524.1   │ 372.3   │ 663.3   │ 609.8   │ 0.98 │ 0.86 │
+│ 2       │ 'Singed x Darius' │ 20      │ 24       │ 17       │ 1094.2 │ 1167.3 │ 0       │ 0       │ 257.1   │ 663.3   │ 459.2   │ 1349.6  │ 1.41 │ 0.57 │
+│ 3       │ 'Chogath x Kled'  │ 49      │ 50       │ 46       │ 1080.3 │ 1439.2 │ 0       │ 0       │ 710.9   │ 482.7   │ 967.2   │ 748.5   │ 0.7  │ 0.82 │
+│ 4       │ 'Kled x Darius'   │ 45      │ 51       │ 43       │ 1439.2 │ 1167.3 │ 0       │ 0       │ 483.2   │ 651.7   │ 750     │ 1319.2  │ 0.82 │ 0.57 │
+│ 5       │ 'Darius x Garen'  │ 57      │ 48       │ 64       │ 1167.3 │ 1142.1 │ 0       │ 0       │ 653.9   │ 750.1   │ 1324.9  │ 1048.1  │ 0.57 │ 0    │
+│ 6       │ 'Darius x Jax'    │ 51      │ 47       │ 55       │ 1167.3 │ 1121.9 │ 0       │ 0       │ 563.1   │ 574.8   │ 1158.3  │ 1071.4  │ 0.57 │ 1    │
+└─────────┴───────────────────┴─────────┴──────────┴──────────┴────────┴────────┴─────────┴─────────┴─────────┴─────────┴─────────┴─────────┴──────┴──────┘
+[{"duelo":"Vayne x Darius","chanceA":29,"curta3sA":32,"longa8sA":24,"hpA":1032.1,"hpB":1167.3,"stacksA":0,"stacksB":0,"dano3sA":332.2,"dano3sB":652.7,"dano8sA":626.9,"dano8sB":1275,"ccA":1.41,"ccB":0.57},{"duelo":"Syndra x Yone","chanceA":58,"curta3sA":59,"longa8sA":53,"hpA":1043,"hpB":1099.8,"stacksA":0,"stacksB":0,"dano3sA":524.1,"dano3sB":372.3,"dano8sA":663.3,"dano8sB":609.8,"ccA":0.98,"ccB":0.86},{"duelo":"Singed x Darius","chanceA":20,"curta3sA":24,"longa8sA":17,"hpA":1094.2,"hpB":1167.3,"stacksA":0,"stacksB":0,"dano3sA":257.1,"dano3sB":663.3,"dano8sA":459.2,"dano8sB":1349.6,"ccA":1.41,"ccB":0.57},{"duelo":"Chogath x Kled","chanceA":49,"curta3sA":50,"longa8sA":46,"hpA":1080.3,"hpB":1439.2,"stacksA":0,"stacksB":0,"dano3sA":710.9,"dano3sB":482.7,"dano8sA":967.2,"dano8sB":748.5,"ccA":0.7,"ccB":0.82},{"duelo":"Kled x Darius","chanceA":45,"curta3sA":51,"longa8sA":43,"hpA":1439.2,"hpB":1167.3,"stacksA":0,"stacksB":0,"dano3sA":483.2,"dano3sB":651.7,"dano8sA":750,"dano8sB":1319.2,"ccA":0.82,"ccB":0.57},{"duelo":"Darius x Garen","chanceA":57,"curta3sA":48,"longa8sA":64,"hpA":1167.3,"hpB":1142.1,"stacksA":0,"stacksB":0,"dano3sA":653.9,"dano3sB":750.1,"dano8sA":1324.9,"dano8sB":1048.1,"ccA":0.57,"ccB":0},{"duelo":"Darius x Jax","chanceA":51,"curta3sA":47,"longa8sA":55,"hpA":1167.3,"hpB":1121.9,"stacksA":0,"stacksB":0,"dano3sA":563.1,"dano3sB":574.8,"dano8sA":1158.3,"dano8sB":1071.4,"ccA":0.57,"ccB":1}]

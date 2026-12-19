@@ -4,7 +4,7 @@
 
 **Assistente tático offline-first de draft, combate (`1v1` / `2v2` / `5v5`) e análise de League of Legends — 100% derivado da API oficial, sem tabelas manuais de dano.**
 
-![Versão](https://img.shields.io/badge/versão-v4.1.15-0ea5e9?style=for-the-badge)
+![Versão](https://img.shields.io/badge/versão-v4.1.16-0ea5e9?style=for-the-badge)
 ![Patch](https://img.shields.io/badge/CommunityDragon-16.24-6366f1?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/Modo-100%25%20Offline--First-10b981?style=for-the-badge)
 ![Dependências](https://img.shields.io/badge/Node.js-Zero%20Dependências-f59e0b?style=for-the-badge)
@@ -15,7 +15,7 @@
 [Funcionalidades](#-funcionalidades-principais) •
 [Contrato da API](#-contrato-da-api-communitydragon-1624) •
 [Diretórios](#-diretórios-e-arquivos) •
-[Estado Atual (v4.1.15)](#-estado-atual--v4115-19122026) •
+[Estado Atual (v4.1.16)](#-estado-atual--v4116-19122026) •
 [CHANGELOG](./CHANGELOG.md)
 
 </div>
@@ -59,6 +59,9 @@ node teste_passivas.js
 
 # 4. Auditar builds de produção geradas em cache/oracle_precalc.json
 node auditar_builds.js Jinx Jhin Jax
+
+# 4b. Duelo com a build de produção (formato A:B[:ROTA] ... NÍVEL; mostra a origem do dano)
+node auditar_duelo_build.js Jax:Darius Jax:Garen 16
 
 # 5. Simular duelos específicos (formato A:B[:ROTA] NÍVEL)
 node precalcular_offline.js --duelos Darius:Garen:TOP,Syndra:Yone:MID 6
@@ -171,6 +174,7 @@ flowchart LR
 | --- | --- |
 | [`validar_simulador.js`](./validar_simulador.js) | Suíte de regressão (`173` campeões + `14` matchups clássicos + 2v2 + 5v5 + traços táticos). Extras: `--kit <Campeao...>` e `--passivas`. |
 | [`auditar_builds.js`](./auditar_builds.js) | Inspeciona builds de produção em `oracle_precalc.json` por campeão, `--item <id>` ou `--info <id>`. |
+| [`auditar_duelo_build.js`](./auditar_duelo_build.js) | Duelo `A:B[:ROTA] ... NÍVEL` com a **build de produção** de `oracle_precalc.json` (itens do slot do nível) e a origem do dano em 8s (`cache/auditoria_build.txt`). |
 | [`dump_calc.js`](./dump_calc.js) | Imprime JSON bruto de `mSpellCalculations` e `DataValues` em `cache/dump_calc.txt`. |
 | [`listar_nos_desconhecidos.js`](./listar_nos_desconhecidos.js) | Varre os `173` `.bin` listando nós não tratados (inclusive hasheados) e campeões impactados pelos Bugs #12/#13 e ricochetes. |
 | [`listar_variantes.js`](./listar_variantes.js) | Lista cálculos de dano alternativos/secundários/sub-variantes nos `173` `.bin` (`cache/variantes_dano.txt`). |
@@ -179,11 +183,11 @@ flowchart LR
 | [`inspecionar_api.js`](./inspecionar_api.js) | Raio-X bruto da API em `cache/inspecao_api.txt` *(pendente consolidar em `validar_simulador.js`)*. |
 | [`auditoria.bat`](./auditoria.bat) | Atalho Windows (`chcp 65001`) para rodar validação, diagnóstico e lote de duelos. |
 
-> **Nota:** a seção 4 de `validar_simulador.js` (auditoria de 1º item) usa um filtro próprio; para auditar builds reais de produção, use `auditar_builds.js`.
+> **Nota:** a seção 4 de `validar_simulador.js` (auditoria de 1º item) usa um filtro próprio; para auditar builds reais de produção, use `auditar_builds.js` e `auditar_duelo_build.js`. Os contadores `kit` e `item-passivas` desse duelo são flags posicionais de `addDamage`, não somas de todo o dano do kit/itens.
 
 ---
 
-## 📊 Estado Atual — `v4.1.15` (19/12/2026)
+## 📊 Estado Atual — `v4.1.16` (19/12/2026)
 
 | Métrica | Status Atual |
 | --- | --- |
@@ -198,15 +202,16 @@ flowchart LR
 
 ### Próximos Alvos (Achados do Pós-Pré-Cálculo `v4.1.15`)
 
-1. **Jax domina tudo:** Nash TOP `96,64%` (pior matchup: Darius `55%`), `#1` Top Bans (`62,3`), `#1` TF 5v5 (`58,2%`), `#1` Off-Meta em JNG/MID/ADC, 1v1 Nv.16 `74%`. Como sem itens no Nv.16 ele é equilibrado (`50%` vs Darius), o excesso vem de itens/fases tardias (checar `--kit Jax`, `nthHit=0` do R, `MaxBonusAttackSpeed` e interação com Pistola Laminar).
-2. **Pistola Laminar Hextec (`663146`, `2500g`):** aparece em **9 dos 10** maiores spikes por 1.000g (`+13%` a `+16%` WR). Verificar com `auditar_builds.js --item Pistola` e restringir o spike da seção 6 aos itens da build (ou renomear).
+1. **Jax domina tudo:** Nash TOP `96,64%` (pior matchup: Darius `55%`), `#1` Top Bans (`62,3`), `#1` TF 5v5 (`58,2%`), `#1` Off-Meta em JNG/MID/ADC, 1v1 Nv.16 `74%`. Medido na `v4.1.16` com a build de produção (`Gume do Infinito + Quebrapassos + Dominik`, Nv.16): vs Darius `59%`, Kled `62%`, Garen `67%`, Rumble `70%` (Nv.6 sem itens: `49%` vs Darius), com `12 AAs` em 8s contra `6` do Darius. Investigar nesta ordem: AS total (passiva + Quebrapassos) e o teto de `120%`; `nthHit=0` do R; `MaxBonusAttackSpeed`. O Garen de produção (`Warmog + Jak'Sho + Coração de Aço`, `DPS 245`) também facilita o Jax: revisar a pontuação de lutadores/tanques no otimizador de builds.
+2. **Pistola Laminar Hextec (`663146`, `2500g`):** aparece em **9 dos 10** maiores spikes por 1.000g (`+13%` a `+16%` WR). Verificar com `auditar_builds.js --item Pistola` e restringir o spike da seção 6 aos itens da build (ou renomear). Achado da `v4.1.16`: `item-passivas = 0` em todos os duelos de build testados (só Fulgor, on-hit %vida/3º ataque/genérico e execução entram no contador), logo o **ativo da Pistola provavelmente não é contado**; o ganho vem de stats (AD + AP + vampirismo) a `2500g`, e o ranking por `gold/1000` favorece o item completo mais barato. Comparar spikes só entre itens de preço parecido.
 3. **Bot Lane 2v2 não diferencia estilos:** colunas `vs Engage / Poke / Peel` saem quase iguais (`65/65/65`) no Top 15, com viés de poke persistente. Revisar pesos dos cenários em `08_simulador_team_fight.js`.
 4. **Nash concentrado em outras rotas:** MID (`Akali 81,36%`), JNG (`Karthus 51,53%` + `Fiddlesticks 35,52%`), SUP (`Morgana 52,32%` + `Soraka 34,87%`). Ivern segue Top 5 Off-Meta SUP (`52,3%` com 1v1 `47,1%`). Hwei (`52,6%`, 1v1 `57,7%`) ficou coerente.
 5. **Passivas de alto impacto ainda sem destino (`135` campeões):** Talon (`BleedDamage`), Vex (`GloomProcCalc`), Volibear (`ChainLightningDamage`), Gwen, Nocturne, Kaisa, Orianna (`StackDamage`), Sylas, Mordekaiser, Seraphine — manter derivação por texto/estrutura, nunca por nome.
 
 ### Checklist Ativo
 
-- [ ] Investigar **Jax** (itens Nv.11/Nv.16, `nthHit=0` do R, `MaxBonusAttackSpeed`) e **Pistola Laminar Hextec** (`--item Pistola` / seção 6)
+- [ ] Investigar **Jax** (AS total e teto `120%`, `nthHit=0` do R, `MaxBonusAttackSpeed`; já medido com build real em `auditar_duelo_build.js`) e **Pistola Laminar Hextec** (ativo não contado; normalização por `1.000g`)
+- [ ] Revisar a pontuação de **lutadores/tanques** no otimizador de builds (Garen sem itens de dano)
 - [ ] Revisar pesos dos cenários da **Bot Lane 2v2** em `08_simulador_team_fight.js` e definir faixa esperada por linha
 - [ ] Comparar `cache/relatorio_patch.md` novo com `cache/relatorio_patch_v4.1.10.md`
 - [ ] Modelar passivas de dano restantes por texto/estrutura (sem quebrar `teste_passivas.js` `17/17`)
@@ -214,4 +219,4 @@ flowchart LR
 
 ---
 
-> Histórico completo (`v4.0 → v4.1.15`) e tabela consolidada de bugs resolvidos (`#1–#16`) disponíveis em **[CHANGELOG.md](./CHANGELOG.md)**.
+> Histórico completo (`v4.0 → v4.1.16`) e tabela consolidada de bugs resolvidos (`#1–#16`) disponíveis em **[CHANGELOG.md](./CHANGELOG.md)**.

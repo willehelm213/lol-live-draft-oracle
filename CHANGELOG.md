@@ -1,4 +1,4 @@
-# CHANGELOG & Registro Consolidado de Bugs (`v4.0` → `v4.1.15`)
+# CHANGELOG & Registro Consolidado de Bugs (`v4.0` → `v4.1.16`)
 
 > Histórico técnico detalhado migrado integralmente da página **Simulador** no Notion (19/12/2026). Para arquitetura, contrato da API e estado atual, veja [README.md](./README.md).
 
@@ -27,7 +27,16 @@
 
 ---
 
-## Histórico Detalhado de Versões (`v4.0` → `v4.1.15`)
+## Histórico Detalhado de Versões (`v4.0` → `v4.1.16`)
+
+### v4.1.16 (19/12/2026) — Auditoria do repositório e `auditar_duelo_build.js` (sem mudança no motor)
+- **Ferramenta (`auditar_duelo_build.js`, novo):** duela com a **build de produção** lida de `cache/oracle_precalc.json` (`node auditar_duelo_build.js Jax:Darius Jax:Garen 16`) e imprime HP/resistências/DPS e a origem do dano em 8s (`AAs`, `kit`, `item-passivas`, runa, verdadeiro). Saída em `cache/auditoria_build.txt`.
+- **Achados:**
+  - **Jax (Nv.16, `Gume do Infinito + Quebrapassos + Lembranças do Lorde Dominik`)** vence todo o pool: vs Darius `59%`, Kled `62%`, Garen `67%`, Rumble `70%` (Nv.6 sem itens: `49%` vs Darius). Explica o Nash TOP `96,64%`; o excesso cresce com nível e itens. Contra Darius faz `12 AAs` em 8s contra `6`.
+  - **Garen de produção** sai `Warmog + Jak'Sho + Coração de Aço` (`DPS 245`): o otimizador monta lutador 100% tanque.
+  - **`kit` e `item-passivas` são flags posicionais de `addDamage`** (5º e 6º argumentos), não somas de todo o dano do kit/itens. `item-passivas = 0` em todos os 10 duelos de build testados (Hidra, Quebrapassos, Dominik, Sedenta, Pistola): só Fulgor, on-hit %vida/3º ataque/genérico e execução entram. O **ativo da Pistola provavelmente não é contado**.
+  - **Pistola nos spikes por 1.000g:** hipótese mais provável é artefato da normalização (`2500g` é o item completo mais barato; dividir por `gold/1000` favorece item barato).
+- **Verificações:** `teste_passivas.js` `17/17`, validador `11/14`; nenhum nome de campeão/ID de item no motor fora das exceções documentadas (`ROLE_POOLS`, `STACK_RULES`, demos do `05`); nenhuma chave Riot versionada (só o `placeholder` `RGAPI-...` no HUD).
 
 ### v4.1.15 (19/12/2026) — Sona deixa de ser on-hit & tipos de dano conferidos
 - **Correção (`01_estado_e_dados.js`, `derivePassiveOnHit`):** bloqueio de `"após/depois de [algumas] habilidades"` na frase do dano — Sona (`PowerChordDamage`) deixa de entrar como on-hit `always` (ficam `9` passivas mapeadas pela regra).

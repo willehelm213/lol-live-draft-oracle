@@ -1,0 +1,14 @@
+# Sistema / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs e variáveis locais
+*.log
+npm-debug.log*
+.env
+.env.local

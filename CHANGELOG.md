@@ -1,10 +1,10 @@
-# CHANGELOG & Registro Consolidado de Bugs (`v4.0` → `v4.1.16`)
+# CHANGELOG & Registro Consolidado de Bugs (`v4.0` → `v4.1.17`)
 
-> Histórico técnico detalhado migrado integralmente da página **Simulador** no Notion (19/12/2026). Para arquitetura, contrato da API e estado atual, veja [README.md](./README.md).
+> Histórico técnico detalhado migrado integralmente da página **Simulador** no Notion (19/12/2026). Para arquitetura e contrato da API, veja [README.md](./README.md); para o **estado atual e as pendências**, veja [ROADMAP.md](./ROADMAP.md) (a partir da `v4.1.17`, ele substitui as seções "Estado Atual", "Próximos Alvos" e "Checklist" do README).
 
 ---
 
-## Registro Consolidado de Bugs Resolvidos (`#1` a `#16`)
+## Registro Consolidado de Bugs Resolvidos (`#1` a `#18`)
 
 | # | Bug | Causa Real | Correção Aplicada | Estado |
 | --- | --- | --- | --- | --- |
@@ -24,10 +24,22 @@
 | **#14** | `mDisplayAsPercent` fora de contexto de vida | Sett W ("% de Ousadia consumida") era tratado como % da vida do alvo. | Restrito `mDisplayAsPercent` a contexto de vida em `01` (`v4.1.5`). | Confirmado |
 | **#15** | Passiva on-hit em modo `cooldown` indevido (Senna com DPS baixo) | O modo era decidido procurando "periodicamente" etc. no texto inteiro da passiva; a Senna tem a palavra em outra frase, e o dano do Canhão Relicário (vale em todo ataque) disparava 1× a cada 14 s. | Palavras de recarga só valem na frase do dano e na seguinte (`derivePassiveOnHit`, `v4.1.14`). | Confirmado (Senna `always`, DPS `43,7 → 44,8`) |
 | **#16** | Sona mapeada como on-hit `always` | "Depois de algumas Habilidades conjuradas, o próximo Ataque…": a ordem das palavras escapava dos bloqueios de "após/depois de conjurar". | Bloqueio de "após/depois de [algumas] habilidades" na frase do dano (`v4.1.15`). | Confirmado (`teste_passivas.js` 17/17; 9 mapeadas) |
+| **#17** | Spike por 1.000g sempre cai no item completo mais barato (Pistola Laminar em 9 dos 10 maiores spikes) | `pickBestNextItem` escolhia o item do spike por **ganho ÷ ouro**, o que premia o item de `2500g` independentemente do tamanho do ganho. | Item do spike = maior **ganho absoluto**; o `per1k` continua calculado só para exibição/ranking (`precalcular_offline.js`, `v4.1.17`). | **Aplicado via patch; aguarda pré-cálculo completo** |
+| **#18** | Lutadores montavam build 100% tanque (Garen: `Warmog + Jak'Sho + Coração de Aço`, DPS `245`) | `evalItemObjective` só tinha ramos para tanque/mago/assassino/atirador/encantador; `Fighter` (inclui Fighter/Tank como Garen, Sion não) caía em `return win1v1`, e o 1v1 contra os alvos de referência favorece EHP. | Ramo `isFighter`: `win1v1 × 0.72 + ganho de DPS × 0.14` (`precalcular_offline.js`, `v4.1.17`). | **Aplicado via patch; aguarda pré-cálculo completo** |
 
 ---
 
-## Histórico Detalhado de Versões (`v4.0` → `v4.1.16`)
+## Histórico Detalhado de Versões (`v4.0` → `v4.1.17`)
+
+### v4.1.17 (19/12/2026) — Otimizador de builds: spike por ganho, DPS para lutadores e modo `--builds`
+- **Entrega:** `patches/v4.1.17.patch` (só `precalcular_offline.js`). Aplicar com `git apply patches/v4.1.17.patch`. Não afeta o validador nem o motor `js/*` (`teste_passivas.js` `17/17` mantido).
+- **Bug #17 (spike por 1.000g):** o item do spike agora é o de maior ganho absoluto. Resultado medido com `--builds`: Vi passou de Pistola para **Hidra Titânica** (`3300g`, `+16,2%`), Smolder para **Gume do Infinito** (`3500g`, `+18%`). **Mas MissFortune, Shyvana e TwistedFate continuam com a Pistola** (`+15,2%`, `+13%`, `+16%`): ela é, de fato, o item de maior ganho absoluto desses campeões no modelo.
+- **Por que a Pistola segue forte (análise):** na API 16.24 ela entrega `90 AP + 45 AD + 15% de Vampirismo Universal` por `2500g` (stats muito eficientes em ouro); o ativo ("Disparo Elétrico", `0 de Dano Mágico` na descrição) **não** entra no motor (`item-passivas = 0`). Logo, a vantagem vem de stats e de como o modelo os valoriza (`omnivampPct * 40` em `parseExtendedItemStats`, e crédito de AP para campeões de AD). Isso **não** é mais só artefato de normalização — fica como pendência investigativa (ver `ROADMAP.md`, item 2).
+- **Bug #18 (lutadores 100% tanque):** novo ramo `isFighter` em `evalItemObjective`. Garen passou de `Warmog + Jak'Sho + Coração de Aço` para `Quebrapassos + Rancor de Serylda + Sedenta por Sangue`; Darius `Sedenta + Limiar da Noite + Glaive Sombria`; Renekton `Arco do Axioma + Rancor de Serylda + Glaive Sombria`; Sion e Cho'Gath (`Tank` primário) continuam em Warmog/Jak'Sho/Randuin. Constantes `0.72`/`0.14` são **calibração** (mesmos pesos do ramo de tanque).
+- **Ferramenta nova:** `node precalcular_offline.js --builds Garen,Jax,Darius` otimiza só esses campeões (~30 s num núcleo), imprime `Build 1/2/3` e o `Spike`, e sai **sem gravar cache**.
+- **Diagnóstico do Jax (sem mudança no motor):** não é bug de parse. `AttackSpeedPerStack` = `5%` + `1,5%` nos níveis `4/7/10/13/16` = `12,5%` por acúmulo no Nv.16; com 8 acúmulos (que sobem a cada ataque, intervalo mínimo `0,35 s`) dão `~100%`, abaixo do teto de `120%`. `12 AAs` em 8s são coerentes com a API. A passiva do R (`todo 3º ataque em 2,5 s`, `nthHit=0`) **não** é modelada, o que subestima o Jax. A vantagem sobre o campo vinha em parte de oponentes sem dano (Garen tanque).
+- **Achado lateral:** Mordekaiser (AP) sai com `Gume do Infinito + Faca de Statikk` (itens AD): `primary = Fighter` ignora o dano AP do kit. Registrado no `ROADMAP.md`.
+- **Pendente:** regerar `oracle_precalc.json` e `relatorio_patch.md` com o patch e comparar Nash/Top Bans/Spikes antes × depois.
 
 ### v4.1.16 (19/12/2026) — Auditoria do repositório e `auditar_duelo_build.js` (sem mudança no motor)
 - **Ferramenta (`auditar_duelo_build.js`, novo):** duela com a **build de produção** lida de `cache/oracle_precalc.json` (`node auditar_duelo_build.js Jax:Darius Jax:Garen 16`) e imprime HP/resistências/DPS e a origem do dano em 8s (`AAs`, `kit`, `item-passivas`, runa, verdadeiro). Saída em `cache/auditoria_build.txt`.
@@ -35,7 +47,7 @@
   - **Jax (Nv.16, `Gume do Infinito + Quebrapassos + Lembranças do Lorde Dominik`)** vence todo o pool: vs Darius `59%`, Kled `62%`, Garen `67%`, Rumble `70%` (Nv.6 sem itens: `49%` vs Darius). Explica o Nash TOP `96,64%`; o excesso cresce com nível e itens. Contra Darius faz `12 AAs` em 8s contra `6`.
   - **Garen de produção** sai `Warmog + Jak'Sho + Coração de Aço` (`DPS 245`): o otimizador monta lutador 100% tanque.
   - **`kit` e `item-passivas` são flags posicionais de `addDamage`** (5º e 6º argumentos), não somas de todo o dano do kit/itens. `item-passivas = 0` em todos os 10 duelos de build testados (Hidra, Quebrapassos, Dominik, Sedenta, Pistola): só Fulgor, on-hit %vida/3º ataque/genérico e execução entram. O **ativo da Pistola provavelmente não é contado**.
-  - **Pistola nos spikes por 1.000g:** hipótese mais provável é artefato da normalização (`2500g` é o item completo mais barato; dividir por `gold/1000` favorece item barato).
+  - **Pistola nos spikes por 1.000g:** hipótese mais provável é artefato da normalização (`2500g` é o item completo mais barato; dividir por `gold/1000` favorece item barato). *(Parcialmente confirmada na `v4.1.17`.)*
 - **Verificações:** `teste_passivas.js` `17/17`, validador `11/14`; nenhum nome de campeão/ID de item no motor fora das exceções documentadas (`ROLE_POOLS`, `STACK_RULES`, demos do `05`); nenhuma chave Riot versionada (só o `placeholder` `RGAPI-...` no HUD).
 
 ### v4.1.15 (19/12/2026) — Sona deixa de ser on-hit & tipos de dano conferidos

@@ -1,0 +1,75 @@
+diff --git a/precalcular_offline.js b/precalcular_offline.js
+index 12ff10a..db13a35 100644
+--- a/precalcular_offline.js
++++ b/precalcular_offline.js
+@@ -428,7 +428,7 @@ if (!isMainThread) {
+         };
+ 
+         const pickBestNextItem = (aff, lvl, ksId, currentItems, coherentPool, computeGoldSpike = false) => {
+-          const { c, role, isMarksman, isMage, isAssassin, isEnch, isTank } = aff;
++          const { c, role, isMarksman, isMage, isAssassin, isEnch, isTank, isFighter } = aff;
+           const k = c.id;
+           const used = new Set(currentItems);
+           const opps = oppByLvl[lvl];
+@@ -486,20 +486,28 @@ if (!isMainThread) {
+               const ehpGainPct = ((item.ehp - Math.max(1, bpEv.ehp)) / Math.max(1, bpEv.ehp)) * 100;
+               return win1v1 * 0.72 + ehpGainPct * 0.14;
+             }
++            if (isFighter) {
++              // v4.1.17: lutadores (incl. Fighter/Tank como Garen) também valorizam DPS; só o 1v1 contra os alvos de referência
++              // empurrava a build para 100% tanque (Garen: Warmog + Jak'Sho + Coração de Aço, DPS 245).
++              return win1v1 * 0.72 + dpsGainPct * 0.14;
++            }
+             return win1v1;
+           };
+ 
+           let bestId = null, bestObj = -Infinity, bestWin = 50;
+-          let bestGoldSpike = null;
++          let bestGoldSpike = null, bestSpikeGainRaw = -Infinity;
+           for (const item of scored) {
+             if (!finalistIds.has(item.id)) continue;
+             const avg = avgWinVsOpps(item.p, item.ev, opps);
+             const obj = evalItemObjective(item, avg);
+             if (obj > bestObj) { bestObj = obj; bestWin = avg; bestId = item.id; }
+             if (computeGoldSpike) {
++              // v4.1.17: o item do spike é o de MAIOR ganho absoluto; escolher por ganho/1000g premiava o item completo mais barato
++              // (Pistola Laminar, 2500g, em 9 dos 10 maiores spikes). O per1k continua sendo calculado, só para exibição/ranking.
+               const gain = avg - baseWin;
+-              const per1k = (gain / Math.max(1, item.gold)) * 1000;
+-              if (!bestGoldSpike || per1k > bestGoldSpike.per1k) {
++              if (gain > bestSpikeGainRaw) {
++                bestSpikeGainRaw = gain;
++                const per1k = (gain / Math.max(1, item.gold)) * 1000;
+                 bestGoldSpike = { id: item.id, gold: item.gold, gain: Number(gain.toFixed(1)), per1k: Number(per1k.toFixed(2)) };
+               }
+             }
+@@ -1518,8 +1526,11 @@ function computeNashFromWinMatrix(W, iterations = 2000) {
+   }
+   classOpps = refOpps;
+ 
++  // v4.1.17: --builds A,B,C otimiza só esses campeões, imprime as builds e sai (não grava cache). Iteração rápida sem regerar a matriz.
++  const buildsOnlyArg = process.argv.includes('--builds') ? String(process.argv[process.argv.indexOf('--builds') + 1] || '') : '';
++  const buildsOnly = buildsOnlyArg ? buildsOnlyArg.split(',').filter(Boolean) : null;
+   const champChunks = Array.from({ length: numWorkers }, () => []);
+-  champs.forEach((k, i) => champChunks[i % numWorkers].push(k));
++  (buildsOnly ? champs.filter((k) => buildsOnly.includes(k)) : champs).forEach((k, i) => champChunks[i % numWorkers].push(k));
+ 
+   const buildParts = await Promise.all(
+     champChunks
+@@ -1530,6 +1541,16 @@ function computeNashFromWinMatrix(W, iterations = 2000) {
+   );
+   const builds = Object.assign({}, ...buildParts);
+   console.log(`   -> Concluído em ${((Date.now() - tBuilds) / 1000).toFixed(1)}s`);
++  if (buildsOnly) {
++    const nm = (id) => (itemsById[id]?.name || id);
++    for (const k of Object.keys(builds)) {
++      const b = builds[k];
++      console.log(`\n${k} (${b.role})`);
++      ['items1', 'items2', 'items3'].forEach((s2, i) => console.log(`  Build ${i + 1}: ${(b[s2] || []).map(nm).join(' + ')}`));
++      if (b.goldSpike) console.log(`  Spike: ${nm(b.goldSpike.id)} (${b.goldSpike.gold}g) +${b.goldSpike.gain}% (+${b.goldSpike.per1k}%/1000g)`);
++    }
++    process.exit(0);
++  }
+ 
+   // 5) Builds situacionais (oponentes 100% derivados da API) + Impacto 5v5 TF + Matriz 2v2 Bot Lane
+   const tExtra = Date.now();
